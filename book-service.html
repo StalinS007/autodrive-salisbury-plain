@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Quality Service for Japanese Cars | AutoDrive Salisbury Plain</title>
-<meta name="description" content="Book a service for your Toyota, Mazda, Honda, Nissan, Subaru or Mitsubishi at AutoDrive Salisbury Plain. Basic from $149, Standard from $229, Logbook Servicing from $329. Most cars done same day or next day." />
+<title>Quality Service for All Makes &amp; Models | AutoDrive Salisbury Plain</title>
+<meta name="description" content="Book a service for any make or model (Japanese, European, Korean and more) at AutoDrive Salisbury Plain. Basic from $149, Standard from $229, Logbook Servicing from $329. Most cars done same day or next day." />
 <meta name="robots" content="noindex" />
 <link rel="canonical" href="https://autodrivesalisburyplain.com.au/book-service" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://autodrivesalisburyplain.com.au/book-service" />
-<meta property="og:title" content="Quality service for Japanese cars | AutoDrive" />
+<meta property="og:title" content="Quality service for all makes &amp; models | AutoDrive" />
 <meta property="og:description" content="Basic from $149, Standard from $229, Logbook Servicing from $329. Most cars done same day or next day." />
 <meta property="og:image" content="https://autodrivesalisburyplain.com.au/images/jitty-headshot.jpg" />
 <link rel="icon" type="image/png" href="/images/logo-autodrive.png" />
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <!--
-  BOOK A SERVICE — the landing page for the Google Ads service campaign (owner, 25 Nov 2026: target Japanese cars,
+  BOOK A SERVICE — the landing page for the Google Ads service campaign (owner, 25 Nov 2026: target Japanese cars; 1 Dec 2026: ALL makes and models,
   three service tiers, same-day or next-day turnaround, a few questions, then the booking is emailed).
   Same format as the car pages on /cars (Cameron Whitters' Typeform): a welcome screen, then one question per
   screen with lettered answers. Submitting emails the booking straight to AutoDrive (no WhatsApp hop). Every answer is a decision
@@ -158,8 +158,8 @@
 <main class="wel" id="wel">
   <div class="wel__in">
     <div class="wel__txt">
-      <p class="wel__eye">Toyota · Mazda · Honda · Nissan · Subaru · Mitsubishi</p>
-      <h1>Quality service for <span>Japanese cars</span></h1>
+      <p class="wel__eye">Japanese · European · Korean · Australian</p>
+      <h1>Quality service for <span>all makes &amp; models</span></h1>
       <p class="wel__lead">Most cars done <b>the same day or the next day</b>.<br>Three service levels, from $149.</p>
       <div class="wel__by">
         <img src="/images/jitty-headshot.jpg" alt="Jitty, owner of AutoDrive" width="60" height="60">
@@ -216,8 +216,8 @@
   ];
   var STEPS = [
     { k: "tier", q: "Which service does your car need?", ch: TIERS },
-    { k: "make", q: "What make is your car?", ch: ["Toyota", "Mazda", "Honda", "Nissan", "Subaru", "Mitsubishi", "Suzuki", "Another make"] },
-    { k: "otherMake", q: "Which make is it?", text: true, ph: "e.g. Hyundai", max: 30, when: function(){ return A.make === "Another make"; } },
+    { k: "make", q: "What make is your car?", ch: ["Toyota", "Mazda", "Honda", "Nissan", "Hyundai", "Ford", "Volkswagen", "Another make"] },
+    { k: "otherMake", q: "Which make is it?", text: true, ph: "e.g. Subaru", max: 30, when: function(){ return A.make === "Another make"; } },
     { k: "model", q: "What model and year?", text: true, ph: "e.g. 2015 Corolla", max: 60 },
     { k: "km", q: "Roughly how many km has it done?", ch: ["Under 50,000 km", "50,000 to 100,000 km", "100,000 to 150,000 km", "Over 150,000 km"] },
     { k: "day", q: "Which day can you drop it off?", cal: true },

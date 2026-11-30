@@ -2,7 +2,7 @@
 
 **This is the one file to read first.** It replaces the older handoff notes and is kept
 current. Any Claude Code session (on Mac, phone, or the web app) should start here before
-touching the site. Last verified against the live code: **2026-11-27**.
+touching the site. Last verified against the live code: **2026-12-01**.
 
 > The other markdown files in this repo are historical and superseded:
 > - `Summary Website.md` — **OUTDATED**, describes an old black/industrial design that no
@@ -556,17 +556,18 @@ Instagram bio and Marketplace-style sharing. URL: `/cars`.
 - Not in the main nav and not linked from other pages; it's the link for Jitty's Instagram. Indexable, canonical `/cars`.
 
 ## 7h. Book a service landing page — `book-service.html` (`/book-service`, LIVE on main 2026-11-25, owner approved)
-- For the Google Ads service campaign (owner 2026-11-25: target **Japanese cars**, "less of a headache"; three tiers;
+- For the Google Ads service campaign (owner 2026-11-25: target **Japanese cars**, "less of a headache"; **changed 2026-12-01 to ALL makes and models**
+  at Jitty's request, European included, for the 10-day ad test 1 to 10 Dec; three tiers;
   same-day to next-day turnaround; a few questions, then straight to WhatsApp). noindex, not in the nav.
 - Same Typeform format as the /cars test drive form, self-contained (own CSS/JS + GA tag, no ?v= bump). Welcome
-  (owner 2026-11-25: simple question style, **NO AI pictures**, so no photo at all): "Toyota · Mazda · Honda · Nissan ·
-  Subaru · Mitsubishi", h1 **"Quality service for Japanese cars"** ("Japanese cars" in red; owner 2026-11-27, was "Showroom-level quality service for Japanese cars, with 14+ years of experience"; welcome screen centred and compact on phones) (owner: straight to the
+  (owner 2026-11-25: simple question style, **NO AI pictures**, so no photo at all): eyebrow "Japanese · European · Korean ·
+  Australian", h1 **"Quality service for all makes & models"** (red part; 2026-12-01, was "Japanese cars" from 2026-11-27, before that "Showroom-level quality service for Japanese cars, with 14+ years of experience"; welcome screen centred and compact on phones) (owner: straight to the
   point for Google; "Are you looking to..." pain-point openers are for Meta ads), "Most cars
   done the same day or the next day. Three service levels, from $149.", the Jitty card (real headshot, 14+ years,
   mechanic and owner, address), red **Book my service**. Tier prices (Basic $149 / Standard $229 / Logbook $329, the
   owner-set prices from §7: change them in all places) show in question 1.
 - Questions (every answer a decision): service tier (with a one-line "what's in it"); make (Toyota, Mazda, Honda,
-  Nissan, Subaru, Mitsubishi, Suzuki, Another make → "Which make is it?"); model and year (text); km band (4 bands);
+  Nissan, Hyundai, Ford, Volkswagen, Another make → "Which make is it?"; list changed 2026-12-01); model and year (text); km band (4 bands);
   drop-off day (calendar, today until 11am, up to 14 days, no Sundays); Morning / Midday / Afternoon; full name +
   phone + email on one screen. Submit EMAILS the booking (alert script v5, kind `service`) to autodrive5109@gmail.com + stalinsajie@gmail.com,
   subject "SERVICE BOOKING: <name> | <tier, car> | <day, time>". End: "Done, <first>. Your booking is in." + "We'll be in touch shortly, so keep a lookout." + summary, no button. `/book-service#book` opens the questions directly.
