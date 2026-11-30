@@ -555,7 +555,7 @@ Instagram bio and Marketplace-style sharing. URL: `/cars`.
   showed as `cars_page / (not set)`).
 - Not in the main nav and not linked from other pages; it's the link for Jitty's Instagram. Indexable, canonical `/cars`.
 
-## 7h. Book a service landing page — `book-service.html` (`/book-service`, LIVE on main 2026-11-25, owner approved)
+## 7h. Book a service landing page — `book-service.html` (`/book-service`, LIVE on main 2026-11-25, owner approved; all-makes version LIVE 2026-12-01)
 - For the Google Ads service campaign (owner 2026-11-25: target **Japanese cars**, "less of a headache"; **changed 2026-12-01 to ALL makes and models**
   at Jitty's request, European included, for the 10-day ad test 1 to 10 Dec; three tiers;
   same-day to next-day turnaround; a few questions, then straight to WhatsApp). noindex, not in the nav.
