@@ -39,8 +39,7 @@
 
   .top{background:var(--ink); position:sticky; top:0; z-index:20; border-bottom:1px solid #222226;}
   .top .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px; height:64px;}
-  .top__logo img{height:46px; width:auto;}
-  .top__site{color:#cfcfd4; font-size:14px; font-weight:600; text-decoration:none; padding:8px 10px;}
+  .top__site{margin-left:auto; color:#cfcfd4; font-size:14px; font-weight:600; text-decoration:none; padding:8px 10px;}
   .top__site:hover{color:#fff;}
 
   /* Welcome screen: centred, compact on phones */
@@ -150,8 +149,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="top__logo" href="/"><img src="/images/logo-dark.png" alt="AutoDrive Salisbury Plain" width="46" height="46" onerror="this.onerror=null;this.src='/images/logo-autodrive.png'"></a>
-    <a class="top__site" href="/">Main site</a>
+    <a class="top__site" href="/" onclick="if(typeof gtag==='function')gtag('event','main_site_click',{from:'book-service'})">Main site</a>
   </div>
 </header>
 
