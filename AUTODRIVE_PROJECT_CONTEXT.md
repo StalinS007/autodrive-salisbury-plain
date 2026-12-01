@@ -566,14 +566,14 @@ Instagram bio and Marketplace-style sharing. URL: `/cars`.
   done the same day or the next day. Three service levels, from $149.", the Jitty card (real headshot, 14+ years,
   mechanic and owner, address), red **Book my service**. Tier prices (Basic $149 / Standard $229 / Logbook $329, the
   owner-set prices from §7: change them in all places) show in question 1.
-- Header: only a "Main site" link (top right, to /). The top-left logo was removed 2026-12-02 on PREVIEW (owner: it stuck out; logo and Main site both went to /, 4 of 43 ad landing-page visitors 25 Nov to 2 Dec left to the homepage).
+- No header (PREVIEW 2026-12-02, owner): top-left logo and "Main site" link both removed so ad visitors have no way off the page except booking. Before that both went to /; 4 of 43 ad landing-page visitors 25 Nov to 2 Dec left to the homepage.
 - Questions (every answer a decision): service tier (with a one-line "what's in it"); make (Toyota, Mazda, Honda,
   Nissan, Hyundai, Ford, Volkswagen, Another make → "Which make is it?"; list changed 2026-12-01); model and year (text); km band (4 bands);
   drop-off day (calendar, today until 11am, up to 14 days, no Sundays); Morning / Midday / Afternoon; full name +
   phone + email on one screen. Submit EMAILS the booking (alert script v5, kind `service`) to autodrive5109@gmail.com + stalinsajie@gmail.com,
   subject "SERVICE BOOKING: <name> | <tier, car> | <day, time>". End: "Done, <first>. Your booking is in." + "We'll be in touch shortly, so keep a lookout." + summary, no button. `/book-service#book` opens the questions directly.
 - GA4: `service_book_open`, `service_book_step` (step, question), `generate_lead` (lead_type service, service_tier,
-  make, km_band, placement book_service), fired on submit; `main_site_click` (from book-service) when the header link is tapped (preview 2026-12-02). Typed text never goes to GA.
+  make, km_band, placement book_service), fired on submit. Typed text never goes to GA.
 - **Parked (owner 2026-11-25, "do it later"): send bookings straight to AutoDrive's WhatsApp on Enter** (no WhatsApp hop
   for the customer) via the WhatsApp Cloud API from a Cloudflare function. Blocked: Stalin has only PARTIAL access to
   the AutoDrive Meta business portfolio (id 344224402104841, no WhatsApp accounts yet); the owner of the portfolio must
