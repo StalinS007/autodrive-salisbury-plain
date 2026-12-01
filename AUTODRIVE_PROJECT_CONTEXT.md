@@ -567,6 +567,7 @@ Instagram bio and Marketplace-style sharing. URL: `/cars`.
   mechanic and owner, address), red **Book my service**. Tier prices (Basic $149 / Standard $229 / Logbook $329, the
   owner-set prices from §7: change them in all places) show in question 1.
 - No header (PREVIEW 2026-12-02, owner): top-left logo and "Main site" link both removed so ad visitors have no way off the page except booking. Before that both went to /; 4 of 43 ad landing-page visitors 25 Nov to 2 Dec left to the homepage.
+- **DRAFT (not live, owner 2026-12-02): `book-service-videos.html` (`/book-service-videos`, preview only)** = /book-service plus a swipeable strip of six silent 6 s workshop clips above the eyebrow (`images/workshop-clips/*.mp4` + posters, 540x960, cut from Jitty's Instagram reels with English captions burned in: oil-service, leak-check, oil-leak-fixed, paint-panel, crash-repair, airbag-light). Plays only on-screen clips, drifts one card every 2.6 s until touched, GA `clips_swipe`. Owner plans to add it to /book-service after ~3 days of testing the current look. Full reels kept in `~/Downloads/Autodrive downloads/Ads landing page videos/source/`.
 - Questions (every answer a decision): service tier (with a one-line "what's in it"); make (Toyota, Mazda, Honda,
   Nissan, Hyundai, Ford, Volkswagen, Another make → "Which make is it?"; list changed 2026-12-01); model and year (text); km band (4 bands);
   drop-off day (calendar, today until 11am, up to 14 days, no Sundays); Morning / Midday / Afternoon; full name +
