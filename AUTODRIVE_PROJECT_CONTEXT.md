@@ -305,6 +305,7 @@ Some real-photo filenames contain spaces and **must stay URL-encoded (`%20`)** i
 - **Customer reviews section** near the top of the homepage — real Google reviews, grouped
   by category, shortened to ~90-char snippets with a more/less toggle.
 - **Google Analytics 4** (`G-5QT9NZ63W1`) with contact-event tracking on call/WhatsApp/form.
+  - **Team devices (LIVE 2026-12-02, owner):** open any page once with `?team=on` on a phone/laptop; it stores `ad_team` in localStorage and every GA config on that device sends `traffic_type: internal` (main.js and the inline tags on book-service, book-service-videos, cars, find-my-car). `?team=off` undoes it. A banner confirms. localStorage is per site, so do it on the live site (and separately on the preview if needed). GA4 Admin > Data filters > Internal Traffic (traffic_type = internal, Exclude) set to Active 2026-12-02.
 - **Three-tier service pricing** on the home + services pages (`#service-special` section,
   added 2026-07-22 from the owner's pricing graphic — this **replaced** the old single "$129
   Basic Service special"). Tiers, all "from only" + T&Cs:
