@@ -75,7 +75,20 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){ dataLayer.push(arguments); }
   gtag("js", new Date());
-  gtag("config", "G-5QT9NZ63W1");
+  var adTeam = false;   // team devices: open any page once with ?team=on (undo with ?team=off); their visits are tagged internal and filtered out of GA (owner 2026-12-02)
+  try {
+    var q = location.search;
+    if (/[?&]team=on\b/.test(q)) localStorage.setItem("ad_team", "1");
+    if (/[?&]team=off\b/.test(q)) localStorage.removeItem("ad_team");
+    adTeam = localStorage.getItem("ad_team") === "1";
+    if (/[?&]team=(on|off)\b/.test(q)) document.addEventListener("DOMContentLoaded", function () {
+      var n = document.createElement("div");
+      n.textContent = adTeam ? "This device is now marked as AutoDrive team. Your visits won't count in Analytics." : "Team mark removed. This device counts as a normal visitor again.";
+      n.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#111;color:#fff;border:2px solid #C01418;border-radius:10px;padding:12px 14px;font:600 14px/1.4 system-ui,sans-serif;text-align:center";
+      document.body.appendChild(n); setTimeout(function () { n.remove(); }, 6000);
+    });
+  } catch (e) {}
+  gtag("config", "G-5QT9NZ63W1", adTeam ? { traffic_type: "internal" } : {});
 </script>
 </head>
 <body>
