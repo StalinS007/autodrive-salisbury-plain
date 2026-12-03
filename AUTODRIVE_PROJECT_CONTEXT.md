@@ -2,7 +2,7 @@
 
 **This is the one file to read first.** It replaces the older handoff notes and is kept
 current. Any Claude Code session (on Mac, phone, or the web app) should start here before
-touching the site. Last verified against the live code: **2026-12-02**.
+touching the site. Last verified against the live code: **2026-12-03**.
 
 > The other markdown files in this repo are historical and superseded:
 > - `Summary Website.md` — **OUTDATED**, describes an old black/industrial design that no
@@ -556,13 +556,12 @@ Instagram bio and Marketplace-style sharing. URL: `/cars`.
   showed as `cars_page / (not set)`).
 - Not in the main nav and not linked from other pages; it's the link for Jitty's Instagram. Indexable, canonical `/cars`.
 
-## 7h. Book a service landing page — `book-service.html` (`/book-service`, LIVE on main 2026-11-25, owner approved; all-makes version LIVE 2026-12-01; no-header version LIVE 2026-12-02)
+## 7h. Book a service landing page — `book-service.html` (`/book-service`, LIVE on main 2026-11-25, owner approved; all-makes version LIVE 2026-12-01; no-header version LIVE 2026-12-02; back to Japanese cars 2026-12-03 on PREVIEW, awaiting go-live)
 - For the Google Ads service campaign (owner 2026-11-25: target **Japanese cars**, "less of a headache"; **changed 2026-12-01 to ALL makes and models**
-  at Jitty's request, European included, for the 10-day ad test 1 to 10 Dec; three tiers;
+  at Jitty's request, European included, for the 10-day ad test 1 to 10 Dec; **owner 2026-12-03: back to Japanese cars** (all-makes days 1-3 got 0 forms; last week's Japanese version got 2); three tiers;
   same-day to next-day turnaround; a few questions, then straight to WhatsApp). noindex, not in the nav.
 - Same Typeform format as the /cars test drive form, self-contained (own CSS/JS + GA tag, no ?v= bump). Welcome
-  (owner 2026-11-25: simple question style, **NO AI pictures**, so no photo at all): eyebrow "Japanese · European · Korean ·
-  Australian", h1 **"Quality service for all makes & models"** (red part; 2026-12-01, was "Japanese cars" from 2026-11-27, before that "Showroom-level quality service for Japanese cars, with 14+ years of experience"; welcome screen centred and compact on phones) (owner: straight to the
+  (owner 2026-11-25: simple question style, **NO AI pictures**, so no photo at all): eyebrow "Toyota · Mazda · Honda · Nissan · Subaru · Mitsubishi", h1 **"Quality service for Japanese cars"** (red part; restored 2026-12-03 after "all makes & models" 2026-12-01 to 03; first set 2026-11-27, before that "Showroom-level quality service for Japanese cars, with 14+ years of experience"; welcome screen centred and compact on phones) (owner: straight to the
   point for Google; "Are you looking to..." pain-point openers are for Meta ads), "Most cars
   done the same day or the next day. Three service levels, from $149.", the Jitty card (real headshot, 14+ years,
   mechanic and owner, address), red **Book my service**. Tier prices (Basic $149 / Standard $229 / Logbook $329, the
