@@ -253,6 +253,7 @@
     { k: "make", q: "What make is your car?", ch: ["Toyota", "Mazda", "Honda", "Nissan", "Hyundai", "Ford", "Volkswagen", "Another make"] },
     { k: "otherMake", q: "Which make is it?", text: true, ph: "e.g. Subaru", max: 30, when: function(){ return A.make === "Another make"; } },
     { k: "model", q: "What model and year?", text: true, ph: "e.g. 2015 Corolla", max: 60 },
+    { k: "rego", q: "What is the rego?", text: true, ph: "e.g. S123ABC", max: 12 },
     { k: "km", q: "Roughly how many km has it done?", ch: ["Under 50,000 km", "50,000 to 100,000 km", "100,000 to 150,000 km", "Over 150,000 km"] },
     { k: "day", q: "Which day can you drop it off?", cal: true },
     { k: "slot", q: "What time suits you?", ch: ["Morning", "Midday", "Afternoon"] },
@@ -295,7 +296,7 @@
   }
 
   function rows(){
-    return [["Service", A.tier], ["Car", make() + ", " + A.model], ["Km", A.km], ["Drop-off", A.day + ", " + A.slot.toLowerCase()],
+    return [["Service", A.tier], ["Car", make() + ", " + A.model], ["Rego", A.rego], ["Km", A.km], ["Drop-off", A.day + ", " + A.slot.toLowerCase()],
             ["Name", A.name], ["Phone", A.phone], ["Email", A.email]];
   }
   function send(){
