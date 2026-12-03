@@ -2,7 +2,7 @@
 
 **This is the one file to read first.** It replaces the older handoff notes and is kept
 current. Any Claude Code session (on Mac, phone, or the web app) should start here before
-touching the site. Last verified against the live code: **2026-12-02**.
+touching the site. Last verified against the live code: **2026-12-03**.
 
 > The other markdown files in this repo are historical and superseded:
 > - `Summary Website.md` — **OUTDATED**, describes an old black/industrial design that no
@@ -556,18 +556,19 @@ Instagram bio and Marketplace-style sharing. URL: `/cars`.
   showed as `cars_page / (not set)`).
 - Not in the main nav and not linked from other pages; it's the link for Jitty's Instagram. Indexable, canonical `/cars`.
 
-## 7h. Book a service landing page — `book-service.html` (`/book-service`, LIVE on main 2026-11-25, owner approved; all-makes version LIVE 2026-12-01; no-header version LIVE 2026-12-02)
+## 7h. Book a service landing page — `book-service.html` (`/book-service`, LIVE on main 2026-11-25, owner approved; all-makes version LIVE 2026-12-01; no-header version LIVE 2026-12-02; clips strip + "Send my booking" + call/listing after sending LIVE 2026-12-04)
 - For the Google Ads service campaign (owner 2026-11-25: target **Japanese cars**, "less of a headache"; **changed 2026-12-01 to ALL makes and models**
-  at Jitty's request, European included, for the 10-day ad test 1 to 10 Dec; three tiers;
+  at Jitty's request, European included, for the 10-day ad test 1 to 10 Dec; owner 2026-12-03 tried Japanese again on preview, then 2026-12-04 kept **all makes** to match the ad (price headlines pinned first, listing off until Mon 7 Dec review); three tiers;
   same-day to next-day turnaround; a few questions, then straight to WhatsApp). noindex, not in the nav.
 - Same Typeform format as the /cars test drive form, self-contained (own CSS/JS + GA tag, no ?v= bump). Welcome
-  (owner 2026-11-25: simple question style, **NO AI pictures**, so no photo at all): eyebrow "Japanese · European · Korean ·
-  Australian", h1 **"Quality service for all makes & models"** (red part; 2026-12-01, was "Japanese cars" from 2026-11-27, before that "Showroom-level quality service for Japanese cars, with 14+ years of experience"; welcome screen centred and compact on phones) (owner: straight to the
+  (owner 2026-11-25: simple question style, **NO AI pictures**, so no photo at all): eyebrow "Japanese · European · Korean · Australian", h1 **"Quality service for all makes & models"** (red part; 2026-12-01; "Japanese cars" from 2026-11-27, before that "Showroom-level quality service for Japanese cars, with 14+ years of experience"; welcome screen centred and compact on phones) (owner: straight to the
   point for Google; "Are you looking to..." pain-point openers are for Meta ads), "Most cars
   done the same day or the next day. Three service levels, from $149.", the Jitty card (real headshot, 14+ years,
   mechanic and owner, address), red **Book my service**. Tier prices (Basic $149 / Standard $229 / Logbook $329, the
   owner-set prices from §7: change them in all places) show in question 1.
 - No header (LIVE 2026-12-02, owner: "fewer options to click, only one thing"): top-left logo and "Main site" link both removed so ad visitors have no way off the page except booking. Before that both went to /; 4 of 43 ad landing-page visitors 25 Nov to 2 Dec left to the homepage.
+- **LIVE 2026-12-04 (owner approved):** /book-service itself now carries the workshop clips strip (same six clips and script as the service preview landing page); the last step's button reads **"Send my booking"** (full width, no "press Enter"); the done screen adds a **Call 0432 520 230** button (no "Want to talk" line, owner 2026-12-04) (GA `phone_click`, placement book_service_done) and a Google-listing style card (5.0 stars, 31 Google reviews as of 2026-12-02 — update the count now and then; address; hours; **Get directions** to Google Maps, GA `directions_click`). Submitting on the preview emails Jitty a real booking, so test with the name "TEST Please ignore".
+- **"Service preview landing page" (owner's name for it from 2026-12-02; DRAFT, not live): `book-service-videos.html` (`/book-service-videos`, preview only)** = /book-service plus a swipeable strip of six silent 6 s workshop clips above the eyebrow (`images/workshop-clips/*.mp4` + posters, 540x960, cut from Jitty's Instagram reels with English captions burned in: oil-service, leak-check, oil-leak-fixed, paint-panel, crash-repair, airbag-light). Plays only on-screen clips, drifts one card every 2.6 s until touched, GA `clips_swipe`. Owner plans to add it to /book-service after ~3 days of testing the current look. Full reels kept in `~/Downloads/Autodrive downloads/Ads landing page videos/source/`.
 - Questions (every answer a decision): service tier (with a one-line "what's in it"); make (Toyota, Mazda, Honda,
   Nissan, Hyundai, Ford, Volkswagen, Another make → "Which make is it?"; list changed 2026-12-01); model and year (text); km band (4 bands);
   drop-off day (calendar, today until 11am, up to 14 days, no Sundays); Morning / Midday / Afternoon; full name +
