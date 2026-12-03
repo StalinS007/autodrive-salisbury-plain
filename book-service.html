@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Quality Service for Japanese Cars | AutoDrive Salisbury Plain</title>
-<meta name="description" content="Book a service for your Toyota, Mazda, Honda, Nissan, Subaru or Mitsubishi at AutoDrive Salisbury Plain. Basic from $149, Standard from $229, Logbook Servicing from $329. Most cars done same day or next day." />
+<title>Quality Service for All Makes &amp; Models | AutoDrive Salisbury Plain</title>
+<meta name="description" content="Book a service for any make or model (Japanese, European, Korean and more) at AutoDrive Salisbury Plain. Basic from $149, Standard from $229, Logbook Servicing from $329. Most cars done same day or next day." />
 <meta name="robots" content="noindex" />
 <link rel="canonical" href="https://autodrivesalisburyplain.com.au/book-service" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://autodrivesalisburyplain.com.au/book-service" />
-<meta property="og:title" content="Quality service for Japanese cars | AutoDrive" />
+<meta property="og:title" content="Quality service for all makes &amp; models | AutoDrive" />
 <meta property="og:description" content="Basic from $149, Standard from $229, Logbook Servicing from $329. Most cars done same day or next day." />
 <meta property="og:image" content="https://autodrivesalisburyplain.com.au/images/jitty-headshot.jpg" />
 <link rel="icon" type="image/png" href="/images/logo-autodrive.png" />
@@ -17,7 +17,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <!--
-  BOOK A SERVICE — the landing page for the Google Ads service campaign (owner, 25 Nov 2026: target Japanese cars; 1 Dec all makes; 3 Dec back to Japanese cars,
+  4 Dec 2026 (owner): workshop clips strip on top; last step button "Send my booking"; after sending, a Call Jitty button and the listing details.
+  BOOK A SERVICE — the landing page for the Google Ads service campaign (owner, 25 Nov 2026: target Japanese cars; 1 Dec 2026: ALL makes and models,
   three service tiers, same-day or next-day turnaround, a few questions, then the booking is emailed).
   Same format as the car pages on /cars (Cameron Whitters' Typeform): a welcome screen, then one question per
   screen with lettered answers. Submitting emails the booking straight to AutoDrive (no WhatsApp hop). Every answer is a decision
@@ -38,6 +39,17 @@
   .wrap{max-width:1180px; margin:0 auto; padding:0 16px;}
 
 
+  /* Workshop clips strip (owner 2026-12-04): silent loops cut from Jitty's Instagram reels, English captions burned in */
+  .wel__in{grid-template-columns:minmax(0,1fr);}
+  .wel__txt{width:100%; min-width:0;}
+  .wel__txt .wel__by{max-width:480px; margin:0 auto 18px;}
+  .clips{width:calc(100% + 36px); margin:0 -18px 16px; position:relative;}
+  .clips__track{display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 18px; padding:0 18px; scrollbar-width:none; -webkit-overflow-scrolling:touch;}
+  .clips__track::-webkit-scrollbar{display:none;}
+  .clip{flex:none; width:128px; aspect-ratio:9/16; border-radius:10px; overflow:hidden; background:#1c1c20; scroll-snap-align:start; border:1px solid #2a2a30; position:relative;}
+  .clip video{width:100%; height:100%; object-fit:cover; display:block;}
+  .clips__note{margin:8px 0 0; font-size:11.5px; color:#8d8d94; letter-spacing:.02em;}
+  @media (min-width:600px){ .clips{width:100%; margin:0 0 18px;} .clips__track{padding:0; scroll-padding:0;} .clip{width:150px;} }
   /* Welcome screen: centred, compact on phones */
   .wel__in{max-width:620px; margin:0 auto; min-height:calc(100vh - 90px); display:grid; gap:0; align-content:center; justify-items:center; text-align:center; padding:28px 18px 32px;}
   .wel__eye{margin:0 0 10px; color:#a1a1aa; font-size:11.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;}
@@ -120,6 +132,16 @@
   .tf__err{display:inline-block; margin:16px 0 0; background:#3a1214; color:#fca5a5; font-size:14.5px; font-weight:600; padding:6px 10px; border-radius:4px;}
   .tf__sum{list-style:none; padding:0; margin:0 0 6px; display:grid; gap:6px; font-size:15.5px; color:#d4d4d8;}
   .tf__sum b{color:#fff; font-weight:700;}
+  /* After the booking is sent (owner 2026-12-04): call Jitty, then the Google listing details */
+  .tf-send{width:100%; padding:16px; font-size:18px;}
+  .tf__talk{margin:24px 0 8px; color:#e4e4e7; font-weight:700; font-size:16px;}
+  .tf__call{width:100%; padding:15px; font-size:17px;}
+  .tf__place{margin-top:16px; border:1px solid #2e2e33; border-radius:10px; padding:14px 16px; background:#17171a; text-align:left; font-size:14px; color:#a1a1aa; line-height:1.45;}
+  .tf__place b{display:block; color:#fff; font-size:17px;}
+  .tf__place .st{color:#fbbc04; letter-spacing:1px;}
+  .tf__place .ad{margin-top:8px; color:#e4e4e7;}
+  .tf__dir{display:block; margin-top:12px; padding:11px; border:2px solid #3f3f46; border-radius:8px; color:#fff; font-weight:700; font-size:15px; text-align:center; text-decoration:none;}
+  .tf__dir:hover{border-color:#71717a;}
   .tf__wa{background:var(--wa);}
   .tf__wa:hover{background:#178a45;}
   .tf__after{margin:16px 0 0; font-size:15px; color:#d4d4d8; line-height:1.45;}
@@ -160,8 +182,19 @@
 <main class="wel" id="wel">
   <div class="wel__in">
     <div class="wel__txt">
-      <p class="wel__eye">Toyota · Mazda · Honda · Nissan · Subaru · Mitsubishi</p>
-      <h1>Quality service for <span>Japanese cars</span></h1>
+      <div class="clips" id="clips" aria-label="Jitty at work in the workshop">
+        <div class="clips__track" id="clipsTrack">
+          <div class="clip"><video muted loop playsinline preload="none" poster="/images/workshop-clips/oil-service.jpg" aria-label="Subaru Outback on the hoist, 170,000 km"><source src="/images/workshop-clips/oil-service.mp4" type="video/mp4"></video></div>
+          <div class="clip"><video muted loop playsinline preload="none" poster="/images/workshop-clips/leak-check.jpg" aria-label="Finding oil leaks under a Mazda"><source src="/images/workshop-clips/leak-check.mp4" type="video/mp4"></video></div>
+          <div class="clip"><video muted loop playsinline preload="none" poster="/images/workshop-clips/oil-leak-fixed.jpg" aria-label="Engine oil leak fixed"><source src="/images/workshop-clips/oil-leak-fixed.mp4" type="video/mp4"></video></div>
+          <div class="clip"><video muted loop playsinline preload="none" poster="/images/workshop-clips/paint-panel.jpg" aria-label="Bumper and paint work"><source src="/images/workshop-clips/paint-panel.mp4" type="video/mp4"></video></div>
+          <div class="clip"><video muted loop playsinline preload="none" poster="/images/workshop-clips/crash-repair.jpg" aria-label="Taking a damaged car apart to fix it"><source src="/images/workshop-clips/crash-repair.mp4" type="video/mp4"></video></div>
+          <div class="clip"><video muted loop playsinline preload="none" poster="/images/workshop-clips/airbag-light.jpg" aria-label="Diagnosing an airbag warning light"><source src="/images/workshop-clips/airbag-light.mp4" type="video/mp4"></video></div>
+        </div>
+        <p class="clips__note">Real jobs from our workshop &middot; swipe</p>
+      </div>
+      <p class="wel__eye">Japanese · European · Korean · Australian</p>
+      <h1>Quality service for <span>all makes &amp; models</span></h1>
       <p class="wel__lead">Most cars done <b>the same day or the next day</b>.<br>Three service levels, from $149.</p>
       <div class="wel__by">
         <img src="/images/jitty-headshot.jpg" alt="Jitty, owner of AutoDrive" width="60" height="60">
@@ -218,8 +251,8 @@
   ];
   var STEPS = [
     { k: "tier", q: "Which service does your car need?", ch: TIERS },
-    { k: "make", q: "What make is your car?", ch: ["Toyota", "Mazda", "Honda", "Nissan", "Subaru", "Mitsubishi", "Suzuki", "Another make"] },
-    { k: "otherMake", q: "Which make is it?", text: true, ph: "e.g. Hyundai", max: 30, when: function(){ return A.make === "Another make"; } },
+    { k: "make", q: "What make is your car?", ch: ["Toyota", "Mazda", "Honda", "Nissan", "Hyundai", "Ford", "Volkswagen", "Another make"] },
+    { k: "otherMake", q: "Which make is it?", text: true, ph: "e.g. Subaru", max: 30, when: function(){ return A.make === "Another make"; } },
     { k: "model", q: "What model and year?", text: true, ph: "e.g. 2015 Corolla", max: 60 },
     { k: "km", q: "Roughly how many km has it done?", ch: ["Under 50,000 km", "50,000 to 100,000 km", "100,000 to 150,000 km", "Over 150,000 km"] },
     { k: "day", q: "Which day can you drop it off?", cal: true },
@@ -286,7 +319,14 @@
       $("tfBar").style.width = "100%";
       h = '<h2 class="tf__h" id="tfH">Done, ' + esc(A.name.split(" ")[0]) + '. Your booking is in.</h2>' +
         '<p class="tf__help">We\'ll be in touch shortly, so keep a lookout.</p>' +
-        '<ul class="tf__sum">' + rows().map(function(r){ return "<li><b>" + r[0] + ":</b> " + esc(r[1]) + "</li>"; }).join("") + "</ul>";
+        '<ul class="tf__sum">' + rows().map(function(r){ return "<li><b>" + r[0] + ":</b> " + esc(r[1]) + "</li>"; }).join("") + "</ul>" +
+        '<p class="tf__talk">Want to talk to Jitty now?</p>' +
+        '<a class="tf-btn tf__call" href="tel:+61432520230" data-end="call"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call 0432 520 230</a>' +
+        '<div class="tf__place"><b>AutoDrive Salisbury Plain</b>' +
+          '<span style="color:#fff;font-weight:700">5.0</span> <span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span> (31 Google reviews)<br>Car service &amp; repair centre' +
+          '<div class="ad">6 Lolands Rd, Salisbury Plain SA 5109</div>Mon to Fri 9:30 am to 5:30 pm &middot; Sat 9:30 am to 3:30 pm' +
+          '<a class="tf__dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=AutoDrive+Salisbury+Plain,+6+Lolands+Rd,+Salisbury+Plain+SA+5109" target="_blank" rel="noopener" data-end="directions">Get directions</a>' +
+        '</div>';
     } else {
       h = '<h2 class="tf__h" id="tfH"><span class="tf__n">' + (I + 1) + ARROW + "</span>" + esc(s.q) + "</h2>";
       var ok = '<div class="tf__act"><button type="button" class="tf-btn" data-ok>OK</button><span class="tf-key">press <b>Enter &crarr;</b></span></div>';
@@ -303,7 +343,7 @@
       } else if (s.contact){
         h += '<div class="tf__fs">' + FIELDS.map(function(f, j){
           return '<div><label for="' + f.id + '">' + f.l + '</label><input class="tf__in" id="' + f.id + '" type="' + f.t + '" inputmode="' + f.im + '" maxlength="' + f.max + '" autocomplete="' + f.ac + '" placeholder="' + f.ph + '" value="' + esc(A[f.k] || "") + '" enterkeyhint="' + (j < 2 ? "next" : "done") + '"></div>';
-        }).join("") + "</div>" + ok;
+        }).join("") + "</div>" + '<div class="tf__act"><button type="button" class="tf-btn tf-send" data-ok>Send my booking</button></div>';
       } else {
         h += '<input class="tf__in" id="tfIn" type="text" maxlength="' + s.max + '" autocomplete="off" placeholder="' + esc(s.ph) + '" value="' + esc(A[s.k] || "") + '" aria-labelledby="tfH" enterkeyhint="next">' + ok;
       }
@@ -380,6 +420,8 @@
   $("tfStage").addEventListener("click", function(e){
     var b = e.target.closest(".tf__c, .tf__d");
     if (b && !b.disabled){ pick(b); return; }
+    var endTap = e.target.closest("[data-end]");
+    if (endTap){ track(endTap.getAttribute("data-end") === "call" ? "phone_click" : "directions_click", { placement: "book_service_done" }); return; }
     if (e.target.closest("[data-ok]")){ next(); return; }
     if (e.target.closest("#tfBack")){ close(); return; }
   });
@@ -407,6 +449,26 @@
   });
   window.addEventListener("popstate", function(){ if (on){ pushed = false; hide(); } });
   if (location.hash === "#book") open("link");
+})();
+</script>
+<script>
+/* Workshop clips: play only what is on screen, drift one card every 2.6 s, stop drifting once someone touches it */
+(function(){
+  var t=document.getElementById("clipsTrack"); if(!t) return;
+  var vids=[].slice.call(t.querySelectorAll("video")), user=false, sent=false;
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target; if(e.isIntersecting){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause(); }); },{root:t,threshold:.5});
+    vids.forEach(function(v){ io.observe(v); });
+  } else vids.forEach(function(v){ v.play(); });
+  function stop(){ user=true; if(!sent && typeof gtag==="function"){ sent=true; gtag("event","clips_swipe",{page:"book-service"}); } }
+  ["touchstart","pointerdown","wheel"].forEach(function(n){ t.addEventListener(n,stop,{passive:true}); });
+  if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  setInterval(function(){
+    if(user || document.hidden) return;
+    var step=t.querySelector(".clip").offsetWidth+8;
+    if(t.scrollLeft+t.clientWidth>=t.scrollWidth-4) t.scrollTo({left:0,behavior:"smooth"});
+    else t.scrollBy({left:step,behavior:"smooth"});
+  },2600);
 })();
 </script>
 </body>
