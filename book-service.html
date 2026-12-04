@@ -252,7 +252,9 @@
     { k: "tier", q: "Which service does your car need?", ch: TIERS },
     { k: "make", q: "What make is your car?", ch: ["Toyota", "Mazda", "Honda", "Nissan", "Hyundai", "Ford", "Volkswagen", "Another make"] },
     { k: "otherMake", q: "Which make is it?", text: true, ph: "e.g. Subaru", max: 30, when: function(){ return A.make === "Another make"; } },
-    { k: "model", q: "What model and year?", text: true, ph: "e.g. 2015 Corolla", max: 60 },
+    { k: "model", q: "What model and year?", fs: [   // rego sits under the model on the same screen (owner 2026-12-04)
+      { k: "model", id: "tfIn", l: "Model and year", ph: "e.g. 2015 Corolla", max: 60, err: "Please add the model and year." },
+      { k: "rego", id: "tfRego", l: "Rego", ph: "e.g. S123ABC", max: 12, err: "Please add the rego." } ] },
     { k: "km", q: "Roughly how many km has it done?", ch: ["Under 50,000 km", "50,000 to 100,000 km", "100,000 to 150,000 km", "Over 150,000 km"] },
     { k: "day", q: "Which day can you drop it off?", cal: true },
     { k: "slot", q: "What time suits you?", ch: ["Morning", "Midday", "Afternoon"] },
@@ -295,7 +297,7 @@
   }
 
   function rows(){
-    return [["Service", A.tier], ["Car", make() + ", " + A.model], ["Km", A.km], ["Drop-off", A.day + ", " + A.slot.toLowerCase()],
+    return [["Service", A.tier], ["Car", make() + ", " + A.model], ["Rego", A.rego], ["Km", A.km], ["Drop-off", A.day + ", " + A.slot.toLowerCase()],
             ["Name", A.name], ["Phone", A.phone], ["Email", A.email]];
   }
   function send(){
@@ -338,6 +340,10 @@
       } else if (s.cal){
         h += cal(A[s.k]);
         if (A[s.k]) h += ok;
+      } else if (s.fs){
+        h += '<div class="tf__fs">' + s.fs.map(function(f, j){
+          return '<div><label for="' + f.id + '">' + f.l + '</label><input class="tf__in" id="' + f.id + '" type="text" maxlength="' + f.max + '" autocomplete="off" placeholder="' + esc(f.ph) + '" value="' + esc(A[f.k] || "") + '" enterkeyhint="' + (j < s.fs.length - 1 ? "next" : "done") + '"></div>';
+        }).join("") + "</div>" + ok;
       } else if (s.contact){
         h += '<div class="tf__fs">' + FIELDS.map(function(f, j){
           return '<div><label for="' + f.id + '">' + f.l + '</label><input class="tf__in" id="' + f.id + '" type="' + f.t + '" inputmode="' + f.im + '" maxlength="' + f.max + '" autocomplete="' + f.ac + '" placeholder="' + f.ph + '" value="' + esc(A[f.k] || "") + '" enterkeyhint="' + (j < 2 ? "next" : "done") + '"></div>';
@@ -374,6 +380,14 @@
     if (s.contact){
       var bad = contact();
       if (bad){ err(bad[1]); $(bad[0]).focus(); return; }
+    } else if (s.fs){
+      var got = {};
+      for (var q = 0; q < s.fs.length; q++){
+        var f = s.fs[q], fv = $(f.id).value.replace(/\s+/g, " ").trim().slice(0, f.max);
+        if (!fv){ err(f.err); $(f.id).focus(); return; }
+        got[f.k] = fv;
+      }
+      for (var gk in got) A[gk] = got[gk];
     } else if (s.text){
       var val = $("tfIn").value.replace(/\s+/g, " ").trim().slice(0, s.max);
       if (!val){ err("Please fill this in."); return; }
@@ -434,8 +448,8 @@
     if (!s || s.end) return;
     if (e.key === "Enter"){
       if (tag === "button" || tag === "a") return;
-      if (s.contact && tag === "input"){
-        var ids = FIELDS.map(function(f){ return f.id; }), j = ids.indexOf(e.target.id);
+      if ((s.contact || s.fs) && tag === "input"){
+        var ids = (s.fs || FIELDS).map(function(f){ return f.id; }), j = ids.indexOf(e.target.id);
         if (j >= 0 && j < ids.length - 1 && !$(ids[j + 1]).value){ e.preventDefault(); $(ids[j + 1]).focus(); return; }
       }
       e.preventDefault(); next(); return;
