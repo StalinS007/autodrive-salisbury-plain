@@ -89,13 +89,13 @@ for make, models in MAKES:
     PAGES.append({
         "slug": make.lower() + "-service",
         "title": make + " Service Salisbury Plain | AutoDrive",
-        "desc": make + " servicing at AutoDrive Salisbury Plain, done by the mechanic who owns the workshop. "
+        "desc": make + " servicing at AutoDrive Salisbury Plain, your one-stop auto shop. "
                 "Basic from $149, Standard from $229, Logbook Servicing from $329. Most cars done same day or next day.",
         "og_title": make + " service in Salisbury Plain | AutoDrive",
-        "og_desc": "Serviced by the mechanic who owns the workshop. Basic from $149, Standard from $229, Logbook Servicing from $329.",
+        "og_desc": "Your one-stop auto shop in Salisbury Plain. Basic from $149, Standard from $229, Logbook Servicing from $329.",
         "eye": models,
         "h1": make + " service in <span>Salisbury Plain</span>",
-        "lead": DAY + "<br>Your " + make + " serviced by the mechanic who owns the workshop. From $149.",
+        "lead": DAY + "<br>The one-stop auto shop for your " + make + ". From $149.",
         "btn": "Book my " + make + " in",
         "make": make,
     })
