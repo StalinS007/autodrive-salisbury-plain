@@ -2,7 +2,7 @@
 
 **This is the one file to read first.** It replaces the older handoff notes and is kept
 current. Any Claude Code session (on Mac, phone, or the web app) should start here before
-touching the site. Last verified against the live code: **2026-12-03**.
+touching the site. Last verified against the live code: **2026-12-05**.
 
 > The other markdown files in this repo are historical and superseded:
 > - `Summary Website.md` — **OUTDATED**, describes an old black/industrial design that no
@@ -145,6 +145,9 @@ autodrive-salisbury-plain/
 ├── contact.html               # Contact + booking form + Google Map
 ├── find-my-car.html           # Car-finding programme application (Instagram bio link, unlisted, noindex)
 ├── cars.html                  # Cars for sale: marketplace-style stock grid, Enquire under each car (LIVE, §7g)
+├── book-service.html          # Ads landing page for the Google Ads service campaign (LIVE, §7h)
+├── mechanic-salisbury.html, logbook-service.html, <make>-service.html   # keyword-matched ads landing pages, GENERATED from book-service.html (PREVIEW ONLY, §7h)
+├── tools/make-ad-pages.py     # builds those pages; run it after any change to book-service.html
 ├── functions/cars/[slug].js   # Cloudflare Pages Function: each car's own page at /cars/<slug> (§7g)
 ├── _routes.json               # runs that function for /cars/* only; everything else stays plain static
 ├── assets/
@@ -577,6 +580,7 @@ Instagram bio and Marketplace-style sharing. URL: `/cars`.
   subject "SERVICE BOOKING: <name> | <tier, car> | <day, time>". End: "Done, <first>. Your booking is in." + "We'll be in touch shortly, so keep a lookout." + summary, no button. `/book-service#book` opens the questions directly.
 - GA4: `service_book_open`, `service_book_step` (step, question), `generate_lead` (lead_type service, service_tier,
   make, km_band, placement book_service), fired on submit. Typed text never goes to GA.
+- **Keyword-matched ads landing pages (PREVIEW ONLY, built 2026-12-05, owner: "Let's do 2 and 3" of the ads playbook = the ad matches the page, and one page per Colosseum keyword / ad group; NOT live, no ad points at them yet).** Ten pages, each /book-service with different welcome wording, all noindex, not in the nav or sitemap: `/mechanic-salisbury` (eyebrow "Servicing · Brakes · Repairs · Fault finding", h1 "Your local mechanic in Salisbury Plain", button "Book my car in"; question 1 becomes "What does your car need?" with a fourth answer **"A repair, or a problem checked"** that opens a free-text "What's going on with the car?" and adds a Problem line to the booking email and done screen; added because mechanic searches brought 12 clicks and no booking on a page that only offered the three service tiers); `/logbook-service` (eyebrow "Warranty-safe · Logbook stamped", h1 "Logbook servicing for all makes & models", "from $329", tier question skipped: Logbook Servicing is pre-answered); `/toyota-service`, `/mazda-service`, `/nissan-service`, `/honda-service`, `/subaru-service`, `/mitsubishi-service`, `/hyundai-service`, `/kia-service` (eyebrow = five popular models, h1 "<Make> service in Salisbury Plain", lead says "Independent workshop, not a dealership", make question skipped). GA `placement` on `generate_lead` = the slug with underscores (e.g. `mechanic_salisbury`, `toyota_service`), `<slug>_done` on the call/directions taps; everything else (events, booking email, clips strip, prices) is identical to /book-service. **These files are GENERATED: never edit them by hand.** Change `book-service.html` or the wording in `tools/make-ad-pages.py`, then run `python3 tools/make-ad-pages.py` from the repo root (it stops with a clear message if book-service.html changed in a way it does not recognise). Any future change to /book-service (prices, questions, review count) needs that script run again so the copies stay in step. Keyword research behind the choice: `~/Downloads/Autodrive downloads/Google Ads/keyword-research-2026-12.md`; ad drafts per ad group: `ad-groups-draft-2026-12.md` in the same folder.
 - **Parked (owner 2026-11-25, "do it later"): send bookings straight to AutoDrive's WhatsApp on Enter** (no WhatsApp hop
   for the customer) via the WhatsApp Cloud API from a Cloudflare function. Blocked: Stalin has only PARTIAL access to
   the AutoDrive Meta business portfolio (id 344224402104841, no WhatsApp accounts yet); the owner of the portfolio must

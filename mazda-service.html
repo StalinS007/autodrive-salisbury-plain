@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Mazda Service Salisbury Plain | Independent Workshop | AutoDrive</title>
+<meta name="description" content="Mazda servicing at AutoDrive Salisbury Plain, an independent workshop (not a Mazda dealership). Basic from $149, Standard from $229, Logbook Servicing from $329. Most cars done same day or next day." />
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://autodrivesalisburyplain.com.au/mazda-service" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://autodrivesalisburyplain.com.au/mazda-service" />
+<meta property="og:title" content="Mazda service in Salisbury Plain | AutoDrive" />
+<meta property="og:description" content="Independent workshop. Basic from $149, Standard from $229, Logbook Servicing from $329." />
+<meta property="og:image" content="https://autodrivesalisburyplain.com.au/images/jitty-headshot.jpg" />
+<link rel="icon" type="image/png" href="/images/logo-autodrive.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<!--
+  GENERATED FILE: /mazda-service is built from book-service.html by tools/make-ad-pages.py. Do not edit it by hand;
+  change book-service.html (or the wording in that script) and run the script again.
+  4 Dec 2026 (owner): workshop clips strip on top; last step button "Send my booking"; after sending, a Call Jitty button and the listing details.
+  BOOK A SERVICE — the landing page for the Google Ads service campaign (owner, 25 Nov 2026: target Japanese cars; 1 Dec 2026: ALL makes and models,
+  three service tiers, same-day or next-day turnaround, a few questions, then the booking is emailed).
+  Same format as the car pages on /cars (Cameron Whitters' Typeform): a welcome screen, then one question per
+  screen with lettered answers. Submitting emails the booking straight to AutoDrive (no WhatsApp hop). Every answer is a decision
+  (no "not sure" options). Self-contained: no styles.css / main.js, so no ?v= bump needed when this file changes.
+  Prices are the owner-set tiers from the home + services pages; change them in BOTH places.
+-->
+<style>
+  :root{
+    --red:#C01418; --red-dk:#930E12; --ink:#0E0E0E; --charcoal:#1C1C1E; --wa:#1FA855;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{margin:0; background:var(--ink); color:#fff; font-family:Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif; font-size:16px; line-height:1.5;}
+  img{display:block; max-width:100%;}
+  a{color:inherit;}
+  button{font:inherit;}
+  [hidden]{display:none !important;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 16px;}
+
+
+  /* Workshop clips strip (owner 2026-12-04): silent loops cut from Jitty's Instagram reels, English captions burned in */
+  .wel__in{grid-template-columns:minmax(0,1fr);}
+  .wel__txt{width:100%; min-width:0;}
+  .wel__txt .wel__by{max-width:480px; margin:0 auto 18px;}
+  .clips{width:calc(100% + 36px); margin:0 -18px 16px; position:relative;}
+  .clips__track{display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 18px; padding:0 18px; scrollbar-width:none; -webkit-overflow-scrolling:touch;}
+  .clips__track::-webkit-scrollbar{display:none;}
+  .clip{flex:none; width:128px; aspect-ratio:9/16; border-radius:10px; overflow:hidden; background:#1c1c20; scroll-snap-align:start; border:1px solid #2a2a30; position:relative;}
+  .clip video{width:100%; height:100%; object-fit:cover; display:block;}
+  .clips__note{margin:8px 0 0; font-size:11.5px; color:#8d8d94; letter-spacing:.02em;}
+  @media (min-width:600px){ .clips{width:100%; margin:0 0 18px;} .clips__track{padding:0; scroll-padding:0;} .clip{width:150px;} }
+  /* Welcome screen: centred, compact on phones */
+  .wel__in{max-width:620px; margin:0 auto; min-height:calc(100vh - 90px); display:grid; gap:0; align-content:center; justify-items:center; text-align:center; padding:28px 18px 32px;}
+  .wel__eye{margin:0 0 10px; color:#a1a1aa; font-size:11.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;}
+  .wel h1{margin:0 0 10px; font-size:clamp(26px,4.2vw,40px); font-weight:800; line-height:1.12; letter-spacing:-.015em; text-wrap:balance;}
+  .wel h1 span{color:var(--red);}
+  .wel__lead{margin:0 0 16px; font-size:16px; line-height:1.45; color:#e4e4e7; text-wrap:balance;}
+  .wel__lead b{color:#fff;}
+  .wel__by{display:flex; align-items:center; gap:12px; margin:0 0 18px; padding:9px 14px 9px 10px; border:1px solid #34343a; border-radius:10px; background:#1c1c20; text-align:left;}
+  .wel__by img{width:46px; height:46px; border-radius:50%; object-fit:cover; flex:none; border:2px solid var(--red);}
+  .wel__by p{margin:0; font-size:12.5px; line-height:1.4; color:#a1a1aa;}
+  .wel__by .wel__byN{font-size:14.5px; font-weight:800; color:#fff;}
+  .wel__by .wel__byN span{font-weight:600; color:#d4d4d8; font-size:13px;}
+  .wel__go{display:flex; flex-direction:column; align-items:center; gap:8px; width:100%;}
+  .tf-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--red); color:#fff; border:0; border-radius:6px; font:inherit; font-weight:700; font-size:16px; line-height:1.2; padding:12px 26px; cursor:pointer; text-decoration:none;}
+  .tf-btn:hover{background:var(--red-dk);}
+  .tf-btn:focus-visible{outline:2px solid #fff; outline-offset:3px;}
+  .tf-btn svg{width:18px; height:18px; flex:none;}
+  .wel .tf-btn{width:100%; max-width:320px;}
+  .tf-key{font-size:12.5px; color:#a1a1aa;}
+  .tf-key b{font-weight:700; color:#d4d4d8;}
+  @media (hover:none){ .tf-key{display:none;} }
+  @media (min-width:900px){
+    .wel__lead{font-size:17px;}
+    .wel__by img{width:52px; height:52px;}
+  }
+  .foot{border-top:1px solid #222226; padding:18px 0 28px; font-size:13.5px; color:#8d8d94;}
+  .foot p{margin:0 0 4px;}
+
+  /* Questions, one per screen */
+  .tf{position:fixed; inset:0; z-index:70; background:var(--ink); color:#fff; display:flex; flex-direction:column;}
+  .tf__bar{height:4px; background:#2a2a2e; flex:none;}
+  .tf__bar i{display:block; height:100%; width:0; background:var(--red); transition:width .35s ease;}
+  .tf__top{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 10px 0 18px; flex:none;}
+  .tf__brand{font-size:12.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:#a1a1aa; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .tf__x{flex:none; width:42px; height:42px; border-radius:50%; border:0; background:transparent; color:#d4d4d8; display:grid; place-items:center; cursor:pointer;}
+  .tf__x:hover{background:#26262a; color:#fff;}
+  .tf__x svg{width:22px; height:22px;}
+  .tf__stage{flex:1; overflow-y:auto; display:flex; overscroll-behavior:contain;}
+  .tf__q{margin:auto; width:100%; max-width:720px; padding:20px 22px 90px; animation:tfIn .4s ease both;}
+  .tf__q.is-back{animation-name:tfBack;}
+  @keyframes tfIn{from{opacity:0; transform:translateY(40px)} to{opacity:1; transform:none}}
+  @keyframes tfBack{from{opacity:0; transform:translateY(-40px)} to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion:reduce){ .tf__q{animation:none;} }
+  .tf__h{margin:0 0 14px; font-size:clamp(21px,3vw,28px); font-weight:600; line-height:1.3;}
+  .tf__n{display:inline-flex; align-items:center; gap:3px; margin-right:9px; color:var(--red); font-size:15px; font-weight:700; vertical-align:3px;}
+  .tf__n svg{width:13px; height:13px;}
+  .tf__help{margin:0 0 22px; font-size:17px; color:#a1a1aa; line-height:1.45;}
+  .tf__ch{display:grid; gap:9px; width:100%; max-width:480px;}
+  .tf__c{display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:rgba(255,255,255,.06); color:#fff; border:1px solid rgba(255,255,255,.24); border-radius:6px; padding:10px 12px; font:inherit; font-size:18px; line-height:1.3; cursor:pointer; transition:background .15s, border-color .15s;}
+  .tf__c:hover{background:rgba(255,255,255,.12);}
+  .tf__c:focus-visible{outline:2px solid #fff; outline-offset:2px;}
+  .tf__c kbd{flex:none; display:grid; place-items:center; width:26px; height:26px; border:1px solid rgba(255,255,255,.45); border-radius:4px; font:inherit; font-size:13px; font-weight:700; background:var(--ink);}
+  .tf__c em{display:block; font-style:normal; font-size:14px; color:#a1a1aa; margin-top:2px;}
+  .tf__c .tf__tick{margin-left:auto; width:20px; height:20px; flex:none; opacity:0;}
+  .tf__c.is-on{border-color:var(--red); background:rgba(192,20,24,.24);}
+  .tf__c.is-on kbd{background:var(--red); border-color:var(--red);}
+  .tf__c.is-on em{color:#e4e4e7;}
+  .tf__c.is-on .tf__tick{opacity:1;}
+  .tf__cal{width:100%; max-width:460px;}
+  .tf__cal-m{margin:0 0 10px; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#a1a1aa;}
+  .tf__cal-g{display:grid; grid-template-columns:repeat(7, 1fr); gap:6px;}
+  .tf__cal-g > span{text-align:center; font-size:12px; font-weight:700; color:#a1a1aa; padding-bottom:2px;}
+  .tf__d{display:flex; flex-direction:column; align-items:center; justify-content:center; aspect-ratio:1/1; padding:0; background:rgba(255,255,255,.06); color:#fff; border:1px solid rgba(255,255,255,.24); border-radius:6px; font:inherit; font-size:17px; font-weight:600; line-height:1.1; cursor:pointer; transition:background .15s, border-color .15s;}
+  .tf__d small{font-size:9.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#a1a1aa;}
+  .tf__d:hover:not(:disabled){background:rgba(255,255,255,.14);}
+  .tf__d:focus-visible{outline:2px solid #fff; outline-offset:2px;}
+  .tf__d:disabled{background:none; border-color:transparent; color:#4b4b52; cursor:default;}
+  .tf__d:disabled small{color:#4b4b52;}
+  .tf__d.is-on{background:var(--red); border-color:var(--red);}
+  .tf__d.is-on small{color:#fff;}
+  .tf__c.is-blink, .tf__d.is-blink{animation:tfBlink .32s steps(2) 1;}
+  @keyframes tfBlink{50%{background:rgba(255,255,255,.02); border-color:rgba(255,255,255,.24);}}
+  .tf__in{display:block; width:100%; max-width:520px; background:transparent; border:0; border-bottom:2px solid rgba(255,255,255,.3); border-radius:0; color:#fff; font:inherit; font-size:clamp(21px,2.6vw,28px); padding:6px 0 8px; outline:0;}
+  .tf__in:focus{border-bottom-color:#fff;}
+  .tf__in::placeholder{color:#5f5f66;}
+  .tf__fs{width:100%; max-width:520px; display:grid; gap:18px; margin-bottom:6px;}
+  .tf__fs label{display:block; margin:0 0 2px; font-size:14px; font-weight:700; color:#a1a1aa;}
+  .tf__fs .tf__in{font-size:clamp(19px,2.2vw,24px);}
+  .tf__act{display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; margin-top:24px;}
+  .tf__err{display:inline-block; margin:16px 0 0; background:#3a1214; color:#fca5a5; font-size:14.5px; font-weight:600; padding:6px 10px; border-radius:4px;}
+  .tf__sum{list-style:none; padding:0; margin:0 0 6px; display:grid; gap:6px; font-size:15.5px; color:#d4d4d8;}
+  .tf__sum b{color:#fff; font-weight:700;}
+  /* After the booking is sent (owner 2026-12-04): call Jitty, then the Google listing details */
+  .tf-send{width:100%; padding:16px; font-size:18px;}
+  .tf__call{width:100%; padding:15px; font-size:17px; margin-top:22px;}
+  .tf__place{margin-top:16px; border:1px solid #2e2e33; border-radius:10px; padding:14px 16px; background:#17171a; text-align:left; font-size:14px; color:#a1a1aa; line-height:1.45;}
+  .tf__place b{display:block; color:#fff; font-size:17px;}
+  .tf__place .st{color:#fbbc04; letter-spacing:1px;}
+  .tf__place .ad{margin-top:8px; color:#e4e4e7;}
+  .tf__dir{display:block; margin-top:12px; padding:11px; border:2px solid #3f3f46; border-radius:8px; color:#fff; font-weight:700; font-size:15px; text-align:center; text-decoration:none;}
+  .tf__dir:hover{border-color:#71717a;}
+  .tf__wa{background:var(--wa);}
+  .tf__wa:hover{background:#178a45;}
+  .tf__after{margin:16px 0 0; font-size:15px; color:#d4d4d8; line-height:1.45;}
+  .tf__link{padding:0; border:0; background:none; font:inherit; color:#fff; text-decoration:underline; text-underline-offset:3px; cursor:pointer;}
+  .tf__nav{position:absolute; right:14px; bottom:calc(14px + env(safe-area-inset-bottom)); display:flex; gap:2px;}
+  .tf__nav button{width:42px; height:38px; border:0; background:var(--red); color:#fff; display:grid; place-items:center; cursor:pointer;}
+  .tf__nav button:first-child{border-radius:6px 0 0 6px;}
+  .tf__nav button:last-child{border-radius:0 6px 6px 0;}
+  .tf__nav button:disabled{opacity:.35; cursor:default;}
+  .tf__nav svg{width:20px; height:20px;}
+  body.no-scroll{overflow:hidden;}
+</style>
+<!-- Google tag (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5QT9NZ63W1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag("js", new Date());
+  var adTeam = false;   // team devices: open any page once with ?team=on (undo with ?team=off); their visits are tagged internal and filtered out of GA (owner 2026-12-02)
+  try {
+    var q = location.search;
+    if (/[?&]team=on\b/.test(q)) localStorage.setItem("ad_team", "1");
+    if (/[?&]team=off\b/.test(q)) localStorage.removeItem("ad_team");
+    adTeam = localStorage.getItem("ad_team") === "1";
+    if (/[?&]team=(on|off)\b/.test(q)) document.addEventListener("DOMContentLoaded", function () {
+      var n = document.createElement("div");
+      n.textContent = adTeam ? "This device is now marked as AutoDrive team. Your visits won't count in Analytics." : "Team mark removed. This device counts as a normal visitor again.";
+      n.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#111;color:#fff;border:2px solid #C01418;border-radius:10px;padding:12px 14px;font:600 14px/1.4 system-ui,sans-serif;text-align:center";
+      document.body.appendChild(n); setTimeout(function () { n.remove(); }, 6000);
+    });
+  } catch (e) {}
+  gtag("config", "G-5QT9NZ63W1", adTeam ? { traffic_type: "internal" } : {});
+</script>
+</head>
+<body>
+
+
+<main class="wel" id="wel">
+  <div class="wel__in">
+    <div class="wel__txt">
+      <div class="clips" id="clips" aria-label="Jitty at work in the workshop">
+        <div class="clips__track" id="clipsTrack">
+          <div class="clip"><video muted loop playsinline preload="none" poster="/images/workshop-clips/oil-service.jpg" aria-label="Subaru Outback on the hoist, 170,000 km"><source src="/images/workshop-clips/oil-service.mp4" type="video/mp4"></video></div>
+          <div class="clip"><video muted loop playsinline preload="none" poster="/images/workshop-clips/leak-check.jpg" aria-label="Finding oil leaks under a Mazda"><source src="/images/workshop-clips/leak-check.mp4" type="video/mp4"></video></div>
+          <div class="clip"><video muted loop playsinline preload="none" poster="/images/workshop-clips/oil-leak-fixed.jpg" aria-label="Engine oil leak fixed"><source src="/images/workshop-clips/oil-leak-fixed.mp4" type="video/mp4"></video></div>
+          <div class="clip"><video muted loop playsinline preload="none" poster="/images/workshop-clips/paint-panel.jpg" aria-label="Bumper and paint work"><source src="/images/workshop-clips/paint-panel.mp4" type="video/mp4"></video></div>
+          <div class="clip"><video muted loop playsinline preload="none" poster="/images/workshop-clips/crash-repair.jpg" aria-label="Taking a damaged car apart to fix it"><source src="/images/workshop-clips/crash-repair.mp4" type="video/mp4"></video></div>
+          <div class="clip"><video muted loop playsinline preload="none" poster="/images/workshop-clips/airbag-light.jpg" aria-label="Diagnosing an airbag warning light"><source src="/images/workshop-clips/airbag-light.mp4" type="video/mp4"></video></div>
+        </div>
+        <p class="clips__note">Real jobs from our workshop &middot; swipe</p>
+      </div>
+      <p class="wel__eye">Mazda2 · Mazda3 · CX-3 · CX-5 · BT-50</p>
+      <h1>Mazda service in <span>Salisbury Plain</span></h1>
+      <p class="wel__lead">Most cars done <b>the same day or the next day</b>.<br>Independent workshop, not a dealership. From $149.</p>
+      <div class="wel__by">
+        <img src="/images/jitty-headshot.jpg" alt="Jitty, owner of AutoDrive" width="60" height="60">
+        <div>
+          <p class="wel__byN">Jitty <span>&middot; 14+ years experience</span></p>
+          <p>Mechanic and owner, AutoDrive</p>
+          <p>6 Lolands Rd, Salisbury Plain SA 5109</p>
+        </div>
+      </div>
+      <div class="wel__go"><button class="tf-btn" id="welGo" type="button">Book my Mazda in</button><span class="tf-key">press <b>Enter &crarr;</b></span></div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>AutoDrive Salisbury Plain · 6 Lolands Rd, Salisbury Plain SA 5109</p>
+    <p>Prices are "from" and depend on your car. Jitty confirms the exact price before any work starts.</p>
+  </div>
+</footer>
+
+<div class="tf" id="tf" role="dialog" aria-modal="true" aria-label="Book a service" hidden>
+  <div class="tf__bar"><i id="tfBar"></i></div>
+  <div class="tf__top">
+    <span class="tf__brand">Book a service · AutoDrive</span>
+    <button class="tf__x" type="button" id="tfClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="tf__stage" id="tfStage"></div>
+  <div class="tf__nav">
+    <button type="button" id="tfUp" aria-label="Previous question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+    <button type="button" id="tfDown" aria-label="Next question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div>
+</div>
+
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function track(name, p){ if (typeof gtag === "function") gtag("event", name, p || {}); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+  // Bookings are emailed the moment they submit (owner 25 Nov 2026: no WhatsApp hop). Same Google Apps Script
+  // as the Find My Car alerts (tools/car-finder-alert.gs, v5+). TOKEN must match the script.
+  var ALERT_URL = "https://script.google.com/macros/s/AKfycbyi59OWP3JmG8kkcP8NTnY43CtMJU1BXX1RMByJ3f_vbACxki3rBnOmqRBhyBZzihjvHA/exec";
+  var ALERT_TOKEN = "ad-find-2026";
+  var sent = false;
+  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var TFTICK = '<svg class="tf__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+  var KEYS = "ABCDEFGH";
+
+  // The three owner-set tiers (same as the home + services pages)
+  var TIERS = [
+    { v: "Basic (from $149)", t: "Basic, from $149", sub: "Oil and filter change, safety inspection, fluids topped up" },
+    { v: "Standard (from $229)", t: "Standard, from $229", sub: "Basic plus air filter, battery test, brakes and fault-code scan" },
+    { v: "Logbook Servicing (from $329)", t: "Logbook Servicing, from $329", sub: "Standard plus cabin filter, fuel system treatment and a full report" }
+  ];
+  var STEPS = [
+    { k: "tier", q: "Which service does your car need?", ch: TIERS },
+    { k: "model", q: "What model and year?", fs: [   // rego sits under the model on the same screen (owner 2026-12-04)
+      { k: "model", id: "tfIn", l: "Model and year", ph: "e.g. 2015 Corolla", max: 60, err: "Please add the model and year." },
+      { k: "rego", id: "tfRego", l: "Rego", ph: "e.g. S123ABC", max: 12, err: "Please add the rego." } ] },
+    { k: "km", q: "Roughly how many km has it done?", ch: ["Under 50,000 km", "50,000 to 100,000 km", "100,000 to 150,000 km", "Over 150,000 km"] },
+    { k: "day", q: "Which day can you drop it off?", cal: true },
+    { k: "slot", q: "What time suits you?", ch: ["Morning", "Midday", "Afternoon"] },
+    { k: "contact", q: "Last one. Your details", contact: true },
+    { k: "end", end: true }
+  ];
+  var FIELDS = [
+    { k: "name", id: "tfIn", l: "Full name", t: "text", im: "text", ac: "name", ph: "First and last name", max: 70 },
+    { k: "phone", id: "tfPhone", l: "Phone number", t: "tel", im: "tel", ac: "tel", ph: "04XX XXX XXX", max: 20 },
+    { k: "email", id: "tfEmail", l: "Email", t: "email", im: "email", ac: "email", ph: "name@example.com", max: 90 }
+  ];
+  var A = {}, I = 0, on = false, busy = false, pushed = false, seen = {};
+
+  function vis(){ return STEPS.filter(function(s){ return !s.when || s.when(); }); }
+  function opt(c){ return typeof c === "string" ? { v: c, t: c } : c; }
+  function make(){ return A.make === "Another make" ? (A.otherMake || "") : A.make; }
+
+  // Calendar: this week to two weeks out. Today is open until 11am; closed Sundays.
+  var DN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+      MFULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function cal(sel){
+    var now = new Date(), t = new Date(now); t.setHours(0, 0, 0, 0);
+    var from = now.getHours() < 11 ? 0 : 1, to = 14;
+    var first = new Date(t), last = new Date(t);
+    first.setDate(t.getDate() - ((t.getDay() + 6) % 7));
+    last.setDate(t.getDate() + to);
+    last.setDate(last.getDate() + (7 - last.getDay()) % 7);
+    var m1 = first.getMonth(), m2 = last.getMonth();
+    var h = '<div class="tf__cal"><p class="tf__cal-m">' + MFULL[m1] + (m1 !== m2 ? " / " + MFULL[m2] : "") + " " + last.getFullYear() +
+      '</p><div class="tf__cal-g" role="radiogroup" aria-labelledby="tfH">' +
+      ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(function(d){ return "<span>" + d + "</span>"; }).join("");
+    for (var d = new Date(first); d <= last; d.setDate(d.getDate() + 1)){
+      var diff = Math.round((d - t) / 864e5), open = diff >= from && diff <= to && d.getDay() !== 0;
+      var v = (diff === 0 ? "Today, " : "") + DN[d.getDay()] + " " + d.getDate() + " " + MN[d.getMonth()], ok = open && sel === v;
+      var lab = diff === 0 ? "Today" : (d.getDate() === 1 ? MN[d.getMonth()] : "");
+      h += '<button type="button" class="tf__d' + (ok ? " is-on" : "") + '"' + (open ? ' data-v="' + v + '" role="radio" aria-checked="' + ok + '" aria-label="' + v + '"' : " disabled") + ">" +
+        d.getDate() + (lab ? "<small>" + lab + "</small>" : "") + "</button>";
+    }
+    return h + "</div></div>";
+  }
+
+  function rows(){
+    return [["Service", A.tier], ["Car", make() + ", " + A.model], ["Rego", A.rego], ["Km", A.km], ["Drop-off", A.day + ", " + A.slot.toLowerCase()],
+            ["Name", A.name], ["Phone", A.phone], ["Email", A.email]];
+  }
+  function send(){
+    if (sent) return;
+    sent = true;
+    try {
+      fetch(ALERT_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ token: ALERT_TOKEN, kind: "service", name: A.name, phone: A.phone, email: A.email,
+          what: A.tier.split(" (")[0] + ", " + make() + " " + A.model, when: A.day + ", " + A.slot.toLowerCase(), rows: rows(), page: location.href }) });
+    } catch (e) {}
+    track("generate_lead", { lead_type: "service", service_tier: A.tier.split(" (")[0], make: make(), km_band: A.km, placement: "mazda_service" });
+  }
+  function show(i, back){
+    var v = vis(), lastI = v.length - 1;
+    I = Math.max(0, Math.min(i, lastI));
+    var s = v[I], h;
+    $("tfBar").style.width = Math.round(100 * I / lastI) + "%";
+    if (s.end){
+      send();
+      $("tfBar").style.width = "100%";
+      h = '<h2 class="tf__h" id="tfH">Done, ' + esc(A.name.split(" ")[0]) + '. Your booking is in.</h2>' +
+        '<p class="tf__help">We\'ll be in touch shortly, so keep a lookout.</p>' +
+        '<ul class="tf__sum">' + rows().map(function(r){ return "<li><b>" + r[0] + ":</b> " + esc(r[1]) + "</li>"; }).join("") + "</ul>" +
+        '<a class="tf-btn tf__call" href="tel:+61432520230" data-end="call"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call 0432 520 230</a>' +
+        '<div class="tf__place"><b>AutoDrive Salisbury Plain</b>' +
+          '<span style="color:#fff;font-weight:700">5.0</span> <span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span> (31 Google reviews)<br>Car service &amp; repair centre' +
+          '<div class="ad">6 Lolands Rd, Salisbury Plain SA 5109</div>Mon to Fri 9:30 am to 5:30 pm &middot; Sat 9:30 am to 3:30 pm' +
+          '<a class="tf__dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=AutoDrive+Salisbury+Plain,+6+Lolands+Rd,+Salisbury+Plain+SA+5109" target="_blank" rel="noopener" data-end="directions">Get directions</a>' +
+        '</div>';
+    } else {
+      h = '<h2 class="tf__h" id="tfH"><span class="tf__n">' + (I + 1) + ARROW + "</span>" + esc(s.q) + "</h2>";
+      var ok = '<div class="tf__act"><button type="button" class="tf-btn" data-ok>OK</button><span class="tf-key">press <b>Enter &crarr;</b></span></div>';
+      if (s.ch){
+        h += '<div class="tf__ch" role="radiogroup" aria-labelledby="tfH">' + s.ch.map(function(c, j){
+          c = opt(c); var sel = A[s.k] === c.v;
+          return '<button type="button" class="tf__c' + (sel ? " is-on" : "") + '" role="radio" aria-checked="' + sel + '" data-v="' + esc(c.v) + '"><kbd>' + KEYS.charAt(j) + "</kbd><span>" + esc(c.t) +
+            (c.sub ? "<em>" + esc(c.sub) + "</em>" : "") + "</span>" + TFTICK + "</button>";
+        }).join("") + "</div>";
+        if (A[s.k]) h += ok;
+      } else if (s.cal){
+        h += cal(A[s.k]);
+        if (A[s.k]) h += ok;
+      } else if (s.fs){
+        h += '<div class="tf__fs">' + s.fs.map(function(f, j){
+          return '<div><label for="' + f.id + '">' + f.l + '</label><input class="tf__in" id="' + f.id + '" type="text" maxlength="' + f.max + '" autocomplete="off" placeholder="' + esc(f.ph) + '" value="' + esc(A[f.k] || "") + '" enterkeyhint="' + (j < s.fs.length - 1 ? "next" : "done") + '"></div>';
+        }).join("") + "</div>" + ok;
+      } else if (s.contact){
+        h += '<div class="tf__fs">' + FIELDS.map(function(f, j){
+          return '<div><label for="' + f.id + '">' + f.l + '</label><input class="tf__in" id="' + f.id + '" type="' + f.t + '" inputmode="' + f.im + '" maxlength="' + f.max + '" autocomplete="' + f.ac + '" placeholder="' + f.ph + '" value="' + esc(A[f.k] || "") + '" enterkeyhint="' + (j < 2 ? "next" : "done") + '"></div>';
+        }).join("") + "</div>" + '<div class="tf__act"><button type="button" class="tf-btn tf-send" data-ok>Send my booking</button></div>';
+      } else {
+        h += '<input class="tf__in" id="tfIn" type="text" maxlength="' + s.max + '" autocomplete="off" placeholder="' + esc(s.ph) + '" value="' + esc(A[s.k] || "") + '" aria-labelledby="tfH" enterkeyhint="next">' + ok;
+      }
+      h += '<p class="tf__err" id="tfErr" role="alert" hidden></p>';
+    }
+    $("tfStage").innerHTML = '<div class="tf__q' + (back ? " is-back" : "") + '">' + h + "</div>";
+    $("tfStage").scrollTop = 0;
+    $("tfUp").disabled = I === 0 || !!s.end;
+    $("tfDown").disabled = !!s.end || !A[s.k];
+    if ($("tfIn")) $("tfIn").focus({ preventScroll: true });
+    if (!seen[s.k]){   // funnel inside the form: which step was reached. Typed text never goes to GA.
+      seen[s.k] = 1;
+      track("service_book_step", { step: I + 1, question: s.k });
+    }
+  }
+  function err(t){ var e = $("tfErr"); if (e){ e.textContent = t; e.hidden = false; } }
+  function contact(){
+    var v = {};
+    FIELDS.forEach(function(f){ v[f.k] = $(f.id).value.replace(/\s+/g, " ").trim().slice(0, f.max); });
+    var digits = v.phone.replace(/[^\d]/g, "");
+    if (v.name.split(" ").filter(Boolean).length < 2) return ["tfIn", "Please add your first and last name."];
+    if (digits.length < 8 || digits.length > 12) return ["tfPhone", "Please add a phone number we can reach you on."];
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) return ["tfEmail", "Please check your email address."];
+    A.name = v.name; A.phone = v.phone; A.email = v.email; A.contact = "1";
+    return "";
+  }
+  function next(){
+    var s = vis()[I];
+    if (!s || s.end || busy) return;
+    if (s.contact){
+      var bad = contact();
+      if (bad){ err(bad[1]); $(bad[0]).focus(); return; }
+    } else if (s.fs){
+      var got = {};
+      for (var q = 0; q < s.fs.length; q++){
+        var f = s.fs[q], fv = $(f.id).value.replace(/\s+/g, " ").trim().slice(0, f.max);
+        if (!fv){ err(f.err); $(f.id).focus(); return; }
+        got[f.k] = fv;
+      }
+      for (var gk in got) A[gk] = got[gk];
+    } else if (s.text){
+      var val = $("tfIn").value.replace(/\s+/g, " ").trim().slice(0, s.max);
+      if (!val){ err("Please fill this in."); return; }
+      A[s.k] = val;
+    } else if (!A[s.k]){ err("Please choose an answer."); return; }
+    show(vis().indexOf(s) + 1);
+  }
+  function pick(b){
+    if (busy) return;
+    var s = vis()[I];
+    A[s.k] = b.getAttribute("data-v");
+    [].forEach.call(b.parentNode.querySelectorAll("[data-v]"), function(x){ x.classList.toggle("is-on", x === b); x.setAttribute("aria-checked", String(x === b)); });
+    b.classList.add("is-blink");
+    busy = true;
+    setTimeout(function(){ busy = false; next(); }, 420);
+  }
+  function open(from){
+    if (on) return;
+    A = { make: "Mazda" }; seen = {}; busy = false; sent = false;
+    document.body.classList.add("no-scroll");
+    $("tf").hidden = false;
+    on = true;
+    history.pushState({ tf: 1 }, "", location.href);   // the phone's back button closes the form, not the page
+    pushed = true;
+    show(0);
+    $("tfClose").focus({ preventScroll: true });
+    track("service_book_open", { from: from || "" });
+  }
+  function hide(){
+    if (!on) return;
+    $("tf").hidden = true;
+    $("tfStage").innerHTML = "";
+    on = false;
+    document.body.classList.remove("no-scroll");
+  }
+  function close(){ if (!on) return; if (pushed){ pushed = false; history.back(); } else hide(); }
+
+  $("welGo").addEventListener("click", function(){ open("welcome"); });
+  $("tfClose").addEventListener("click", close);
+  $("tfUp").addEventListener("click", function(){ if (I > 0 && !busy) show(I - 1, true); });
+  $("tfDown").addEventListener("click", next);
+  $("tfStage").addEventListener("click", function(e){
+    var b = e.target.closest(".tf__c, .tf__d");
+    if (b && !b.disabled){ pick(b); return; }
+    var endTap = e.target.closest("[data-end]");
+    if (endTap){ track(endTap.getAttribute("data-end") === "call" ? "phone_click" : "directions_click", { placement: "mazda_service_done" }); return; }
+    if (e.target.closest("[data-ok]")){ next(); return; }
+    if (e.target.closest("#tfBack")){ close(); return; }
+  });
+  $("tfStage").addEventListener("input", function(){ var e = $("tfErr"); if (e) e.hidden = true; });
+  document.addEventListener("keydown", function(e){
+    if (!on){
+      if (e.key === "Enter" && e.target === document.body){ e.preventDefault(); open("enter"); }
+      return;
+    }
+    if (e.key === "Escape"){ close(); return; }
+    var s = vis()[I], tag = (e.target.tagName || "").toLowerCase();
+    if (!s || s.end) return;
+    if (e.key === "Enter"){
+      if (tag === "button" || tag === "a") return;
+      if ((s.contact || s.fs) && tag === "input"){
+        var ids = (s.fs || FIELDS).map(function(f){ return f.id; }), j = ids.indexOf(e.target.id);
+        if (j >= 0 && j < ids.length - 1 && !$(ids[j + 1]).value){ e.preventDefault(); $(ids[j + 1]).focus(); return; }
+      }
+      e.preventDefault(); next(); return;
+    }
+    if (s.ch && tag !== "input" && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.length === 1){
+      var k = KEYS.indexOf(e.key.toUpperCase()), btns = $("tfStage").querySelectorAll(".tf__c");
+      if (k >= 0 && btns[k]) pick(btns[k]);
+    }
+  });
+  window.addEventListener("popstate", function(){ if (on){ pushed = false; hide(); } });
+  if (location.hash === "#book") open("link");
+})();
+</script>
+<script>
+/* Workshop clips: play only what is on screen, drift one card every 2.6 s, stop drifting once someone touches it */
+(function(){
+  var t=document.getElementById("clipsTrack"); if(!t) return;
+  var vids=[].slice.call(t.querySelectorAll("video")), user=false, sent=false;
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target; if(e.isIntersecting){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause(); }); },{root:t,threshold:.5});
+    vids.forEach(function(v){ io.observe(v); });
+  } else vids.forEach(function(v){ v.play(); });
+  function stop(){ user=true; if(!sent && typeof gtag==="function"){ sent=true; gtag("event","clips_swipe",{page:"book-service"}); } }
+  ["touchstart","pointerdown","wheel"].forEach(function(n){ t.addEventListener(n,stop,{passive:true}); });
+  if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  setInterval(function(){
+    if(user || document.hidden) return;
+    var step=t.querySelector(".clip").offsetWidth+8;
+    if(t.scrollLeft+t.clientWidth>=t.scrollWidth-4) t.scrollTo({left:0,behavior:"smooth"});
+    else t.scrollBy({left:step,behavior:"smooth"});
+  },2600);
+})();
+</script>
+</body>
+</html>
