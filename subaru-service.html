@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="format-detection" content="telephone=no" />
 <title>Subaru Service Salisbury Plain | AutoDrive</title>
 <meta name="description" content="Subaru servicing at AutoDrive Salisbury Plain, your one-stop auto shop. Basic from $149, Standard from $229, Logbook Servicing from $329. Most cars done same day or next day." />
 <meta name="robots" content="noindex" />
@@ -64,7 +65,6 @@
   .wel__by p{margin:0; font-size:12.5px; line-height:1.4; color:#a1a1aa;}
   .wel__by .wel__byN{font-size:14.5px; font-weight:800; color:#fff;}
   .wel__by .wel__byN span{font-weight:600; color:#d4d4d8; font-size:13px;}
-  .foot a[data-call]{color:inherit; text-decoration:none; white-space:nowrap;}
   .wel__go{display:flex; flex-direction:column; align-items:center; gap:8px; width:100%;}
   .tf-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--red); color:#fff; border:0; border-radius:6px; font:inherit; font-weight:700; font-size:16px; line-height:1.2; padding:12px 26px; cursor:pointer; text-decoration:none;}
   .tf-btn:hover{background:var(--red-dk);}
@@ -202,7 +202,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>AutoDrive Salisbury Plain · 6 Lolands Rd, Salisbury Plain SA 5109 · <a href="tel:+61432520230" data-call="footer">0432 520 230</a></p>
+    <p>AutoDrive Salisbury Plain · 6 Lolands Rd, Salisbury Plain SA 5109 · 0432 520 230</p>
     <p>Prices are "from" and depend on your car. Jitty confirms the exact price before any work starts.</p>
   </div>
 </footer>
@@ -417,10 +417,6 @@
 
   $("welGo").addEventListener("click", function(){ open("welcome"); });
   $("tfClose").addEventListener("click", close);
-  // 7 Dec 2026: the number shows on the page so Google can verify the ad's call button (it must match the page the ad opens)
-  document.addEventListener("click", function(e){ var c = e.target.closest("[data-call]"); if (!c) return;
-    var pg = (location.pathname.replace(/^\/|\.html$|\/$/g, "") || "book-service").replace(/-/g, "_");
-    track("phone_click", { placement: pg + "_" + c.getAttribute("data-call") }); });
   $("tfUp").addEventListener("click", function(){ if (I > 0 && !busy) show(I - 1, true); });
   $("tfDown").addEventListener("click", next);
   $("tfStage").addEventListener("click", function(e){
