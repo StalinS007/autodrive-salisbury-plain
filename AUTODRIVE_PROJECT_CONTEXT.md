@@ -2,7 +2,7 @@
 
 **This is the one file to read first.** It replaces the older handoff notes and is kept
 current. Any Claude Code session (on Mac, phone, or the web app) should start here before
-touching the site. Last verified against the live code: **2026-12-07**.
+touching the site. Last verified against the live code: **2026-12-08**.
 
 > The other markdown files in this repo are historical and superseded:
 > - `Summary Website.md` — **OUTDATED**, describes an old black/industrial design that no
@@ -308,7 +308,7 @@ Some real-photo filenames contain spaces and **must stay URL-encoded (`%20`)** i
 - **Customer reviews section** near the top of the homepage — real Google reviews, grouped
   by category, shortened to ~90-char snippets with a more/less toggle.
 - **Google Analytics 4** (`G-5QT9NZ63W1`) with contact-event tracking on call/WhatsApp/form.
-  - **Google Search Console (2026-12-07, owner asked):** URL-prefix property `https://autodrivesalisburyplain.com.au/` on Stalin's Google login, verified by the `google-site-verification` meta tag in `index.html` <head>. **Never remove that tag** (verification drops). LIVE and verified 2026-12-07. Verifying via the GA tag failed. Linked to Google Ads 2026-12-07 (Tools > Data manager > Search Console, status Linked) for the call-asset appeal.
+  - **Google Search Console (2026-12-07, owner asked):** URL-prefix property `https://autodrivesalisburyplain.com.au/` on Stalin's Google login, verified by the `google-site-verification` meta tag in `index.html` <head>. **Never remove that tag** (verification drops). LIVE and verified 2026-12-07. Verifying via the GA tag failed. Linked to Google Ads 2026-12-07 (Tools > Data manager > Search Console, status Linked) for the call-asset appeal. **Sitemap submitted 2026-12-08** (owner approved): `sitemap.xml`, status Success, 12 pages found. Pending: the sitemap still lists old `.html` addresses and misses newer pages (e.g. /paint-panel, /find-my-car); tidy it on preview when the owner asks. First data snapshot (one day, 6 Dec) is in `~/Downloads/Autodrive downloads/GBP baseline 2026-11-08.md`.
   - **Team devices (LIVE 2026-12-02, owner):** open any page once with `?team=on` on a phone/laptop; it stores `ad_team` in localStorage and every GA config on that device sends `traffic_type: internal` (main.js and the inline tags on book-service, book-service-videos, cars, find-my-car). `?team=off` undoes it. A banner confirms. localStorage is per site, so do it on the live site (and separately on the preview if needed). GA4 Admin > Data filters > Internal Traffic (traffic_type = internal, Exclude) set to Active 2026-12-02.
 - **Three-tier service pricing** on the home + services pages (`#service-special` section,
   added 2026-07-22 from the owner's pricing graphic — this **replaced** the old single "$129
