@@ -27,8 +27,8 @@
 .sal h2.sal-h{font-family:var(--font-display);text-transform:uppercase;font-size:clamp(1.6rem,5.6vw,2.3rem);line-height:1.05;margin:.35rem 0 .5rem;}
 .sal .sal-sub{color:var(--grey-500);font-size:.95rem;margin:0;}
 .sal-head{text-align:center;max-width:560px;margin:0 auto 22px;}
-.sal-hero{background:url("images/logo-mark.svg") no-repeat right -120px bottom -10px / 420px auto,linear-gradient(120deg,rgba(8,8,8,.92),rgba(8,8,8,.7)),var(--ink-black);color:#fff;padding:26px 0 30px !important;position:relative;}
-@media (min-width:760px){.sal-hero{background-position:right -70px bottom -20px,0 0,0 0;background-size:560px auto,auto,auto;}}
+.sal-hero{background:linear-gradient(180deg,rgba(8,8,8,.80) 0%,rgba(8,8,8,.72) 45%,rgba(8,8,8,.90) 100%),radial-gradient(120% 85% at 15% 10%,rgba(192,20,24,.22),transparent 60%),url("images/1.%20And%20working%20on%20cars%20.jpeg") 72% center/cover no-repeat,var(--ink-black);color:#fff;padding:26px 0 30px !important;position:relative;}
+@media (min-width:760px){.sal-hero{background-position:0 0,0 0,center;}}
 .sal-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--brand-red);}
 .sal-hero__in{max-width:640px;margin:0 auto;text-align:center;}
 .sal-eye{margin:0 0 8px;color:#a1a1aa;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;}
@@ -126,6 +126,17 @@
   .mobile-bar{transform:translateY(110%);transition:transform .3s ease;}
   body.sal-bar .mobile-bar{transform:none;}
 }
+.sal-ask{display:block !important;max-width:420px;margin:0 auto;text-align:left;}
+.sal-ask label{display:block;font-weight:800;font-size:15px;color:#fff;margin:0 0 7px;text-align:center;}
+.sal-ask__row{display:flex;gap:6px;background:#fff;border-radius:999px;padding:4px;}
+.sal-ask input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:16px;padding:0 6px 0 14px;color:var(--ink-black);}
+.sal-ask__row:focus-within{box-shadow:0 0 0 3px rgba(192,20,24,.55);}
+.sal-ask .btn{padding:.7rem 1.1rem;font-size:.95rem;width:auto;}
+.sal-ask__chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px;}
+.sal-ask__chips button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;}
+.sal-ask__chips button:hover{background:rgba(255,255,255,.2);}
+.sal-ask__miss{margin:10px 0 0;text-align:center;font-size:13.5px;color:#e4e4e7;}
+.sal-ask__miss a{color:#4ade80;font-weight:700;}
 </style>
 </head>
 <body>
@@ -169,7 +180,12 @@
       <div class="clips__track" id="clipsTrack"><div class="clip"><video muted loop playsinline preload="none" poster="images/workshop-clips/oil-service.jpg" aria-label="Subaru Outback on the hoist, 170,000 km"><source src="images/workshop-clips/oil-service.mp4" type="video/mp4"></video></div><div class="clip"><video muted loop playsinline preload="none" poster="images/workshop-clips/leak-check.jpg" aria-label="Finding oil leaks under a Mazda"><source src="images/workshop-clips/leak-check.mp4" type="video/mp4"></video></div><div class="clip"><video muted loop playsinline preload="none" poster="images/workshop-clips/oil-leak-fixed.jpg" aria-label="Engine oil leak fixed"><source src="images/workshop-clips/oil-leak-fixed.mp4" type="video/mp4"></video></div><div class="clip"><video muted loop playsinline preload="none" poster="images/workshop-clips/crash-repair.jpg" aria-label="Taking a damaged car apart to fix it"><source src="images/workshop-clips/crash-repair.mp4" type="video/mp4"></video></div><div class="clip"><video muted loop playsinline preload="none" poster="images/workshop-clips/airbag-light.jpg" aria-label="Diagnosing an airbag warning light"><source src="images/workshop-clips/airbag-light.mp4" type="video/mp4"></video></div><div class="clip"><video muted loop playsinline preload="none" poster="images/workshop-clips/paint-panel.jpg" aria-label="Bumper and paint work"><source src="images/workshop-clips/paint-panel.mp4" type="video/mp4"></video></div></div>
       <p class="clips__note">Real jobs from Jitty&rsquo;s workshop &middot; swipe</p>
     </div>
-    <div class="sal-go"><a class="btn" href="contact.html#book">Book a service</a><a class="btn wa" href="https://wa.me/61432520230?text=Hi%20Jitty%2C%20I%27m%20in%20Salisbury%20and%20would%20like%20to%20book%20my%20car%20in.">WhatsApp Jitty</a></div>
+    <form class="sal-go sal-ask" id="salAsk" autocomplete="off">
+      <label for="salQ">What are you looking for?</label>
+      <div class="sal-ask__row"><input id="salQ" name="q" type="text" maxlength="40" placeholder="e.g. service, brakes, dent" enterkeyhint="go" /><button class="btn" type="submit" aria-label="Go">Go &rarr;</button></div>
+      <div class="sal-ask__chips"><button type="button" data-q="service">Car service</button><button type="button" data-q="brakes">Brakes</button><button type="button" data-q="warning light">Warning light</button><button type="button" data-q="dent">Dent or scratch</button><button type="button" data-q="buy a car">Buy a car</button></div>
+      <p class="sal-ask__miss" id="salMiss" hidden>Not sure where that fits. <a id="salMissWa" href="#">Ask Jitty on WhatsApp &rarr;</a></p>
+    </form>
     <p class="sal-call">or call <a href="tel:+61432520230">0432 520 230</a></p>
   </div></div>
 </section>
@@ -178,7 +194,7 @@
   <div class="wrap"><blockquote><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><br />&ldquo;I&rsquo;ve been with AutoDrive (Jitty) for almost 3 years now. He really knows his stuff, gives solid advice without upselling, and genuinely cares about the vehicles.&rdquo;<cite>Vishnu Madhusoodanan, Google review</cite></blockquote></div>
 </section>
 
-<section>
+<section id="prices">
   <div class="wrap">
     <div class="sal-head"><span class="eyebrow center">Service prices</span><h2 class="sal-h">Car servicing from $149</h2><p class="sal-sub">Upfront prices, quality parts and oils, all makes and models.</p></div>
     <div class="sal-tiers"><div class="sal-tier"><h3>Basic</h3><div class="pr"><small>From</small><b>$149*</b></div><p>Oil change (up to 5L), oil filter, safety inspection, fluids, tyre pressures, service reminder reset.</p></div><div class="sal-tier pop"><span class="tag">Most popular</span><h3>Standard</h3><div class="pr"><small>From</small><b>$229*</b></div><p>Everything in Basic, plus air filter, battery test, brake inspection and a fault-code scan.</p></div><div class="sal-tier"><h3>Logbook Servicing</h3><div class="pr"><small>From</small><b>$329*</b></div><p>Everything in Standard, plus cabin filter, fuel system treatment and a full written report. Logbook stamped.</p></div></div>
@@ -270,6 +286,41 @@
 (function(){
   var go=document.querySelector(".sal-go"); if(!go || !("IntersectionObserver" in window)){ document.body.classList.add("sal-bar"); return; }
   new IntersectionObserver(function(es){ es.forEach(function(e){ document.body.classList.toggle("sal-bar", !e.isIntersecting && e.boundingClientRect.top < 0); }); }).observe(go);
+})();
+</script>
+<script>
+/* "What are you looking for?" box: match a few keywords and send people to the page that fits (owner 2026-12-09) */
+(function(){
+  var f=document.getElementById("salAsk"), q=document.getElementById("salQ"), miss=document.getElementById("salMiss"), wa=document.getElementById("salMissWa");
+  if(!f) return;
+  var RULES=[
+    ["logbook", /log ?book|warranty/, "services/logbook-servicing.html"],
+    ["brakes", /brake|pad|rotor|disc|suspension|shock|strut|squeal|grind|steer|align|tyre|tire|wheel/, "services/brakes-suspension.html"],
+    ["diagnostics", /light|warning|engine|check|diagnos|fault|scan|code|start|stall|noise|knock|smoke|leak|overheat|battery|electric|repair|fix|broke/, "services/diagnostics-repairs.html"],
+    ["diesel", /diesel|dpf|injector/, "services/diesel-dpf.html"],
+    ["4wd", /4wd|4x4|four wheel|off ?road|lift kit/, "services/4wd-service.html"],
+    ["aircon", /air ?con|a\/c|\bac\b|regas|cool|heater|climate/, "services/air-conditioning.html"],
+    ["paint_panel", /paint|panel|dent|scratch|crash|bumper|respray|smash|accident|hail|rust|body/, "paint-panel.html"],
+    ["detailing", /detail|clean|wash|polish|ceramic|tint|headlight|interior|cut and polish/, "detailings.html"],
+    ["buy_car", /buy|for sale|used|second ?hand|purchase|stock|car yard|cars/, "cars"],
+    ["service", /servic|oil|price|cost|how much|cheap|tune|maintenance|rego|inspection|check ?up/, "#prices"],
+    ["book", /book|appointment|today|tomorrow|available|drop off/, "contact.html#book"]
+  ];
+  function go(text){
+    var t=(text||"").toLowerCase().trim(); if(!t){ q.focus(); return; }
+    for(var i=0;i<RULES.length;i++){ if(RULES[i][1].test(t)){
+      if(typeof gtag==="function") gtag("event","hero_search",{match:RULES[i][0],page:"car-service-salisbury"});
+      var to=RULES[i][2];
+      if(to.charAt(0)==="#"){ var el=document.querySelector(to); if(el) el.scrollIntoView({behavior:"smooth"}); miss.hidden=true; }
+      else location.href=to;
+      return;
+    } }
+    if(typeof gtag==="function") gtag("event","hero_search",{match:"none",page:"car-service-salisbury"});
+    wa.href="https://wa.me/61432520230?text="+encodeURIComponent("Hi Jitty, I'm looking for: "+text.trim().slice(0,40));
+    miss.hidden=false;
+  }
+  f.addEventListener("submit",function(e){ e.preventDefault(); go(q.value); });
+  [].forEach.call(f.querySelectorAll("[data-q]"),function(b){ b.addEventListener("click",function(){ q.value=b.getAttribute("data-q"); go(q.value); }); });
 })();
 </script>
 </body>
