@@ -84,3 +84,4 @@ User-agent: CCBot
 Allow: /
 
 Sitemap: https://autodrivesalisburyplain.com.au/sitemap.xml
+Sitemap: https://autodrivesalisburyplain.com.au/sitemap-cars

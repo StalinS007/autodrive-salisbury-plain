@@ -4,6 +4,11 @@
 // description and link-preview image swapped for that car. The car is read live from used-cars.html,
 // so nothing is typed in here: add, edit or remove a car there and its page follows.
 // A car that is hidden on /cars, sold or unknown gets the "no longer listed" page with a 404 status.
+// The car's name, price, specs, first photos and description, and the links to every other car, are also
+// written into the page here (the same text the page script fills in a moment later), so search engines
+// read the whole listing in the page they first download. Visitors see no difference.
+
+import { stockList, tilesHTML, fillGrid, esc } from "./index.js";
 
 const SITE = "https://autodrivesalisburyplain.com.au";
 
@@ -45,6 +50,32 @@ function readCar(stock, page, slug) {
   return { title, price, specs, img };
 }
 
+// Fill an element that is empty in cars.html, e.g. <h1 id="welH"></h1>
+const fill = (html, tag, id, inner) =>
+  html.replace(new RegExp("(<" + tag + "\\b[^>]*\\bid=\"" + id + "\"[^>]*>)(</" + tag + ">)"), (_, a, b) => a + inner + b);
+
+function prefill(html, page, stock, slug) {
+  const list = stockList(stock, page);
+  const c = list.filter((x) => x.id === slug)[0];
+  if (!c) return html;
+  const n = c.photos.length;
+  const price = esc(c.priceText) + (c.note ? "<small>" + esc(c.note) + "</small>" : "");
+  html = fill(html, "div", "welPh", c.photos.slice(0, 4).map((p, i) =>
+    '<button type="button" data-i="' + i + '" aria-label="See photo ' + (i + 1) + ' full screen"><img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '"' +
+    (i < 2 ? ' fetchpriority="high"' : "") + ' draggable="false">' + (i === 3 && n > 4 ? "<span>+" + (n - 4) + " photos</span>" : "") + "</button>").join(""));
+  html = fill(html, "p", "welEye", esc(c.specs.join(" · ")));
+  html = fill(html, "h1", "welH", esc(c.title));
+  html = fill(html, "p", "welPrice", price);
+  html = fill(html, "p", "welLead", esc((c.desc.match(/^.*?[.!?](?=\s|$)/) || [""])[0]));
+  html = html.replace(/(<button class="wel__det" id="welDet" type="button">)[^<]*(<\/button>)/, (_, a, b) => a + "See all " + (n + (c.video ? 1 : 0)) + " photos and full details" + b);
+  html = fill(html, "div", "sPrice", esc(c.priceText));
+  html = fill(html, "h2", "sTitle", esc(c.title));
+  html = fill(html, "ul", "sSpecs", c.specs.map((t) => "<li>" + esc(t) + "</li>").join(""));
+  html = fill(html, "ul", "sTrust", c.trust.map((t) => "<li>" + esc(t) + "</li>").join(""));
+  html = fill(html, "div", "sDesc", c.desc ? "<p>" + esc(c.desc) + "</p>" : "");
+  return fillGrid(html, tilesHTML(list.filter((x) => x.id !== slug), page));
+}
+
 export async function onRequest({ request, env, params }) {
   const slug = String(params.slug || "").toLowerCase().replace(/\.html$/, "");
   const home = new URL("/cars", request.url).href;
@@ -79,8 +110,10 @@ export async function onRequest({ request, env, params }) {
       const img = new URL(car.img.charAt(0) === "/" ? car.img : "/" + car.img, request.url).href;
       html = set(html, /(<meta property="og:image" content=")[^"]*(")/, attr(img));
     }
+    try { html = prefill(html, page, stock, slug); } catch (e) { /* the page script still fills it in */ }
   } else {
     status = 404;
+    try { html = fillGrid(html, tilesHTML(stockList(stock, page), page)); } catch (e) {}
     html = set(html, /(<title>)[^<]*(<\/title>)/, "Car no longer listed | AutoDrive Salisbury Plain");
     html = html.replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex" />');
   }
