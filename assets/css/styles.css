@@ -172,6 +172,28 @@ section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
 .header-cta { display: flex; align-items: center; gap: .9rem; }
 .header-phone { display: flex; align-items: center; gap: .5rem; font-weight: 800; color: var(--ink-black); }
 .header-phone svg { width: 18px; height: 18px; color: var(--brand-red); }
+/* Contact Us (owner, 9 Dec 2026): white with a red outline so it never reads as a second Book Now.
+   Opens a small menu: Call us / Email us. Script: main.js [.hcontact]. */
+.hcontact { position: relative; }
+.hcontact__btn {
+  display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; white-space: nowrap;
+  font: inherit; font-weight: 700; font-size: .98rem; line-height: 1.2;
+  padding: .82rem 1.3rem; border-radius: 999px; border: 2px solid var(--brand-red);
+  background: #fff; color: var(--brand-red); transition: background .2s var(--ease);
+}
+.hcontact__btn:hover, .hcontact__btn[aria-expanded="true"] { background: #fff5f5; }
+.hcontact__btn:focus-visible { outline: none; box-shadow: var(--ring); }
+.hcontact__btn svg { width: 16px; height: 16px; flex: none; }
+.hcontact__menu {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 70; min-width: 250px;
+  background: #fff; border: 1px solid var(--grey-100); border-radius: 14px; padding: .35rem;
+  box-shadow: 0 18px 40px -14px rgba(0,0,0,.35);
+}
+.hcontact__item { display: flex; align-items: center; gap: .75rem; padding: .7rem .8rem; border-radius: 10px; color: var(--ink-black); }
+.hcontact__item:hover { background: var(--off-white); }
+.hcontact__item svg { width: 18px; height: 18px; color: var(--brand-red); flex: none; }
+.hcontact__item b { display: block; font-size: .95rem; }
+.hcontact__item small { display: block; font-size: .8rem; color: var(--grey-500); }
 .nav-toggle {
   display: none; background: none; border: 0; cursor: pointer; padding: .4rem;
   flex-direction: column; gap: 5px;
@@ -615,9 +637,13 @@ section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
   /* Slim phone header (owner, 9 Dec 2026): it was a tall white slab with a big button */
   .site-header__inner { min-height: 0; padding: .3rem 0; }
   .logo-svg { height: 44px; }
+  @media (max-width: 380px) { .header-cta { gap: .35rem !important; } .hcontact__btn svg { display: none; } .logo-svg { height: 40px; } }
   .logo-img { height: 44px; }
   .header-cta { gap: .5rem; }
   .header-cta .btn { padding: .5rem .95rem; font-size: .82rem; }
+  .hcontact__btn { padding: .42rem .8rem; font-size: .82rem; gap: .35rem; border-width: 1.5px; }
+  .hcontact__btn svg { width: 13px; height: 13px; }
+  .hcontact__menu { right: -60px; }
   .nav-toggle { padding: .3rem; gap: 4px; }
   .nav-toggle span { width: 21px; }
   .site-header.open .nav {

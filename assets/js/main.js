@@ -464,6 +464,32 @@
     }
   }
 
+  // Header "Contact Us" menu: Call us / Email us (owner, 9 Dec 2026)
+  (function () {
+    var wraps = document.querySelectorAll(".hcontact");
+    if (!wraps.length) return;
+    function closeAll(except) {
+      wraps.forEach(function (w) {
+        if (w === except) return;
+        w.querySelector(".hcontact__menu").hidden = true;
+        w.querySelector(".hcontact__btn").setAttribute("aria-expanded", "false");
+      });
+    }
+    wraps.forEach(function (w) {
+      var btn = w.querySelector(".hcontact__btn"), menu = w.querySelector(".hcontact__menu");
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = menu.hidden;
+        closeAll(w);
+        menu.hidden = !open;
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open && typeof window.gtag === "function") window.gtag("event", "contact_menu_open");
+      });
+    });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".hcontact")) closeAll(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+  })();
+
   // Footer year
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
