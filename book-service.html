@@ -175,6 +175,8 @@
   } catch (e) {}
   gtag("config", "G-5QT9NZ63W1", adTeam ? { traffic_type: "internal" } : {});
 </script>
+<!-- Ad click capture: saves the Google click ID + a short ref, sent with the booking (owner 9 Dec 2026) -->
+<script src="/assets/js/adclick.js?v=1"></script>
 </head>
 <body>
 
@@ -290,14 +292,22 @@
     return [["Service", A.tier], ["Car", make() + ", " + A.model], ["Rego", A.rego], ["Km", A.km], ["Drop-off", A.day + ", " + A.slot.toLowerCase()],
             ["Name", A.name], ["Phone", A.phone], ["Email", A.email]];
   }
+  // Ad click capture (assets/js/adclick.js): which Google ad click this booking came from, for the booking email
+  function adRows(){
+    var ad = window.ADCLICK && window.ADCLICK.get();
+    if (!ad) return [["Came from", "Not a Google ad click (or older than 90 days)"]];
+    return [["Ad ref", ad.ref], ["Ad clicked", new Date(ad.at).toLocaleString("en-AU", { timeZone: "Australia/Adelaide" })],
+            ["Google click ID", ad.gclid || ad.gbraid || ad.wbraid || "none (" + (ad.utm_source || "tagged link") + ")"]];
+  }
   function send(){
     if (sent) return;
     sent = true;
     try {
       fetch(ALERT_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ token: ALERT_TOKEN, kind: "service", name: A.name, phone: A.phone, email: A.email,
-          what: A.tier.split(" (")[0] + ", " + make() + " " + A.model, when: A.day + ", " + A.slot.toLowerCase(), rows: rows(), page: location.href }) });
+          what: A.tier.split(" (")[0] + ", " + make() + " " + A.model, when: A.day + ", " + A.slot.toLowerCase(), rows: rows().concat(adRows()), page: location.href }) });
     } catch (e) {}
+    if (window.ADCLICK) window.ADCLICK.lead("booking");
     track("generate_lead", { lead_type: "service", service_tier: A.tier.split(" (")[0], make: make(), km_band: A.km, placement: "book_service" });
   }
   function show(i, back){
