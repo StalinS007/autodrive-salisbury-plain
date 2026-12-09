@@ -290,6 +290,23 @@
   .sal-ask{max-width:680px;}
   .sal-phone-only{display:none !important;}
 }
+/* Bigger Jitty card, no tiles (owner, 9 Dec 2026). Phones: a clear band under the title so Jitty's face
+   in the background photo shows, then the card. */
+.sal-by{max-width:440px;padding:12px 18px 12px 12px;gap:15px;margin-bottom:18px;}
+.sal-by img{width:76px;height:76px;}
+.sal-by .n{font-size:18px;}
+.sal-by .n span{font-size:14px;}
+.sal-by p{font-size:13.5px;}
+.sal-by .st{font-size:14px;}
+@media (max-width:759px){
+  .sal-hero{background:linear-gradient(180deg,rgba(8,8,8,.86) 0%,rgba(8,8,8,.62) 17%,rgba(8,8,8,.12) 27%,rgba(8,8,8,.12) 40%,rgba(8,8,8,.78) 52%,rgba(8,8,8,.9) 100%),url("images/1.%20And%20working%20on%20cars%20.jpeg") 72% center/cover no-repeat,var(--ink-black);}
+  .sal-hero h1, .sal-loc, .sal-makes{text-shadow:0 2px 12px rgba(0,0,0,.6);}
+  .sal-by{margin-top:150px;margin-bottom:16px;padding:11px 16px 11px 11px;}
+  .sal-by img{width:70px;height:70px;}
+}
+@media (min-width:960px){
+  .sal-cred .sal-by{width:460px;}
+}
 </style>
 </head>
 <body>
