@@ -164,7 +164,17 @@
   .sal-stock{margin:0 0 14px;}
 }
 @media (min-width:760px){
-  .sal-stock .hstock{--hs-w:480px;}
+  .sal-stock .hstock{--hs-w:440px;--hs-ph:124px;}
+  .sal-stock .hstock__car{flex:0 0 100%;display:grid;grid-template-columns:166px 1fr;grid-template-rows:1fr auto;}
+  .sal-stock .hstock__car + .hstock__car{border-left:0;}
+  .sal-stock .hstock__media{grid-row:1 / span 2;}
+  .sal-stock .hstock__media img{width:166px;height:var(--hs-ph);aspect-ratio:auto;}
+  .sal-stock .hstock__info{flex-direction:column;align-items:flex-start;gap:.15rem;padding:.55rem .8rem .1rem;}
+  .sal-stock .hstock__cta{margin:.2rem .8rem .6rem;}
+  .sal-stock .hstock__nav{width:26px;height:26px;}
+  .sal-stock .hstock__nav--prev{left:5px;}
+  .sal-stock .hstock__nav--next{left:135px;right:auto;}
+  .sal-stock .hstock__dots{right:auto;width:166px;top:calc(var(--hs-ph) - 12px);}
 }
 </style>
 </head>
