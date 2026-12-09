@@ -1250,7 +1250,9 @@ section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
   .cfloat { display: block; position: fixed; z-index: 60; right: 76px; bottom: calc(14px + env(safe-area-inset-bottom)); }
   .cfloat__btn { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
     background: #fff; border: 2px solid var(--brand-red); color: var(--brand-red); box-shadow: 0 10px 24px -8px rgba(0,0,0,.45); }
-  .cfloat__btn svg { width: 23px; height: 23px; transform: translate(-1px, 1px); }   /* the phone glyph is weighted to the right; nudge it to look centred */
+  /* reset the header button's pill padding/gap it shares a class with; that padding pushed the icon off-centre */
+  .cfloat__btn { padding: 0; gap: 0; box-sizing: border-box; line-height: 0; border-width: 2.5px; }
+  .cfloat__btn svg { width: 24px; height: 24px; display: block; }
   .cfloat__btn[aria-expanded="true"] { background: #fff5f5; }
   .cfloat .hcontact__menu { right: -62px; top: auto; bottom: calc(100% + 10px); }
 }
