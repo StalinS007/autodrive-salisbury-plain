@@ -628,18 +628,10 @@ section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
   .grid--4, .grid--3, .grid--2 { grid-template-columns: 1fr; }
   .form .row { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
-  body { padding-bottom: calc(46px + env(safe-area-inset-bottom)); }
-  .mobile-bar {
-    display:grid; grid-template-columns: repeat(3,1fr); position:fixed; bottom:0; left:0; right:0; z-index:60;
-    background:#fff; border-top:1px solid var(--grey-100); box-shadow:0 -6px 20px -10px rgba(0,0,0,.25);
-  }
-  /* Slim bottom bar (owner, 9 Dec 2026): icon and label on one line, ~46px tall instead of ~64px */
-  .mobile-bar { padding-bottom: env(safe-area-inset-bottom); }
-  .mobile-bar a { display:flex; flex-direction:row; align-items:center; justify-content:center; gap:.4rem; padding:.72rem 0; font-size:.8rem; font-weight:700; color:var(--ink-black); }
-  .mobile-bar a svg { width:17px; height:17px; }
-  .mobile-bar a.call { color:var(--brand-red); }
-  .mobile-bar a.book { background:var(--brand-red); color:#fff; }
-  .wa-float { display: none; }
+  /* No bottom bar on phones (owner, 9 Dec 2026): the slim header always shows Book Now, and the
+     green WhatsApp button sits in the bottom-right corner instead. */
+  .wa-float { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 52px; height: 52px; }
+  .wa-float svg { width: 28px; height: 28px; }
   .hero { padding: 2.6rem 0 3rem; }
   .hero__meta { display: none; }
   .hero__actions .btn { padding: 1rem 1.5rem; }
