@@ -32,7 +32,7 @@
 .sal-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--brand-red);}
 .sal-hero__in{max-width:640px;margin:0 auto;text-align:center;}
 .sal-eye{margin:0 0 8px;color:#a1a1aa;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;}
-.sal-hero h1{font-family:var(--font-display);text-transform:uppercase;font-weight:400;font-size:clamp(1.9rem,8vw,3.2rem);line-height:1;margin:0 0 16px;color:#fff;text-wrap:balance;}
+.sal-hero h1{font-family:var(--font-display);text-transform:uppercase;font-weight:400;font-size:clamp(2.3rem,10vw,3.6rem);line-height:1;margin:0 0 8px;color:#fff;text-wrap:balance;}
 .sal-hero h1 span{color:var(--brand-red);}
 .sal-by{display:flex;align-items:center;gap:13px;text-align:left;background:#1c1c20;border:1px solid #34343a;border-radius:12px;padding:11px 14px 11px 11px;max-width:420px;margin:0 auto 12px;}
 .sal-by img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--brand-red);flex:none;}
@@ -139,6 +139,9 @@
 .sal-ask__miss a{color:#4ade80;font-weight:700;}
 .sal-stock{margin:4px 0 18px;display:flex;justify-content:center;}
 .sal-stock .hstock{margin-inline:auto;}
+.sal-loc{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font-size:16px;font-weight:700;color:#fff;}
+.sal-loc svg{width:17px;height:17px;color:var(--brand-red);flex:none;}
+.sal-makes{margin:3px 0 16px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a1a1aa;}
 </style>
 </head>
 <body>
@@ -163,8 +166,9 @@
 <main class="sal">
 <section class="sal-hero">
   <div class="wrap"><div class="sal-hero__in">
-    <p class="sal-eye">Salisbury Plain workshop &middot; All makes and models</p>
-    <h1>Your local mechanic in <span>Salisbury</span></h1>
+    <h1>Mechanic <span>Workshop</span></h1>
+    <p class="sal-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>6 Lolands Rd, Salisbury Plain</p>
+    <p class="sal-makes">All makes and models</p>
     <div class="sal-by">
       <img src="images/jitty-headshot.jpg" alt="Jitty, mechanic and owner of AutoDrive Salisbury Plain" width="64" height="64" />
       <div>
