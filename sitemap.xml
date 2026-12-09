@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://autodrivesalisburyplain.com.au/index.html</loc><priority>1.0</priority></url>
-  <url><loc>https://autodrivesalisburyplain.com.au/services.html</loc><priority>0.9</priority></url>
-  <url><loc>https://autodrivesalisburyplain.com.au/detailings.html</loc><priority>0.8</priority></url>
-  <url><loc>https://autodrivesalisburyplain.com.au/used-cars.html</loc><priority>0.8</priority></url>
-  <url><loc>https://autodrivesalisburyplain.com.au/cars</loc><priority>0.8</priority></url>
-  <url><loc>https://autodrivesalisburyplain.com.au/contact.html</loc><priority>0.8</priority></url>
-  <url><loc>https://autodrivesalisburyplain.com.au/services/logbook-servicing.html</loc><priority>0.7</priority></url>
-  <url><loc>https://autodrivesalisburyplain.com.au/services/brakes-suspension.html</loc><priority>0.7</priority></url>
-  <url><loc>https://autodrivesalisburyplain.com.au/services/diagnostics-repairs.html</loc><priority>0.7</priority></url>
-  <url><loc>https://autodrivesalisburyplain.com.au/services/diesel-dpf.html</loc><priority>0.7</priority></url>
-  <url><loc>https://autodrivesalisburyplain.com.au/services/4wd-service.html</loc><priority>0.7</priority></url>
-  <url><loc>https://autodrivesalisburyplain.com.au/services/air-conditioning.html</loc><priority>0.7</priority></url>
+  <url><loc>https://autodrivesalisburyplain.com.au/</loc><priority>1.0</priority></url>
+  <url><loc>https://autodrivesalisburyplain.com.au/services</loc><priority>0.9</priority></url>
   <url><loc>https://autodrivesalisburyplain.com.au/car-service-salisbury</loc><priority>0.8</priority></url>
+  <url><loc>https://autodrivesalisburyplain.com.au/detailings</loc><priority>0.8</priority></url>
+  <url><loc>https://autodrivesalisburyplain.com.au/paint-panel</loc><priority>0.8</priority></url>
+  <url><loc>https://autodrivesalisburyplain.com.au/used-cars</loc><priority>0.8</priority></url>
+  <url><loc>https://autodrivesalisburyplain.com.au/cars</loc><priority>0.8</priority></url>
+  <url><loc>https://autodrivesalisburyplain.com.au/contact</loc><priority>0.8</priority></url>
+  <url><loc>https://autodrivesalisburyplain.com.au/services/logbook-servicing</loc><priority>0.7</priority></url>
+  <url><loc>https://autodrivesalisburyplain.com.au/services/brakes-suspension</loc><priority>0.7</priority></url>
+  <url><loc>https://autodrivesalisburyplain.com.au/services/diagnostics-repairs</loc><priority>0.7</priority></url>
+  <url><loc>https://autodrivesalisburyplain.com.au/services/diesel-dpf</loc><priority>0.7</priority></url>
+  <url><loc>https://autodrivesalisburyplain.com.au/services/4wd-service</loc><priority>0.7</priority></url>
+  <url><loc>https://autodrivesalisburyplain.com.au/services/air-conditioning</loc><priority>0.7</priority></url>
 </urlset>
