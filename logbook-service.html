@@ -293,7 +293,8 @@
     return [["Service", A.tier], ["Car", make() + ", " + A.model], ["Rego", A.rego], ["Km", A.km], ["Drop-off", A.day + ", " + A.slot.toLowerCase()],
             ["Name", A.name], ["Phone", A.phone], ["Email", A.email]];
   }
-  // Ad click capture (assets/js/adclick.js): which Google ad click this booking came from, for the booking email
+  // Ad click capture (assets/js/adclick.js): which Google ad click this booking came from. Sent as `ad`, so only
+  // Stalin's copy of the booking email shows it; Jitty's stays plain (alert script v6, owner 9 Dec 2026)
   function adRows(){
     var ad = window.ADCLICK && window.ADCLICK.get();
     if (!ad) return [["Came from", "Not a Google ad click (or older than 90 days)"]];
@@ -306,7 +307,7 @@
     try {
       fetch(ALERT_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ token: ALERT_TOKEN, kind: "service", name: A.name, phone: A.phone, email: A.email,
-          what: A.tier.split(" (")[0] + ", " + make() + " " + A.model, when: A.day + ", " + A.slot.toLowerCase(), rows: rows().concat(adRows()), page: location.href }) });
+          what: A.tier.split(" (")[0] + ", " + make() + " " + A.model, when: A.day + ", " + A.slot.toLowerCase(), rows: rows(), ad: adRows(), page: location.href }) });
     } catch (e) {}
     if (window.ADCLICK) window.ADCLICK.lead("booking");
     track("generate_lead", { lead_type: "service", service_tier: A.tier.split(" (")[0], make: make(), km_band: A.km, placement: "logbook_service" });

@@ -10,6 +10,10 @@
  * (kind "service" from /book-service, kind "test_drive" from /cars/<slug>). Those are emailed to
  * BOOKING_TO the moment the customer submits, so nobody has to open WhatsApp.
  *
+ * Version 6 (2026-12-09, owner): Jitty gets the PLAIN booking. Stalin gets his own copy with the ad tracking
+ * lines (d.ad: "Ad ref", "Ad clicked", "Google click ID" from the ads landing page's click capture) and the
+ * page address. Owner: "All this tracking information should be only sent to my email."
+ *
  * UPDATING an existing deployment keeps the same /exec URL: paste the new code, Save, then
  * Deploy -> Manage deployments -> pencil (edit) -> Version: New version -> Deploy.
  *
@@ -29,7 +33,8 @@
 
 var TOKEN       = "ad-find-2026";
 var ALERT_TO    = "stalinsajie@gmail.com";
-var BOOKING_TO  = "autodrive5109@gmail.com, stalinsajie@gmail.com";   // service + test drive bookings
+var BOOKING_TO  = "autodrive5109@gmail.com";   // service + test drive bookings: Jitty, plain (v6)
+var OWNER_TO    = "stalinsajie@gmail.com";     // Stalin: the same booking + ad tracking + page address (v6)
 var MAX_PER_DAY = 30;
 var GUIDE_URL   = "https://autodrivesalisburyplain.com.au/car-guide.pdf";
 
@@ -103,7 +108,10 @@ function booking(d) {
   var phone = clip(d.phone, 30).replace(/[^\d+]/g, "");
   lines.push("", "Call them: " + phone,
              "WhatsApp them: https://wa.me/" + phone.replace(/^\+/, "").replace(/^0/, "61"));
-  if (d.page) lines.push("", "Sent from: " + clip(d.page, 300));
+  var mine = lines.slice();   // Stalin's copy: + where it came from (Jitty's stays plain)
+  var ad = Array.isArray(d.ad) ? d.ad.slice(0, 6) : [];
+  if (ad.length) mine.push("", "AD TRACKING (only in Stalin's copy)", ad.map(function (r) { return clip(r && r[0], 40) + ": " + clip(r && r[1]); }).join("\n"));
+  if (d.page) mine.push("", "Sent from: " + clip(d.page, 300));
   var subject = d.kind === "service"
     ? "SERVICE BOOKING: " + clip(d.name, 60) + " | " + clip(d.what, 60) + " | " + clip(d.when, 60)
     : "TEST DRIVE: " + clip(d.name, 60) + " | " + clip(d.what, 80) + " | " + clip(d.when, 60);
@@ -111,6 +119,9 @@ function booking(d) {
   var email = clip(d.email, 120).trim();
   if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) mail.replyTo = email;   // Reply goes straight to the customer
   MailApp.sendEmail(mail);
+  var copy = { to: OWNER_TO, subject: subject, body: mine.join("\n"), name: "AutoDrive website" };
+  if (mail.replyTo) copy.replyTo = mail.replyTo;
+  MailApp.sendEmail(copy);
   return out({ ok: true });
 }
 
