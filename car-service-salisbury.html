@@ -32,7 +32,7 @@
 .sal-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--brand-red);}
 .sal-hero__in{max-width:640px;margin:0 auto;text-align:center;}
 .sal-eye{margin:0 0 8px;color:#a1a1aa;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;}
-.sal-hero h1{font-family:var(--font-display);text-transform:uppercase;font-weight:400;font-size:clamp(2.3rem,10vw,3.6rem);line-height:1;margin:0 0 8px;color:#fff;text-wrap:balance;}
+.sal-hero h1{font-family:var(--font-display);text-transform:uppercase;font-weight:400;font-size:clamp(2.05rem,9.4vw,3.6rem);line-height:1;margin:0 0 8px;color:#fff;text-wrap:balance;}
 .sal-hero h1 span{color:var(--brand-red);}
 .sal-by{display:flex;align-items:center;gap:13px;text-align:left;background:#1c1c20;border:1px solid #34343a;border-radius:12px;padding:11px 14px 11px 11px;max-width:420px;margin:0 auto 12px;}
 .sal-by img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--brand-red);flex:none;}
@@ -156,16 +156,16 @@
 .sal-hrevs{display:none;}
 @media (min-width:960px){
   .sal-hero__in{max-width:1120px;}
-  .sal-hero h1{font-size:4.4rem;margin-bottom:10px;}
+  .sal-hero h1{font-size:4.1rem;margin-bottom:10px;}
   .sal-hero .sal-loc{font-size:18px;}
   .sal-makes{font-size:13px;margin-bottom:26px;}
   .sal-cred{display:flex;justify-content:center;align-items:stretch;gap:12px;margin:0 auto 26px;}
   .sal-cred .sal-by{margin:0;max-width:none;width:380px;}
   .sal-cred .sal-proof{margin:0;max-width:none;width:420px;}
   .sal-cred .sal-proof div{display:flex;flex-direction:column;justify-content:center;}
-  .sal-hrevs{display:block;position:relative;margin:0 -24px 30px;}
-  .sal-hrevs__track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 56px;scroll-padding:0 56px;scrollbar-width:none;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 56px,#000 calc(100% - 56px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 56px,#000 calc(100% - 56px),transparent 100%);}
+  .sal-hrevs{display:block;position:relative;margin:0 calc(50% - 50vw) 30px;}
+  .sal-hrevs__track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 80px;scroll-padding:0 80px;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 80px,#000 calc(100% - 80px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 80px,#000 calc(100% - 80px),transparent 100%);}
   .sal-hrevs__track::-webkit-scrollbar{display:none;}
   .sal-hrev{flex:0 0 340px;scroll-snap-align:start;text-align:left;background:rgba(20,20,24,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px 18px;}
   .sal-hrev .st{color:#fbbc04;letter-spacing:1px;font-size:.9rem;}
@@ -174,12 +174,12 @@
   .sal-hrev small{color:#a1a1aa;font-size:.76rem;margin-left:6px;}
   .sal-hrevs__nav{position:absolute;top:calc(50% - 22px);transform:translateY(-50%);z-index:2;width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(192,20,24,.8);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 3px;}
   .sal-hrevs__nav:hover{background:var(--brand-red);}
-  .sal-hrevs__nav.prev{left:10px;}
-  .sal-hrevs__nav.next{right:10px;}
+  .sal-hrevs__nav.prev{left:24px;}
+  .sal-hrevs__nav.next{right:24px;}
   .sal-hrevs__more{margin:12px 0 0;font-size:13.5px;}
   .sal-hrevs__more a{color:#fff;font-weight:700;opacity:.85;}
   .sal-hrevs__more a:hover{opacity:1;}
-  .sal-ask{max-width:560px;}
+  .sal-ask{max-width:680px;}
   .sal-phone-only{display:none !important;}
 }
 </style>
@@ -206,7 +206,7 @@
 <main class="sal">
 <section class="sal-hero">
   <div class="wrap"><div class="sal-hero__in">
-    <h1>Mechanic <span>Workshop</span></h1>
+    <h1><span>One-stop</span> auto mechanic workshop</h1>
     <p class="sal-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>6 Lolands Rd, Salisbury Plain</p>
     <p class="sal-makes">All makes and models</p>
     <div class="sal-cred">
@@ -226,7 +226,7 @@
     </div>
     <div class="sal-hrevs" aria-label="Google reviews">
       <button class="sal-hrevs__nav prev" type="button" aria-label="Previous review">&lsaquo;</button>
-      <div class="sal-hrevs__track" id="salHrevs"><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;I&rsquo;ve been with AutoDrive (Jitty) for almost 3 years now. He really knows his stuff, gives solid advice without upselling, and genuinely cares about the vehicles.&rdquo;</p><b>Vishnu Madhusoodanan</b><small>Google review</small></article><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;I recently serviced my Mitsubishi Outlander at AutoDrive. Jitty provided very honest advice and only recommended what was actually needed. Professional, fair pricing, and no unnecessary upselling.&rdquo;</p><b>Christy Ninan</b><small>Google review</small></article><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Great service from the team. I appreciated the thorough safety check they performed. They fit me in on short notice and kept me updated throughout the day. Quality work at a competitive price.&rdquo;</p><b>Joel Jose</b><small>Google review</small></article><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Absolutely fantastic service! The mechanic is clearly very experienced, extremely prompt, and knows exactly what he&#x27;s doing. Smooth, efficient, minimal waiting. Highly recommended!&rdquo;</p><b>Alif Al Saleem</b><small>Google review</small></article></div>
+      <div class="sal-hrevs__track" id="salHrevs"><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;I recently serviced my Mitsubishi Outlander at AutoDrive. Jitty provided very honest advice and only recommended what was actually needed. Professional, fair pricing, and no unnecessary upselling.&rdquo;</p><b>Christy Ninan</b><small>Google review</small></article><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Great service from the team. I appreciated the thorough safety check they performed. They fit me in on short notice and kept me updated throughout the day. Quality work at a competitive price.&rdquo;</p><b>Joel Jose</b><small>Google review</small></article><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;I&rsquo;ve been with AutoDrive (Jitty) for almost 3 years now. He really knows his stuff, gives solid advice without upselling, and genuinely cares about the vehicles. Peace of mind every service.&rdquo;</p><b>Vishnu Madhusoodanan</b><small>Google review</small></article><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Good service and fair charges. Highly recommended for Mitsubishi owners.&rdquo;</p><b>Nilson TC</b><small>Google review</small></article><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Jitty and his team were quick to do a very comprehensive service. They identified a key issue in the car and quickly responded to it and fixed the issue. Great due care throughout.&rdquo;</p><b>Hrishikesh Nair</b><small>Google review</small></article><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Very much satisfied with the work. Complaints were identified, solved and delivered on time.&rdquo;</p><b>Leo Mathew</b><small>Google review</small></article><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Absolutely fantastic service! The mechanic is clearly very experienced, extremely prompt, and knows exactly what he&rsquo;s doing. Smooth, efficient, minimal waiting. Highly recommended!&rdquo;</p><b>Alif Al Saleem</b><small>Google review</small></article><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Best mechanic shop I&rsquo;ve been to! Clean workshop, skilled technicians, and transparent communication. Professional, honest, and incredibly efficient.&rdquo;</p><b>Serene Capsule</b><small>Google review</small></article><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Really happy with the service. Straightforward, fair price, and no nonsense. Got the job done quick and the car drives great now. Would definitely go back.&rdquo;</p><b>abi paul</b><small>Google review</small></article><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Positive experience. The staff were polite and easy to deal with, and the service was completed without any issues. Straightforward and professional.&rdquo;</p><b>Jomon Jo</b><small>Google review</small></article><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Excellent service provided by the owner even on a weekend holiday and during a terrific heat wave. Words cannot thank him for his commitment and dedication.&rdquo;</p><b>Abin Luckose</b><small>Google review</small></article><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Great service, always on time and competitive pricing.&rdquo;</p><b>Matt Kaines</b><small>Google review</small></article><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Very nice service and done at the correct time.&rdquo;</p><b>Gopika Krishna</b><small>Google review</small></article></div>
       <button class="sal-hrevs__nav next" type="button" aria-label="Next review">&rsaquo;</button>
       <p class="sal-hrevs__more"><a href="https://www.google.com/maps/place/?q=place_id:ChIJu6RxEJ2zsGoR-mlS9yCeaaU">Read all our reviews on Google &rarr;</a></p>
     </div>
