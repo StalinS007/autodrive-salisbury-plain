@@ -1101,6 +1101,11 @@ section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
   .hstock__nav svg { width: 14px; height: 14px; }
   .hstock__dots i { width: 4px; height: 4px; }
 }
+/* Narrow phones: "Message us on WhatsApp" (owner wording, 9 Dec 2026) is longer than the old "Message Jitty",
+   so the two hero buttons size to their text and step down a touch instead of clipping. */
+@media (max-width: 420px) {
+  .hero:has(.hstock) .hero__actions .btn { flex: 1 1 auto; font-size: .76rem; padding: .5rem .55rem; }
+}
 /* Height tiers — the card scales with the room the phone actually has. */
 @media (max-width: 759px) and (min-height: 760px) { .hstock { --hs-w: 288px; } }     /* Pro Max / Plus */
 /* iPhone 13/14 class (~664px). Do NOT go narrower than ~200px: at 182px the red bar wraps to two
