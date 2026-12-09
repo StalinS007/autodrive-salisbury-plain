@@ -151,6 +151,37 @@
   .sal-proof div{padding:6px 4px;}
   .sal-proof b{font-size:1.3rem;}
 }
+/* Computer layout (owner 2026-12-09): wide title line, Jitty card and proof tiles side by side,
+   then a swipeable strip of Google reviews across the screen, then the search box. Phones keep the stacked layout. */
+.sal-hrevs{display:none;}
+@media (min-width:960px){
+  .sal-hero__in{max-width:1120px;}
+  .sal-hero h1{font-size:4.4rem;margin-bottom:10px;}
+  .sal-hero .sal-loc{font-size:18px;}
+  .sal-makes{font-size:13px;margin-bottom:26px;}
+  .sal-cred{display:flex;justify-content:center;align-items:stretch;gap:12px;margin:0 auto 26px;}
+  .sal-cred .sal-by{margin:0;max-width:none;width:380px;}
+  .sal-cred .sal-proof{margin:0;max-width:none;width:420px;}
+  .sal-cred .sal-proof div{display:flex;flex-direction:column;justify-content:center;}
+  .sal-hrevs{display:block;position:relative;margin:0 -24px 30px;}
+  .sal-hrevs__track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 56px;scroll-padding:0 56px;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 56px,#000 calc(100% - 56px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 56px,#000 calc(100% - 56px),transparent 100%);}
+  .sal-hrevs__track::-webkit-scrollbar{display:none;}
+  .sal-hrev{flex:0 0 340px;scroll-snap-align:start;text-align:left;background:rgba(20,20,24,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px 18px;}
+  .sal-hrev .st{color:#fbbc04;letter-spacing:1px;font-size:.9rem;}
+  .sal-hrev p{margin:.45rem 0 .7rem;font-size:.92rem;line-height:1.5;color:#e4e4e7;}
+  .sal-hrev b{font-size:.88rem;color:#fff;}
+  .sal-hrev small{color:#a1a1aa;font-size:.76rem;margin-left:6px;}
+  .sal-hrevs__nav{position:absolute;top:calc(50% - 22px);transform:translateY(-50%);z-index:2;width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(192,20,24,.8);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 3px;}
+  .sal-hrevs__nav:hover{background:var(--brand-red);}
+  .sal-hrevs__nav.prev{left:10px;}
+  .sal-hrevs__nav.next{right:10px;}
+  .sal-hrevs__more{margin:12px 0 0;font-size:13.5px;}
+  .sal-hrevs__more a{color:#fff;font-weight:700;opacity:.85;}
+  .sal-hrevs__more a:hover{opacity:1;}
+  .sal-ask{max-width:560px;}
+  .sal-phone-only{display:none !important;}
+}
 </style>
 </head>
 <body>
@@ -178,6 +209,7 @@
     <h1>Mechanic <span>Workshop</span></h1>
     <p class="sal-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>6 Lolands Rd, Salisbury Plain</p>
     <p class="sal-makes">All makes and models</p>
+    <div class="sal-cred">
     <div class="sal-by">
       <img src="images/jitty-headshot.jpg" alt="Jitty, mechanic and owner of AutoDrive Salisbury Plain" width="64" height="64" />
       <div>
@@ -191,6 +223,13 @@
       <div><b>5.0</b><small>Google rating</small></div>
       <div><b>$149</b><small>servicing from</small></div>
     </div>
+    </div>
+    <div class="sal-hrevs" aria-label="Google reviews">
+      <button class="sal-hrevs__nav prev" type="button" aria-label="Previous review">&lsaquo;</button>
+      <div class="sal-hrevs__track" id="salHrevs"><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;I&rsquo;ve been with AutoDrive (Jitty) for almost 3 years now. He really knows his stuff, gives solid advice without upselling, and genuinely cares about the vehicles.&rdquo;</p><b>Vishnu Madhusoodanan</b><small>Google review</small></article><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;I recently serviced my Mitsubishi Outlander at AutoDrive. Jitty provided very honest advice and only recommended what was actually needed. Professional, fair pricing, and no unnecessary upselling.&rdquo;</p><b>Christy Ninan</b><small>Google review</small></article><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Great service from the team. I appreciated the thorough safety check they performed. They fit me in on short notice and kept me updated throughout the day. Quality work at a competitive price.&rdquo;</p><b>Joel Jose</b><small>Google review</small></article><article class="sal-hrev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Absolutely fantastic service! The mechanic is clearly very experienced, extremely prompt, and knows exactly what he&#x27;s doing. Smooth, efficient, minimal waiting. Highly recommended!&rdquo;</p><b>Alif Al Saleem</b><small>Google review</small></article></div>
+      <button class="sal-hrevs__nav next" type="button" aria-label="Next review">&rsaquo;</button>
+      <p class="sal-hrevs__more"><a href="https://www.google.com/maps/place/?q=place_id:ChIJu6RxEJ2zsGoR-mlS9yCeaaU">Read all our reviews on Google &rarr;</a></p>
+    </div>
     <form class="sal-go sal-ask" id="salAsk" autocomplete="off">
       <label for="salQ">What are you looking for?</label>
       <div class="sal-ask__row"><input id="salQ" name="q" type="text" maxlength="40" placeholder="e.g. service, brakes, dent" enterkeyhint="go" /><button class="btn" type="submit" aria-label="Go">Go &rarr;</button></div>
@@ -201,7 +240,7 @@
   </div></div>
 </section>
 
-<section class="sal-quote">
+<section class="sal-quote sal-phone-only">
   <div class="wrap"><blockquote><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><br />&ldquo;I&rsquo;ve been with AutoDrive (Jitty) for almost 3 years now. He really knows his stuff, gives solid advice without upselling, and genuinely cares about the vehicles.&rdquo;<cite>Vishnu Madhusoodanan, Google review</cite></blockquote></div>
 </section>
 
@@ -232,7 +271,7 @@
   </div>
 </section>
 
-<section class="band-grey">
+<section class="band-grey sal-phone-only">
   <div class="wrap">
     <div class="sal-head"><span class="eyebrow center">5.0 Google rating</span><h2 class="sal-h">What local drivers say</h2></div>
     <div class="sal-revs"><article class="sal-rev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;I recently serviced my Mitsubishi Outlander at AutoDrive. Jitty provided very honest advice and only recommended what was actually needed. Professional, fair pricing, and no unnecessary upselling.&rdquo;</p><b>Christy Ninan</b><small>Google review</small></article><article class="sal-rev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Great service from the team. I appreciated the thorough safety check they performed. They fit me in on short notice and kept me updated throughout the day. Quality work at a competitive price.&rdquo;</p><b>Joel Jose</b><small>Google review</small></article><article class="sal-rev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Absolutely fantastic service! The mechanic is clearly very experienced, extremely prompt, and knows exactly what he&#x27;s doing. Smooth, efficient, minimal waiting. Highly recommended!&rdquo;</p><b>Alif Al Saleem</b><small>Google review</small></article></div>
@@ -312,6 +351,22 @@
   }
   f.addEventListener("submit",function(e){ e.preventDefault(); go(q.value); });
   [].forEach.call(f.querySelectorAll("[data-q]"),function(b){ b.addEventListener("click",function(){ q.value=b.getAttribute("data-q"); go(q.value); }); });
+})();
+</script>
+<script>
+/* Hero review strip (computer only): arrows, and a slow drift every 5 s until the visitor touches it */
+(function(){
+  var t=document.getElementById("salHrevs"); if(!t) return;
+  var box=t.parentNode, stop=false;
+  function step(dir){ var c=t.querySelector(".sal-hrev"); var w=c?c.offsetWidth+14:340;
+    if(dir>0 && t.scrollLeft+t.clientWidth>=t.scrollWidth-4) t.scrollTo({left:0,behavior:"smooth"});
+    else if(dir<0 && t.scrollLeft<=4) t.scrollTo({left:t.scrollWidth,behavior:"smooth"});
+    else t.scrollBy({left:dir*w,behavior:"smooth"}); }
+  box.querySelector(".prev").addEventListener("click",function(){ stop=true; step(-1); });
+  box.querySelector(".next").addEventListener("click",function(){ stop=true; step(1); });
+  ["pointerdown","wheel","touchstart"].forEach(function(ev){ t.addEventListener(ev,function(){ stop=true; },{passive:true}); });
+  var hover=false; box.addEventListener("mouseenter",function(){hover=true;}); box.addEventListener("mouseleave",function(){hover=false;});
+  setInterval(function(){ if(!stop && !hover && t.offsetParent && !document.hidden) step(1); },5000);
 })();
 </script>
 </body>
