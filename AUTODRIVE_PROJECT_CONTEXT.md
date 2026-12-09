@@ -156,7 +156,7 @@ autodrive-salisbury-plain/
 │   └── js/main.js             # mobile nav, scroll reveal, form handler, video labels
 ├── styles.css                 # active stylesheet referenced by the root pages
 ├── images/                    # real photos + logos (see §6)
-├── 404.html                   # "Page not found" page (preview 2026-12-09, SEO chat): Cloudflare serves it with a 404 status for any address with no page (before, unknown addresses showed the homepage with status 200). noindex; all paths start with "/"; header/footer copied from a service page, so refresh it when those change
+├── 404.html                   # "Page not found" page (LIVE 2026-12-09, SEO chat): Cloudflare serves it with a 404 status for any address with no page (before, unknown addresses showed the homepage with status 200). noindex; all paths start with "/"; header/footer copied from a service page, so refresh it when those change
 ├── robots.txt, sitemap.xml, _headers
 ├── CLAUDE.md                  # working agreement (auto-loaded each session)
 └── AUTODRIVE_PROJECT_CONTEXT.md   # ← this file
@@ -463,7 +463,7 @@ Instagram bio and Marketplace-style sharing. URL: `/cars`.
     in the address bar (pushState). Old `/cars#car-<slug>` links redirect to the new address.
   - Because the same file is served at two depths, **every path in cars.html starts with `/`** (and image paths read
     from used-cars.html are made root-absolute by `abs()`). Keep it that way.
-  - Not in sitemap.xml (stock changes weekly); each page is self-canonical and indexable. **Car sitemap (LIVE 2026-12-09, owner approved; SEO chat):** `functions/sitemap-cars.js` serves `/sitemap-cars`, every listed car's `/cars/<slug>` built live from used-cars.html; listed in robots.txt; submitted in Search Console 2026-12-09 (Success, 18 cars) and indexing requested for `/cars`.
+  - Not in sitemap.xml (stock changes weekly); each page is self-canonical and indexable. **Car sitemap (LIVE 2026-12-09, owner approved; SEO chat):** `functions/sitemap-cars.js` serves `/sitemap-cars`, every listed car's `/cars/<slug>` built live from used-cars.html; listed in robots.txt; submitted in Search Console 2026-12-09 (Success, 18 cars) and indexing requested for `/cars` and `/car-service-salisbury` (9 Dec, once that page went live).
   - **Server-filled for search engines (LIVE 2026-12-09, owner approved; SEO chat):** Google's first download used to hold only the car's title; the details, photos and the links to each car came from the page script. Now `functions/cars/index.js` (route `/cars`, added to `_routes.json`) writes the grid tiles (real `<a href="/cars/<slug>">` links, same markup as `tileHTML`) into cars.html, and `[slug].js` also writes the car's hero photos, specs line, h1, price, first sentence, and the sheet's title, specs, ticks and full description, plus the other cars' tiles. The page script then redraws the same content, so visitors see no change. The stock parser (`stockList`, `tilesHTML`, `fillGrid`) lives once in `functions/cars/index.js` and is imported by `[slug].js` and `sitemap-cars.js`; if `tileHTML` or the empty elements in cars.html change shape, keep these in step. Any error falls back to the plain page.
   - The function cannot run on the local python server; test per-car pages on the Cloudflare preview URL.
 - **"Please read before enquiring" block (Jitty, WhatsApp 2026-11-09 "add this in each vehicle").** Static `.read`
