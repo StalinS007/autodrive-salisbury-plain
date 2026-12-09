@@ -147,7 +147,17 @@
 }
 /* Computer layout (owner 2026-12-09): wide title line, Jitty card and proof tiles side by side,
    then a swipeable strip of Google reviews across the screen, then the search box. Phones keep the stacked layout. */
-.sal-hrevs{display:none;}
+.sal-hrevs{display:block;position:relative;margin:2px -16px 16px;}
+.sal-hrevs__track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 16px 4px;scroll-padding:0 16px;scrollbar-width:none;}
+.sal-hrevs__track::-webkit-scrollbar{display:none;}
+.sal-hrev{flex:0 0 78%;max-width:300px;scroll-snap-align:start;text-align:left;background:rgba(20,20,24,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:11px 13px;}
+.sal-hrev .st{color:#fbbc04;letter-spacing:1px;font-size:.78rem;}
+.sal-hrev p{margin:.3rem 0 .45rem;font-size:.84rem;line-height:1.42;color:#e4e4e7;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
+.sal-hrev b{font-size:.8rem;color:#fff;}
+.sal-hrev small{color:#a1a1aa;font-size:.7rem;margin-left:5px;}
+.sal-hrevs__nav{display:none;}
+.sal-hrevs__more{margin:8px 0 0;font-size:12.5px;}
+.sal-hrevs__more a{color:#fff;font-weight:700;opacity:.85;}
 @media (min-width:960px){
   .sal-hero__in{max-width:1120px;}
   .sal-hero h1{font-size:4.1rem;margin-bottom:10px;}
@@ -161,12 +171,12 @@
   .sal-hrevs__track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 80px;scroll-padding:0 80px;scrollbar-width:none;
     -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 80px,#000 calc(100% - 80px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 80px,#000 calc(100% - 80px),transparent 100%);}
   .sal-hrevs__track::-webkit-scrollbar{display:none;}
-  .sal-hrev{flex:0 0 340px;scroll-snap-align:start;text-align:left;background:rgba(20,20,24,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px 18px;}
+  .sal-hrev{flex:0 0 340px;max-width:none;scroll-snap-align:start;text-align:left;background:rgba(20,20,24,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px 18px;border-radius:14px;}
   .sal-hrev .st{color:#fbbc04;letter-spacing:1px;font-size:.9rem;}
-  .sal-hrev p{margin:.45rem 0 .7rem;font-size:.92rem;line-height:1.5;color:#e4e4e7;}
+  .sal-hrev p{margin:.45rem 0 .7rem;font-size:.92rem;line-height:1.5;color:#e4e4e7;-webkit-line-clamp:unset;display:block;}
   .sal-hrev b{font-size:.88rem;color:#fff;}
   .sal-hrev small{color:#a1a1aa;font-size:.76rem;margin-left:6px;}
-  .sal-hrevs__nav{position:absolute;top:calc(50% - 22px);transform:translateY(-50%);z-index:2;width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(192,20,24,.8);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 3px;}
+  .sal-hrevs__nav{display:flex;position:absolute;top:calc(50% - 22px);transform:translateY(-50%);z-index:2;width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(192,20,24,.8);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 3px;}
   .sal-hrevs__nav:hover{background:var(--brand-red);}
   .sal-hrevs__nav.prev{left:24px;}
   .sal-hrevs__nav.next{right:24px;}
@@ -234,10 +244,6 @@
   </div></div>
 </section>
 
-<section class="sal-quote sal-phone-only">
-  <div class="wrap"><blockquote><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><br />&ldquo;I&rsquo;ve been with AutoDrive (Jitty) for almost 3 years now. He really knows his stuff, gives solid advice without upselling, and genuinely cares about the vehicles.&rdquo;<cite>Vishnu Madhusoodanan, Google review</cite></blockquote></div>
-</section>
-
 <section id="prices">
   <div class="wrap">
     <div class="sal-head"><span class="eyebrow center">Service prices</span><h2 class="sal-h">Car servicing from $149</h2><p class="sal-sub">Upfront prices, quality parts and oils, all makes and models.</p></div>
@@ -262,14 +268,6 @@
   <div class="wrap">
     <div class="sal-head"><span class="eyebrow center">What we fix</span><h2 class="sal-h">Servicing, repairs and more</h2></div>
     <div class="sal-svc"><a href="services/logbook-servicing.html"><b>Logbook servicing &rarr;</b><small>Warranty-safe, logbook stamped</small></a><a href="services/brakes-suspension.html"><b>Brakes and suspension &rarr;</b><small>Pads, rotors, shocks, noises</small></a><a href="services/diagnostics-repairs.html"><b>Diagnostics and repairs &rarr;</b><small>Warning lights and faults</small></a><a href="services/diesel-dpf.html"><b>Diesel and DPF &rarr;</b><small>Diesel servicing, DPF problems</small></a><a href="services/4wd-service.html"><b>4WD service &rarr;</b><small>Servicing and upgrades</small></a><a href="services/air-conditioning.html"><b>Air conditioning &rarr;</b><small>Regas, leaks, cooling</small></a><a href="paint-panel.html"><b>Paint and panel &rarr;</b><small>Dents, scratches, crash repair</small></a><a href="detailings.html"><b>Detailing &rarr;</b><small>Interior cleans, paint correction</small></a></div>
-  </div>
-</section>
-
-<section class="band-grey sal-phone-only">
-  <div class="wrap">
-    <div class="sal-head"><span class="eyebrow center">5.0 Google rating</span><h2 class="sal-h">What local drivers say</h2></div>
-    <div class="sal-revs"><article class="sal-rev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;I recently serviced my Mitsubishi Outlander at AutoDrive. Jitty provided very honest advice and only recommended what was actually needed. Professional, fair pricing, and no unnecessary upselling.&rdquo;</p><b>Christy Ninan</b><small>Google review</small></article><article class="sal-rev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Great service from the team. I appreciated the thorough safety check they performed. They fit me in on short notice and kept me updated throughout the day. Quality work at a competitive price.&rdquo;</p><b>Joel Jose</b><small>Google review</small></article><article class="sal-rev"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Absolutely fantastic service! The mechanic is clearly very experienced, extremely prompt, and knows exactly what he&#x27;s doing. Smooth, efficient, minimal waiting. Highly recommended!&rdquo;</p><b>Alif Al Saleem</b><small>Google review</small></article></div>
-    <p class="sal-more"><a href="https://www.google.com/maps/place/?q=place_id:ChIJu6RxEJ2zsGoR-mlS9yCeaaU">Read all our reviews on Google &rarr;</a></p>
   </div>
 </section>
 
