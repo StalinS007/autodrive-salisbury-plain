@@ -612,8 +612,14 @@ section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
 @media (max-width: 760px) {
   .nav, .header-phone { display:none; }
   .nav-toggle { display:flex; }
-  .logo-svg { height: 66px; }
-  .logo-img { height: 64px; }
+  /* Slim phone header (owner, 9 Dec 2026): it was a tall white slab with a big button */
+  .site-header__inner { min-height: 0; padding: .3rem 0; }
+  .logo-svg { height: 44px; }
+  .logo-img { height: 44px; }
+  .header-cta { gap: .5rem; }
+  .header-cta .btn { padding: .5rem .95rem; font-size: .82rem; }
+  .nav-toggle { padding: .3rem; gap: 4px; }
+  .nav-toggle span { width: 21px; }
   .site-header.open .nav {
     display:flex; position:absolute; top:100%; left:0; right:0; flex-direction:column;
     align-items:flex-start; gap:0; background:#fff; padding:.5rem 6vw 1.2rem; border-bottom:1px solid var(--grey-100);
@@ -622,13 +628,15 @@ section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
   .grid--4, .grid--3, .grid--2 { grid-template-columns: 1fr; }
   .form .row { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
-  body { padding-bottom: 64px; }
+  body { padding-bottom: calc(46px + env(safe-area-inset-bottom)); }
   .mobile-bar {
     display:grid; grid-template-columns: repeat(3,1fr); position:fixed; bottom:0; left:0; right:0; z-index:60;
     background:#fff; border-top:1px solid var(--grey-100); box-shadow:0 -6px 20px -10px rgba(0,0,0,.25);
   }
-  .mobile-bar a { display:flex; flex-direction:column; align-items:center; gap:.2rem; padding:.6rem 0; font-size:.72rem; font-weight:700; color:var(--ink-black); }
-  .mobile-bar a svg { width:20px; height:20px; }
+  /* Slim bottom bar (owner, 9 Dec 2026): icon and label on one line, ~46px tall instead of ~64px */
+  .mobile-bar { padding-bottom: env(safe-area-inset-bottom); }
+  .mobile-bar a { display:flex; flex-direction:row; align-items:center; justify-content:center; gap:.4rem; padding:.72rem 0; font-size:.8rem; font-weight:700; color:var(--ink-black); }
+  .mobile-bar a svg { width:17px; height:17px; }
   .mobile-bar a.call { color:var(--brand-red); }
   .mobile-bar a.book { background:var(--brand-red); color:#fff; }
   .wa-float { display: none; }
