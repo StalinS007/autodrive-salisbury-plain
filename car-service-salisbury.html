@@ -141,7 +141,31 @@
 .sal-stock .hstock{margin-inline:auto;}
 .sal-loc{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font-size:16px;font-weight:700;color:#fff;}
 .sal-loc svg{width:17px;height:17px;color:var(--brand-red);flex:none;}
-.sal-makes{margin:3px 0 16px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a1a1aa;}
+.sal-makes{margin:3px 0 12px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a1a1aa;}
+/* Compact car card so the "What are you looking for?" box is on the first screen (owner 2026-12-09):
+   phones use the homepage's sideways card (photo left, details right) at every height; desktop gets a narrower frame */
+@media (max-width:759px){
+  .sal-stock .hstock{--hs-w:338px;--hs-ph:96px;}
+  .sal-stock .hstock__car{display:grid;grid-template-columns:128px 1fr;grid-template-rows:1fr auto;}
+  .sal-stock .hstock__media{grid-row:1 / span 2;}
+  .sal-stock .hstock__media img{width:128px;height:var(--hs-ph);aspect-ratio:auto;}
+  .sal-stock .hstock__info{flex-direction:column;align-items:flex-start;gap:.05rem;padding:.3rem .55rem .05rem;}
+  .sal-stock .hstock__cta{margin:.1rem .55rem .4rem;}
+  .sal-stock .hstock__nav{width:22px;height:22px;}
+  .sal-stock .hstock__nav svg{width:12px;height:12px;}
+  .sal-stock .hstock__nav--prev{left:3px;}
+  .sal-stock .hstock__nav--next{left:103px;right:auto;}
+  .sal-stock .hstock__dots{right:auto;width:128px;top:calc(var(--hs-ph) - 10px);}
+  .sal-by{margin-bottom:10px;padding:9px 12px 9px 9px;}
+  .sal-by img{width:56px;height:56px;}
+  .sal-proof{margin-bottom:12px;}
+  .sal-proof div{padding:6px 4px;}
+  .sal-proof b{font-size:1.3rem;}
+  .sal-stock{margin:0 0 14px;}
+}
+@media (min-width:760px){
+  .sal-stock .hstock{--hs-w:480px;}
+}
 </style>
 </head>
 <body>
