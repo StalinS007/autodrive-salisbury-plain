@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/css/styles.css?v=90" />
+<link rel="stylesheet" href="assets/css/styles.css?v=91" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -290,23 +290,9 @@
   .sal-ask{max-width:680px;}
   .sal-phone-only{display:none !important;}
 }
-/* Bigger Jitty card, no tiles (owner, 9 Dec 2026). Phones: a clear band under the title so Jitty's face
-   in the background photo shows, then the card. */
-.sal-by{max-width:440px;padding:12px 18px 12px 12px;gap:15px;margin-bottom:18px;}
-.sal-by img{width:76px;height:76px;}
-.sal-by .n{font-size:18px;}
-.sal-by .n span{font-size:14px;}
-.sal-by p{font-size:13.5px;}
-.sal-by .st{font-size:14px;}
-@media (max-width:759px){
-  .sal-hero{background:linear-gradient(180deg,rgba(8,8,8,.86) 0%,rgba(8,8,8,.62) 17%,rgba(8,8,8,.12) 27%,rgba(8,8,8,.12) 40%,rgba(8,8,8,.78) 52%,rgba(8,8,8,.9) 100%),url("images/1.%20And%20working%20on%20cars%20.jpeg") 72% center/cover no-repeat,var(--ink-black);}
-  .sal-hero h1, .sal-loc, .sal-makes{text-shadow:0 2px 12px rgba(0,0,0,.6);}
-  .sal-by{margin-top:150px;margin-bottom:16px;padding:11px 16px 11px 11px;}
-  .sal-by img{width:70px;height:70px;}
-}
-@media (min-width:960px){
-  .sal-cred .sal-by{width:460px;}
-}
+/* No tiles (owner, 9 Dec 2026): the Jitty card sits a little lower, normal size, over the same photo as before. */
+.sal-by{margin-top:14px;margin-bottom:18px;}
+@media (min-width:960px){ .sal-cred .sal-by{width:420px;} }
 </style>
 </head>
 <body>
@@ -872,7 +858,7 @@
 
 <!-- Sticky mobile action bar -->
 
-<script src="assets/js/main.js?v=90"></script>
+<script src="assets/js/main.js?v=91"></script>
 <script>
 /* "What are you looking for?" box: match a few keywords and send people to the page that fits (owner 2026-12-09) */
 (function(){
