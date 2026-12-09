@@ -635,15 +635,15 @@ section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
   .nav, .header-phone { display:none; }
   .nav-toggle { display:flex; }
   /* Slim phone header (owner, 9 Dec 2026): it was a tall white slab with a big button */
-  .site-header__inner { min-height: 0; padding: .3rem 0; }
-  .logo-svg { height: 44px; }
-  .logo-img { height: 44px; }
+  .site-header__inner { min-height: 0; padding: .4rem 0; }
+  .logo-svg { height: 54px; }
+  .logo-img { height: 54px; }
   .header-cta { gap: .5rem; }
-  .header-cta .btn { padding: .5rem .95rem; font-size: .82rem; }
+  .header-cta .btn { padding: .62rem 1.2rem; font-size: .92rem; }
   /* Phones: Contact Us leaves the top bar (owner, 9 Dec 2026); a round button beside the WhatsApp float replaces it */
   .site-header .hcontact { display: none; }
-  .nav-toggle { padding: .3rem; gap: 4px; }
-  .nav-toggle span { width: 21px; }
+  .nav-toggle { padding: .35rem; gap: 5px; }
+  .nav-toggle span { width: 25px; height: 2.5px; }
   .site-header.open .nav {
     display:flex; position:absolute; top:100%; left:0; right:0; flex-direction:column;
     align-items:flex-start; gap:0; background:#fff; padding:.5rem 6vw 1.2rem; border-bottom:1px solid var(--grey-100);
