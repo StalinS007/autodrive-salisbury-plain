@@ -91,7 +91,7 @@
 
   if(!b || !b.su || !b.eu){
     $("hello").innerHTML = "Booking <span>not found</span>";
-    $("sub").textContent = "This link looks incomplete. Message Jitty on WhatsApp and he'll resend it.";
+    $("sub").textContent = "This link looks incomplete. Message us on WhatsApp and we'll resend it.";
     $("emailCard").hidden = true;
     return;
   }
@@ -170,7 +170,7 @@
       })
       .catch(function(){
         res.className="msg msg--err";
-        res.textContent="Couldn't send the invite just now. Use \"Just add it to my calendar\" below, or message Jitty.";
+        res.textContent="Couldn't send the invite just now. Use \"Just add it to my calendar\" below, or message us on WhatsApp.";
         btn.disabled=false; btn.textContent="Send my calendar invite";
       });
   });

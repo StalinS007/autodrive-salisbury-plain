@@ -66,11 +66,11 @@
     var curCtx = CTX.service;
     // Top-level enquiry categories for the generic button.
     var services = [
-      { label: "General car service", base: "Hi Jitty, I would like to book my car in for a service.", ctx: "service" },
-      { label: "Issues with my car", base: "Hi Jitty, my car is having some issues and I would like to get it checked.", ctx: "problem" },
-      { label: "Car detailing", base: "Hi Jitty, I would like to book my car in for car detailing.", ctx: "detail" },
-      { label: "Quality car enquiry", base: "Hi Jitty, I am interested in looking at your quality cars.", ctx: "cars" },
-      { label: "Paint &amp; panel repair", base: "Hi Jitty, I would like to book my car in for paint and panel repair.", ctx: "paint" }
+      { label: "General car service", base: "Hi AutoDrive, I would like to book my car in for a service.", ctx: "service" },
+      { label: "Issues with my car", base: "Hi AutoDrive, my car is having some issues and I would like to get it checked.", ctx: "problem" },
+      { label: "Car detailing", base: "Hi AutoDrive, I would like to book my car in for car detailing.", ctx: "detail" },
+      { label: "Quality car enquiry", base: "Hi AutoDrive, I am interested in looking at your quality cars.", ctx: "cars" },
+      { label: "Paint &amp; panel repair", base: "Hi AutoDrive, I would like to book my car in for paint and panel repair.", ctx: "paint" }
     ];
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var viewY = today.getFullYear(), viewM = today.getMonth(), selISO = "";
@@ -267,7 +267,7 @@
         if (typeof window.gtag === "function") window.gtag("event", "vehicle_info_submitted", { make: vehicle.make, model: vehicle.model, year: vehicle.year, km: vehicle.km, has_issue: issueText ? "yes" : "no" });
       }
       if (mode === "service") {
-        var msg = svc ? svc.base : "Hi Jitty, I would like to book my car in.";
+        var msg = svc ? svc.base : "Hi AutoDrive, I would like to book my car in.";
         url = "https://wa.me/61432520230?text=" + encodeURIComponent(msg + extra);
       } else if (extra) {
         var joiner = base.indexOf("?text=") > -1 ? "%20" : "?text=";
