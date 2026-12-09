@@ -156,6 +156,7 @@ autodrive-salisbury-plain/
 │   └── js/main.js             # mobile nav, scroll reveal, form handler, video labels
 ├── styles.css                 # active stylesheet referenced by the root pages
 ├── images/                    # real photos + logos (see §6)
+├── 404.html                   # "Page not found" page (preview 2026-12-09, SEO chat): Cloudflare serves it with a 404 status for any address with no page (before, unknown addresses showed the homepage with status 200). noindex; all paths start with "/"; header/footer copied from a service page, so refresh it when those change
 ├── robots.txt, sitemap.xml, _headers
 ├── CLAUDE.md                  # working agreement (auto-loaded each session)
 └── AUTODRIVE_PROJECT_CONTEXT.md   # ← this file
