@@ -147,7 +147,7 @@ autodrive-salisbury-plain/
 ├── cars.html                  # Cars for sale: marketplace-style stock grid, Enquire under each car (LIVE, §7g)
 ├── book-service.html          # Ads landing page for the Google Ads service campaign (LIVE, §7h)
 ├── mechanic-salisbury.html, logbook-service.html, <make>-service.html   # keyword-matched ads landing pages, GENERATED from book-service.html (PREVIEW ONLY, §7h)
-├── car-service-salisbury.html # Salisbury SEO page (indexable, in sitemap; linked from the homepage "Salisbury" area pill). PREVIEW ONLY 2026-12-09
+├── car-service-salisbury.html # Salisbury SEO page (indexable, in sitemap; linked from the homepage "Salisbury Plain" and "Salisbury" area pills). PREVIEW ONLY 2026-12-09
 ├── tools/make-ad-pages.py     # builds those pages; run it after any change to book-service.html
 ├── functions/cars/[slug].js   # Cloudflare Pages Function: each car's own page at /cars/<slug> (§7g)
 ├── _routes.json               # runs that function for /cars/* only; everything else stays plain static
