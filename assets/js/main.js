@@ -51,7 +51,7 @@
   // already know the service, so they just ask the date. The answers are
   // stitched into the WhatsApp message.
   (function () {
-    var modal = null, pendingUrl = "", mode = "date", chosenSvc = null, pendingDate = "";
+    var modal = null, pendingUrl = "", mode = "date", chosenSvc = null, pendingDate = ""; var vStep = 1;
     // Wording for the date step, tailored to what the visitor is actually booking.
     // `vehicle: true` means: after the date, also ask for make/model + odometer —
     // used for service/detailing/paint (it's THEIR car). Used-car enquiries (cars)
@@ -66,11 +66,11 @@
     var curCtx = CTX.service;
     // Top-level enquiry categories for the generic button.
     var services = [
-      { label: "General car service", base: "Hi Jitty, I would like to book my car in for a service.", ctx: "service" },
-      { label: "Issues with my car", base: "Hi Jitty, my car is having some issues and I would like to get it checked.", ctx: "problem" },
-      { label: "Car detailing", base: "Hi Jitty, I would like to book my car in for car detailing.", ctx: "detail" },
-      { label: "Quality car enquiry", base: "Hi Jitty, I am interested in looking at your quality cars.", ctx: "cars" },
-      { label: "Paint &amp; panel repair", base: "Hi Jitty, I would like to book my car in for paint and panel repair.", ctx: "paint" }
+      { label: "General car service", base: "Hi AutoDrive, I would like to book my car in for a service.", ctx: "service" },
+      { label: "Issues with my car", base: "Hi AutoDrive, my car is having some issues and I would like to get it checked.", ctx: "problem" },
+      { label: "Car detailing", base: "Hi AutoDrive, I would like to book my car in for car detailing.", ctx: "detail" },
+      { label: "Quality car enquiry", base: "Hi AutoDrive, I am interested in looking at your quality cars.", ctx: "cars" },
+      { label: "Paint &amp; panel repair", base: "Hi AutoDrive, I would like to book my car in for paint and panel repair.", ctx: "paint" }
     ];
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var viewY = today.getFullYear(), viewM = today.getMonth(), selISO = "";
@@ -102,14 +102,25 @@
           '<button type="button" class="btn btn--lg btn--block dateask__go" hidden>Continue</button>' +
         "</div>" +
         '<div class="dateask__vehiclewrap" hidden>' +
-          '<div class="field"><label for="dateask-make">Car make</label><input type="text" id="dateask-make" placeholder="e.g. Toyota" autocomplete="off" /></div>' +
-          '<div class="field"><label for="dateask-model">Model</label><input type="text" id="dateask-model" placeholder="e.g. Corolla" autocomplete="off" /></div>' +
-          '<div class="field"><label for="dateask-year">Year</label><input type="text" inputmode="numeric" id="dateask-year" placeholder="e.g. 2009" maxlength="4" autocomplete="off" /></div>' +
-          '<div class="field"><label for="dateask-km">Odometer (km)</label><input type="text" inputmode="numeric" id="dateask-km" placeholder="e.g. 85,000" autocomplete="off" /></div>' +
-          '<div class="field dateask__issuefield"><label for="dateask-issue">In a few words, describe what&rsquo;s wrong <span class="dateask__opt">(optional)</span></label><textarea id="dateask-issue" rows="2" maxlength="120" placeholder="e.g. ABS light flashing on the dashboard while driving"></textarea><span class="dateask__count">0/120</span></div>' +
-          '<div class="field"><label for="dateask-email">Email</label><input type="email" id="dateask-email" inputmode="email" autocomplete="email" placeholder="e.g. you@gmail.com" /></div>' +
-          '<p class="dateask__verr" hidden>Please fill in your car&rsquo;s details so we can quote you accurately.</p>' +
-          '<button type="button" class="btn btn--lg btn--block dateask__vgo">Continue to WhatsApp</button>' +
+          // One short question screen at a time (owner, 9 Dec 2026): 1) make/model/year, 2) odometer + rego, 3) issue + email.
+          '<p class="dateask__vcount"></p>' +
+          '<div class="dateask__vstep" data-v="1">' +
+            '<div class="field"><label for="dateask-make">Car make</label><input type="text" id="dateask-make" placeholder="e.g. Toyota" autocomplete="off" /></div>' +
+            '<div class="dateask__vrow">' +
+              '<div class="field"><label for="dateask-model">Model</label><input type="text" id="dateask-model" placeholder="e.g. Corolla" autocomplete="off" /></div>' +
+              '<div class="field dateask__year"><label for="dateask-year">Year</label><input type="text" inputmode="numeric" id="dateask-year" placeholder="e.g. 2009" maxlength="4" autocomplete="off" /></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="dateask__vstep" data-v="2" hidden>' +
+            '<div class="field"><label for="dateask-km">Odometer (km)</label><input type="text" inputmode="numeric" id="dateask-km" placeholder="e.g. 85,000" autocomplete="off" /></div>' +
+            '<div class="field"><label for="dateask-rego">Rego</label><input type="text" id="dateask-rego" placeholder="e.g. S123ABC" maxlength="9" autocomplete="off" autocapitalize="characters" /></div>' +
+          '</div>' +
+          '<div class="dateask__vstep" data-v="3" hidden>' +
+            '<div class="field dateask__issuefield"><label for="dateask-issue">In a few words, describe what&rsquo;s wrong <span class="dateask__opt">(optional)</span></label><textarea id="dateask-issue" rows="2" maxlength="120" placeholder="e.g. ABS light flashing on the dashboard while driving"></textarea><span class="dateask__count">0/120</span></div>' +
+            '<div class="field"><label for="dateask-email">Email</label><input type="email" id="dateask-email" inputmode="email" autocomplete="email" placeholder="e.g. you@gmail.com" /></div>' +
+          '</div>' +
+          '<p class="dateask__verr" hidden></p>' +
+          '<div class="dateask__vnav"><button type="button" class="dateask__vback">&lsaquo; Back</button><button type="button" class="btn btn--lg dateask__vgo">Next</button></div>' +
         "</div>" +
         "</div>";
       document.body.appendChild(modal);
@@ -140,34 +151,50 @@
         if (curCtx.vehicle) { pendingDate = dateText; showVehicle(); }
         else finish(dateText);
       });
-      // Vehicle details are required: block the WhatsApp handoff until all three
-      // fields are filled, flagging the empty ones.
+      // Car details, one screen at a time. Each screen must be filled before the next
+      // (the issue box is optional unless the context requires it).
+      function vInputs(n) {
+        if (n === 1) return [el("#dateask-make"), el("#dateask-model"), el("#dateask-year")];
+        if (n === 2) return [el("#dateask-km"), el("#dateask-rego")];
+        var list = [];
+        if (curCtx.issue && curCtx.issueRequired) list.push(el("#dateask-issue"));
+        list.push(el("#dateask-email"));
+        return list;
+      }
       el(".dateask__vgo").addEventListener("click", function () {
-        var inputs = [el("#dateask-make"), el("#dateask-model"), el("#dateask-year"), el("#dateask-km")];
-        if (curCtx.issueRequired) inputs.push(el("#dateask-issue"));
-        inputs.push(el("#dateask-email"));
         var missing = false;
-        inputs.forEach(function (inp) {
+        vInputs(vStep).forEach(function (inp) {
           var bad = !inp.value.trim();
           inp.classList.toggle("is-invalid", bad);
           if (bad) missing = true;
         });
+        var err = el(".dateask__verr");
+        if (missing) {
+          err.textContent = vStep === 3 ? "Please add your email so we can send your quote." : "Please fill these in so we can quote you accurately.";
+          err.hidden = false; return;
+        }
+        if (vStep < 3) { if (typeof window.gtag === "function") window.gtag("event", "vehicle_step_done", { step: vStep }); showVStep(vStep + 1); return; }
         var emailEl = el("#dateask-email"), email = emailEl.value.trim();
-        var badEmail = !!email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
-        emailEl.classList.toggle("is-invalid", badEmail || !email);
-        el(".dateask__verr").textContent = badEmail && !missing
-          ? "That email doesn\u2019t look right \u2014 check it and try again."
-          : "Please fill in your car\u2019s details and email so we can quote you accurately.";
-        el(".dateask__verr").hidden = !(missing || badEmail);
-        if (missing || badEmail) return;
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+          emailEl.classList.add("is-invalid");
+          err.textContent = "That email doesn\u2019t look right. Check it and try again.";
+          err.hidden = false; return;
+        }
         finish(pendingDate, {
-          make: inputs[0].value.trim(),
-          model: inputs[1].value.trim(),
-          year: inputs[2].value.trim(),
-          km: inputs[3].value.trim(),
+          make: el("#dateask-make").value.trim(),
+          model: el("#dateask-model").value.trim(),
+          year: el("#dateask-year").value.trim(),
+          km: el("#dateask-km").value.trim(),
+          rego: el("#dateask-rego").value.trim().toUpperCase(),
           issue: curCtx.issue ? el("#dateask-issue").value.slice(0, 120) : "",
           email: email
         });
+      });
+      el(".dateask__vback").addEventListener("click", function () {
+        if (vStep > 1) showVStep(vStep - 1); else showDate();
+      });
+      el(".dateask__vehiclewrap").addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); el(".dateask__vgo").click(); }
       });
       el(".dateask__vehiclewrap").addEventListener("input", function (e) {
         if (e.target && e.target.classList) e.target.classList.remove("is-invalid");
@@ -203,7 +230,7 @@
       if (modal) {
         renderCal();
         el(".dateask__go").hidden = true;
-        ["#dateask-make", "#dateask-model", "#dateask-year", "#dateask-km", "#dateask-issue", "#dateask-email"].forEach(function (id) {
+        ["#dateask-make", "#dateask-model", "#dateask-year", "#dateask-km", "#dateask-rego", "#dateask-issue", "#dateask-email"].forEach(function (id) {
           var inp = el(id); inp.value = ""; inp.classList.remove("is-invalid");
         });
         el(".dateask__verr").hidden = true;
@@ -226,8 +253,6 @@
       renderCal();
     }
     function showVehicle() {
-      el("#dateask-h").textContent = "Tell us about your car";
-      el(".dateask__copy").textContent = "So we can give you an accurate quote.";
       el(".dateask__datewrap").hidden = true;
       el(".dateask__vehiclewrap").hidden = false;
       // The issue box only appears for contexts that want it; for the "car not
@@ -236,6 +261,23 @@
       el(".dateask__issuefield label").innerHTML = curCtx.issueRequired
         ? "In a few words, describe what&rsquo;s wrong"
         : 'In a few words, describe what&rsquo;s wrong <span class="dateask__opt">(optional)</span>';
+      showVStep(1);
+    }
+    var V_HEAD = {
+      1: ["Tell us about your car", "Make, model and year."],
+      2: ["Odometer and rego", "So we can give you an accurate quote."],
+      3: ["Almost done", "Add your email and we will send your quote."]
+    };
+    function showVStep(n) {
+      vStep = n;
+      el("#dateask-h").textContent = V_HEAD[n][0];
+      el(".dateask__copy").textContent = (n === 3 && curCtx.issue) ? "Tell us what is wrong if you like, then add your email." : V_HEAD[n][1];
+      el(".dateask__vcount").textContent = "Step " + n + " of 3";
+      modal.querySelectorAll(".dateask__vstep").forEach(function (d) { d.hidden = +d.getAttribute("data-v") !== n; });
+      el(".dateask__verr").hidden = true;
+      el(".dateask__vgo").textContent = n === 3 ? "Continue to WhatsApp" : "Next";
+      var first = modal.querySelector('.dateask__vstep[data-v="' + n + '"] input:not([hidden]), .dateask__vstep[data-v="' + n + '"] textarea');
+      if (first && window.matchMedia("(min-width: 760px)").matches) first.focus();
     }
     function close() { if (modal) modal.classList.remove("open"); pendingUrl = ""; chosenSvc = null; }
     // Normalise customer-typed text for the WhatsApp message: collapse whitespace,
@@ -260,6 +302,7 @@
         if (car) bits.push("Car: " + car);
         if (vehicle.year) bits.push("Year: " + vehicle.year);
         if (vehicle.km) bits.push("Odometer: " + vehicle.km + " km");
+        if (vehicle.rego) bits.push("Rego: " + vehicle.rego);
         extra += " " + bits.join(", ") + ".";
         var issueText = tidy(vehicle.issue);
         if (issueText) extra += " Issue: " + issueText;
@@ -267,7 +310,7 @@
         if (typeof window.gtag === "function") window.gtag("event", "vehicle_info_submitted", { make: vehicle.make, model: vehicle.model, year: vehicle.year, km: vehicle.km, has_issue: issueText ? "yes" : "no" });
       }
       if (mode === "service") {
-        var msg = svc ? svc.base : "Hi Jitty, I would like to book my car in.";
+        var msg = svc ? svc.base : "Hi AutoDrive, I would like to book my car in.";
         url = "https://wa.me/61432520230?text=" + encodeURIComponent(msg + extra);
       } else if (extra) {
         var joiner = base.indexOf("?text=") > -1 ? "%20" : "?text=";

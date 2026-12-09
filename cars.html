@@ -553,7 +553,7 @@
     </div>
     <div class="more__btns">
       <a class="btn btn--red" href="/find-my-car">Find my car</a>
-      <a class="btn btn--ghost" href="https://wa.me/61432520230?text=Hi%20Jitty%2C%20I%27m%20looking%20for%20a%20car.%20Can%20you%20help%3F"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2z"/></svg>Message us</a>
+      <a class="btn btn--ghost" href="https://wa.me/61432520230?text=Hi%20AutoDrive%2C%20I%27m%20looking%20for%20a%20car.%20Can%20you%20help%3F"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2z"/></svg>Message us</a>
     </div>
   </section>
 </main>
@@ -747,7 +747,7 @@
       desc: a.querySelector(".car__desc") ? a.querySelector(".car__desc").innerHTML : "",
       photos: [].map.call(a.querySelectorAll(".car__slide img"), function(img){ return { src: abs(img.getAttribute("src")), alt: img.getAttribute("alt") || title }; }),
       video: (a.querySelector(".car__slide video") || {}).getAttribute ? abs(a.querySelector(".car__slide video").getAttribute("src")) : "",
-      wa: enq ? enq.getAttribute("href") : "https://wa.me/61432520230?text=" + encodeURIComponent("Hi Jitty, I'm interested in the " + title + ". Is it still available?")
+      wa: enq ? enq.getAttribute("href") : "https://wa.me/61432520230?text=" + encodeURIComponent("Hi AutoDrive, I'm interested in the " + title + ". Is it still available?")
     };
   }
 
