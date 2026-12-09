@@ -952,6 +952,13 @@ section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
 /* Booking modal: optional issue textarea (servicing) */
 .dateask .field textarea { min-height: 64px; resize: none; }
 .dateask__opt { font-weight: 500; color: var(--grey-500); font-size: .8rem; }
+/* Car details one screen at a time (owner, 9 Dec 2026) */
+.dateask__vcount { margin: 0 0 .7rem; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-red); }
+.dateask__vrow { display: grid; grid-template-columns: 1fr 104px; gap: .7rem; }
+.dateask__vnav { display: flex; align-items: center; gap: .8rem; margin-top: .4rem; }
+.dateask__vnav .dateask__vgo { flex: 1; justify-content: center; }
+.dateask__vback { background: none; border: 0; padding: .6rem .2rem; font: inherit; font-weight: 700; font-size: .9rem; color: var(--grey-700); cursor: pointer; }
+.dateask__vback:hover { color: var(--ink-black); }
 
 /* Booking modal: chip sub-line ("Car not running right?" stream) + textarea invalid state */
 .dateask__svcsub { display: block; font-weight: 500; font-size: .8rem; color: var(--grey-500); margin-top: .2rem; line-height: 1.4; }

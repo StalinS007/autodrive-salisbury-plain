@@ -51,7 +51,7 @@ repo root (a launch config `autodrive-static` on port 5050 exists in `.claude/la
 - **⚠ CSS/JS cache-busting (mandatory):** Cloudflare serves CSS/JS with a 4-hour browser
   cache and the `_headers` no-cache override does **not** stick. So **whenever you edit
   `styles.css` or `main.js`, bump the `?v=` query on their `<link>`/`<script>` tags in EVERY
-  html page** (all root pages + any subpages). Current version: **`?v=85`** → next `?v=86`.
+  html page** (all root pages + any subpages). Current version: **`?v=86`** → next `?v=87`.
   (Note: this figure drifts if a session forgets to update it — always trust the actual `?v=`
   in the HTML over this note. It was at v=34 on 2026-07-22.)
   (As of 2026-07-22 the six `services/` subpages are now versioned too — previously they had
@@ -381,6 +381,7 @@ Some real-photo filenames contain spaces and **must stay URL-encoded (`%20`)** i
     "Hi AutoDrive, my car is having some issues and I would like to get it checked."
   - **Voice: the customer talks to "us" (owner, 2026-12-09).** Every contact button says "Message us on WhatsApp" (never "Message/Ask Jitty"), and every pre-typed WhatsApp message starts "Hi AutoDrive," (was "Hi Jitty,"), in the HTML and in main.js. Jitty still appears as the mechanic and owner for credibility (headshot card, 14+ years), just not as the person you contact.
   - **Every Book button opens the booking window (owner, 2026-12-09):** the Salisbury page, the six `services/*.html` pages and contact.html used to send "Book Now / Book This Service / Book Online / Book" to `contact.html#book` (just the contact details). They now use WhatsApp links, so main.js opens the date + car-details window before WhatsApp. Service pages pass `data-ctx="service"` with their own message ("…book my car in for brakes and suspension.") so they skip the service picker; header, footer and bottom-bar Book use the generic message (service picker first). The Salisbury search box sends "book/appointment/today…" to the same window. Never link a Book button to `#book` again.
+  - **Car details one screen at a time (owner, 2026-12-09):** after the date, the booking window asks in three short screens with "Step N of 3", Back and Next: (1) make + model + year, (2) odometer + **rego** (new, required, sent as "Rego: …"), (3) the optional "what's wrong" box (required only for "Issues with my car") + email, then "Continue to WhatsApp". GA `vehicle_step_done` {step} per screen.
   - **Page buttons skip the "what service" question (owner, 2026-12-09):** on a page about one thing (paint-panel, detailings, used-cars, services, each `services/*.html`) EVERY WhatsApp/Book link — header Book Now, hero, footer icon, green float — carries that page's `data-ctx` and its own message, so the window opens straight on the date step. Only the general pages (home, contact, Salisbury, cars) show the service chooser first.
   - **No bottom Call/WhatsApp/Book bar on phones (owner, 2026-12-09):** the `<nav class="mobile-bar">` was removed from every page; phones show the green WhatsApp float bottom-right instead (52 px). The slim header keeps Book Now visible.
   - **Generic buttons unified site-wide (2026-08-14):** on EVERY page, the floating
