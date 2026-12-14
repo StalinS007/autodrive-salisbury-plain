@@ -14,6 +14,10 @@
  * lines (d.ad: "Ad ref", "Ad clicked", "Google click ID" from the ads landing page's click capture) and the
  * page address. Owner: "All this tracking information should be only sent to my email."
  *
+ * Version 7 (2026-12-14, owner): WhatsApp bookings from the main website (kind "wa_booking", sent by main.js the moment
+ * the customer is handed to WhatsApp). No name, phone or email in it: just the page, what they asked for, the date, the
+ * car and WHERE THEY CAME FROM (latest + first visit). Emailed to Stalin ONLY; Jitty gets nothing new. Own daily cap.
+ *
  * UPDATING an existing deployment keeps the same /exec URL: paste the new code, Save, then
  * Deploy -> Manage deployments -> pencil (edit) -> Version: New version -> Deploy.
  *
@@ -48,6 +52,7 @@ function doPost(e) {
     var d = JSON.parse((e && e.postData && e.postData.contents) || "{}");
     if (d.token !== TOKEN) return out({ ok: false, error: "bad token" });
     if (d.kind === "service" || d.kind === "test_drive") return booking(d);
+    if (d.kind === "wa_booking") return waBooking(d);
     if (!d.name || !d.mobile) return out({ ok: false, error: "missing contact" });
     if (!underDailyCap()) return out({ ok: false, error: "daily cap" });
 
@@ -125,6 +130,40 @@ function booking(d) {
   return out({ ok: true });
 }
 
+// A WhatsApp booking from the main website: where it came from, to Stalin only (v7).
+function waBooking(d) {
+  var clip = function (v, n) { return String(v == null ? "" : v).replace(/[\r\n]+/g, " ").slice(0, n || 200); };
+  if (!underDailyCap("wa_", 60)) return out({ ok: false, error: "daily cap" });
+  var CTX = { service: "Car service", problem: "Car problem / repair", detail: "Detailing", paint: "Paint and panel", cars: "Car for sale enquiry", direct: "WhatsApp link" };
+  var last = d.src_last || {}, first = d.src_first || {};
+  var src = function (t) {
+    var bits = [];
+    ["utm_source", "utm_medium", "utm_campaign", "ref", "page", "when"].forEach(function (k) { if (t[k]) bits.push(k.replace("utm_", "") + " " + clip(t[k], 120)); });
+    if (t.gclid || t.gbraid || t.wbraid) bits.push("Google click ID " + clip(t.gclid || t.gbraid || t.wbraid, 120));
+    return bits.join(" | ");
+  };
+  var how = clip(last.how || "Unknown", 80);
+  var lines = [
+    "Came from: " + how,
+    "  details: " + src(last),
+    "First found us via: " + clip(first.how || "Unknown", 80) + (first.when && first.when !== last.when ? " (" + clip(first.when, 40) + ")" : ""),
+    "",
+    "Asked for: " + clip(CTX[d.ctx] || d.ctx || "", 60),
+    "Their message started: " + clip(d.what, 200),
+    "Date picked: " + clip(d.date || "none", 60),
+    "Car: " + clip(d.car || "not given", 80) + (d.km ? ", " + clip(d.km, 20) + " km" : ""),
+    "Page: " + clip(d.page, 300),
+    "",
+    "They were just handed to WhatsApp. Match this to the new chat by the car and the time.",
+    "(Only you get this email. Nothing was added to their WhatsApp message.)"
+  ];
+  var preview = /pages\.dev/.test(String(d.page || "")) ? "[PREVIEW] " : "";
+  MailApp.sendEmail({ to: OWNER_TO, name: "AutoDrive website",
+    subject: preview + "WEBSITE WHATSAPP BOOKING: " + how + " | " + clip(CTX[d.ctx] || d.ctx, 40) + " | " + clip(d.car || "no car given", 60),
+    body: lines.join("\n") });
+  return out({ ok: true });
+}
+
 function sendGuide(to, first) {
   // Owner style rule: short, plain, direct words. No phone number.
   var esc = function (v) { return String(v).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
@@ -142,11 +181,11 @@ function sendGuide(to, first) {
     name: "AutoDrive Salisbury Plain", replyTo: "autodrive5109@gmail.com" });
 }
 
-function underDailyCap() {
+function underDailyCap(prefix, max) {
   var props = PropertiesService.getScriptProperties();
-  var key = "n_" + Utilities.formatDate(new Date(), "Australia/Adelaide", "yyyyMMdd");
+  var key = (prefix || "n_") + Utilities.formatDate(new Date(), "Australia/Adelaide", "yyyyMMdd");
   var n = Number(props.getProperty(key) || 0);
-  if (n >= MAX_PER_DAY) return false;
+  if (n >= (max || MAX_PER_DAY)) return false;
   props.setProperty(key, String(n + 1));
   return true;
 }

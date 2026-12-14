@@ -317,6 +317,13 @@
         url += joiner + encodeURIComponent(extra.trim());
       }
       if (dateText && typeof window.gtag === "function") window.gtag("event", "booking_date_picked", { date_text: dateText });
+      if (window.LEADSRC) {   // where this lead came from: emailed to Stalin only (no name / phone / email sent)
+        var ctxName = ""; for (var ck in CTX) if (CTX[ck] === curCtx) ctxName = ck;
+        var what = svc ? svc.base : ""; if (!what) { try { what = decodeURIComponent((base.split("?text=")[1] || "").replace(/\+/g, " ")); } catch (e2) {} }
+        var v = vehicle || {};
+        window.LEADSRC.send({ kind: "wa_booking", ctx: mode === "service" && svc ? svc.ctx : ctxName, what: String(what).slice(0, 200), date: dateText || "",
+          car: [v.year, v.make, v.model].filter(Boolean).join(" ").slice(0, 80), km: v.km ? String(v.km).slice(0, 20) : "" });
+      }
       window.location.href = url;
     }
     document.addEventListener("click", function (e) {
@@ -328,7 +335,7 @@
       //   the link's own prefilled message (e.g. a specific car listing);
       //   data-ctx="direct" -> skip the modal entirely and open WhatsApp as-is.
       var forced = a.getAttribute("data-ctx");
-      if (forced === "direct") { window.location.href = a.href; return; }
+      if (forced === "direct") { if (window.LEADSRC) window.LEADSRC.send({ kind: "wa_booking", ctx: "direct", what: decodeURIComponent((a.href.split("?text=")[1] || "")).slice(0, 200) }); window.location.href = a.href; return; }
       pendingUrl = a.href;
       chosenSvc = null;
       var txt = "";

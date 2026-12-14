@@ -1364,5 +1364,15 @@
     });
 })();
 </script>
+<!-- Lead source (owner 14 Dec 2026): which outside source each WhatsApp enquiry came from, emailed to Stalin only -->
+<script src="/assets/js/leadsrc.js?v=94"></script>
+<script>
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+  if (!a || !window.LEADSRC) return;
+  var t = ""; try { t = decodeURIComponent((a.href.split("?text=")[1] || "").replace(/\+/g, " ")); } catch (x) {}
+  window.LEADSRC.send({ kind: "wa_booking", ctx: "cars", what: t.slice(0, 200) });
+}, true);
+</script>
 </body>
 </html>
