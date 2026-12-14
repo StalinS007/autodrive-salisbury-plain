@@ -15,6 +15,11 @@
     var s = (t.utm_source || "").toLowerCase(), m = (t.utm_medium || "").toLowerCase(), r = (t.ref || "").toLowerCase();
     if (t.gclid || t.gbraid || t.wbraid || /^(cpc|ppc|paid)/.test(m)) return "Google ad";
     if (s === "google" && /profile|gbp|business|maps/.test(m)) return "Google listing (Business Profile)";
+    if (s === "meta" && m === "dm") return "Instagram or Facebook message (auto reply link)";   // one shared auto-reply link for both
+    if (s === "fbgroup") return "Facebook group post";
+    if (s === "facebook" && m === "social") return "Facebook page link";
+    if (s === "whatsapp") return "WhatsApp shared link";
+    if (s === "guide") return "Car buying guide (PDF link)";
     if (/instagram|^ig$/.test(s)) return "Instagram" + (m ? " " + m : "");
     if (/facebook|^fb$|meta/.test(s)) return "Facebook" + (m ? " " + m : "");
     if (/chatgpt|openai/.test(s) || /chatgpt\.com|openai\.com/.test(r)) return "ChatGPT";
