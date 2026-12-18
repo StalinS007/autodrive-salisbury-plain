@@ -48,8 +48,8 @@
 
   // Date-ask: before opening WhatsApp, qualify the enquiry. Generic buttons ask
   // "what service?" then "what date?"; section buttons (detailing/used cars/$129)
-  // already know the service, so they just ask the date. The answers are
-  // stitched into the WhatsApp message.
+  // already know the service, so they just ask the date. Since 19 Dec 2026 the last
+  // screen asks for a name and mobile and the booking is emailed to the workshop (no WhatsApp).
   (function () {
     var modal = null, pendingUrl = "", mode = "date", chosenSvc = null, pendingDate = ""; var vStep = 1;
     // Wording for the date step, tailored to what the visitor is actually booking.
@@ -119,9 +119,16 @@
             '<div class="field dateask__issuefield"><label for="dateask-issue">In a few words, describe what&rsquo;s wrong <span class="dateask__opt">(optional)</span></label><textarea id="dateask-issue" rows="2" maxlength="120" placeholder="e.g. ABS light flashing on the dashboard while driving"></textarea><span class="dateask__count">0/120</span></div>' +
             '<div class="field"><label for="dateask-email">Email</label><input type="email" id="dateask-email" inputmode="email" autocomplete="email" placeholder="e.g. you@gmail.com" /></div>' +
           '</div>' +
+          // Owner 19 Dec 2026: no more hand-off to WhatsApp (customers stopped there without pressing Send).
+          // The last screen takes a name and mobile, and the booking goes straight to the workshop by email.
+          '<div class="dateask__vstep" data-v="4" hidden>' +
+            '<div class="field"><label for="dateask-name">Your name</label><input type="text" id="dateask-name" autocomplete="name" placeholder="e.g. Sam Smith" /></div>' +
+            '<div class="field"><label for="dateask-phone">Mobile number</label><input type="tel" id="dateask-phone" inputmode="tel" autocomplete="tel" placeholder="e.g. 0412 345 678" /></div>' +
+          '</div>' +
           '<p class="dateask__verr" hidden></p>' +
           '<div class="dateask__vnav"><button type="button" class="dateask__vback">&lsaquo; Back</button><button type="button" class="btn btn--lg dateask__vgo">Next</button></div>' +
         "</div>" +
+        '<div class="dateask__done" hidden></div>' +
         "</div>";
       document.body.appendChild(modal);
       el(".dateask__backdrop").addEventListener("click", close);
@@ -148,14 +155,15 @@
       el(".dateask__go").addEventListener("click", function () {
         if (!selISO) return;
         var dateText = fmt(selISO);
-        if (curCtx.vehicle) { pendingDate = dateText; showVehicle(); }
-        else finish(dateText);
+        pendingDate = dateText;
+        if (curCtx.vehicle) showVehicle(); else showContactOnly();
       });
       // Car details, one screen at a time. Each screen must be filled before the next
       // (the issue box is optional unless the context requires it).
       function vInputs(n) {
         if (n === 1) return [el("#dateask-make"), el("#dateask-model"), el("#dateask-year")];
         if (n === 2) return [el("#dateask-km"), el("#dateask-rego")];
+        if (n === 4) return [el("#dateask-name"), el("#dateask-phone")];
         var list = [];
         if (curCtx.issue && curCtx.issueRequired) list.push(el("#dateask-issue"));
         list.push(el("#dateask-email"));
@@ -170,28 +178,39 @@
         });
         var err = el(".dateask__verr");
         if (missing) {
-          err.textContent = vStep === 3 ? "Please add your email so we can send your quote." : "Please fill these in so we can quote you accurately.";
+          err.textContent = vStep === 4 ? "Please add your name and mobile so we can call you." : vStep === 3 ? "Please add your email so we can send your quote." : "Please fill these in so we can quote you accurately.";
           err.hidden = false; return;
         }
         if (vStep < 3) { if (typeof window.gtag === "function") window.gtag("event", "vehicle_step_done", { step: vStep }); showVStep(vStep + 1); return; }
-        var emailEl = el("#dateask-email"), email = emailEl.value.trim();
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-          emailEl.classList.add("is-invalid");
-          err.textContent = "That email doesn\u2019t look right. Check it and try again.";
+        if (vStep === 3) {
+          var emailEl = el("#dateask-email"), email = emailEl.value.trim();
+          if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+            emailEl.classList.add("is-invalid");
+            err.textContent = "That email doesn\u2019t look right. Check it and try again.";
+            err.hidden = false; return;
+          }
+          if (typeof window.gtag === "function") window.gtag("event", "vehicle_step_done", { step: 3 });
+          showVStep(4); return;
+        }
+        var phoneEl = el("#dateask-phone"), digits = phoneEl.value.replace(/\D/g, "");
+        if (digits.length < 8 || digits.length > 12) {
+          phoneEl.classList.add("is-invalid");
+          err.textContent = "That number doesn\u2019t look right. Check it and try again.";
           err.hidden = false; return;
         }
-        finish(pendingDate, {
+        if (!curCtx.vehicle) { submitBooking(pendingDate, null); return; }
+        submitBooking(pendingDate, {
           make: el("#dateask-make").value.trim(),
           model: el("#dateask-model").value.trim(),
           year: el("#dateask-year").value.trim(),
           km: el("#dateask-km").value.trim(),
           rego: el("#dateask-rego").value.trim().toUpperCase(),
           issue: curCtx.issue ? el("#dateask-issue").value.slice(0, 120) : "",
-          email: email
+          email: el("#dateask-email").value.trim()
         });
       });
       el(".dateask__vback").addEventListener("click", function () {
-        if (vStep > 1) showVStep(vStep - 1); else showDate();
+        if (vStep > 1 && curCtx.vehicle) showVStep(vStep - 1); else showDate();
       });
       el(".dateask__vehiclewrap").addEventListener("keydown", function (e) {
         if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); el(".dateask__vgo").click(); }
@@ -230,11 +249,13 @@
       if (modal) {
         renderCal();
         el(".dateask__go").hidden = true;
-        ["#dateask-make", "#dateask-model", "#dateask-year", "#dateask-km", "#dateask-rego", "#dateask-issue", "#dateask-email"].forEach(function (id) {
+        ["#dateask-make", "#dateask-model", "#dateask-year", "#dateask-km", "#dateask-rego", "#dateask-issue", "#dateask-email", "#dateask-name", "#dateask-phone"].forEach(function (id) {
           var inp = el(id); inp.value = ""; inp.classList.remove("is-invalid");
         });
         el(".dateask__verr").hidden = true;
         el(".dateask__count").textContent = "0/120";
+        el(".dateask__done").hidden = true; el(".dateask__done").innerHTML = "";
+        el("#dateask-h").hidden = false; el(".dateask__copy").hidden = false;
       }
     }
     function showService() {
@@ -266,16 +287,22 @@
     var V_HEAD = {
       1: ["Tell us about your car", "Make, model and year."],
       2: ["Odometer and rego", "So we can give you an accurate quote."],
-      3: ["Almost done", "Add your email and we will send your quote."]
+      3: ["Almost done", "Add your email and we will send your quote."],
+      4: ["Who should we call?", "We will call you to confirm the time."]
     };
+    function showContactOnly() {
+      el(".dateask__datewrap").hidden = true;
+      el(".dateask__vehiclewrap").hidden = false;
+      showVStep(4);
+    }
     function showVStep(n) {
       vStep = n;
       el("#dateask-h").textContent = V_HEAD[n][0];
       el(".dateask__copy").textContent = (n === 3 && curCtx.issue) ? "Tell us what is wrong if you like, then add your email." : V_HEAD[n][1];
-      el(".dateask__vcount").textContent = "Step " + n + " of 3";
+      el(".dateask__vcount").textContent = curCtx.vehicle ? "Step " + n + " of 4" : "Last step";
       modal.querySelectorAll(".dateask__vstep").forEach(function (d) { d.hidden = +d.getAttribute("data-v") !== n; });
       el(".dateask__verr").hidden = true;
-      el(".dateask__vgo").textContent = n === 3 ? "Continue to WhatsApp" : "Next";
+      el(".dateask__vgo").textContent = n === 4 ? (curCtx === CTX.cars ? "Book my visit" : "Book my car in") : "Next";
       var first = modal.querySelector('.dateask__vstep[data-v="' + n + '"] input:not([hidden]), .dateask__vstep[data-v="' + n + '"] textarea');
       if (first && window.matchMedia("(min-width: 760px)").matches) first.focus();
     }
@@ -290,41 +317,62 @@
       if (!/[.!?]$/.test(s)) s += ".";
       return s;
     }
-    function finish(dateText, vehicle) {
-      var base = pendingUrl, svc = chosenSvc, url = base;
-      close();
-      if (!base) return;
-      var extra = "";
-      if (dateText) extra += " " + curCtx.phrase + dateText + ".";
-      if (vehicle && (vehicle.make || vehicle.model || vehicle.year || vehicle.km)) {
-        var car = [vehicle.make, vehicle.model].filter(Boolean).join(" ");
-        var bits = [];
-        if (car) bits.push("Car: " + car);
-        if (vehicle.year) bits.push("Year: " + vehicle.year);
-        if (vehicle.km) bits.push("Odometer: " + vehicle.km + " km");
-        if (vehicle.rego) bits.push("Rego: " + vehicle.rego);
-        extra += " " + bits.join(", ") + ".";
-        var issueText = tidy(vehicle.issue);
-        if (issueText) extra += " Issue: " + issueText;
-        if (vehicle.email) extra += " Email: " + vehicle.email + ".";
-        if (typeof window.gtag === "function") window.gtag("event", "vehicle_info_submitted", { make: vehicle.make, model: vehicle.model, year: vehicle.year, km: vehicle.km, has_issue: issueText ? "yes" : "no" });
+    // Send the booking straight to the workshop (owner 19 Dec 2026). Jitty gets the plain booking by email;
+    // Stalin's copy also says where the visitor came from. Nothing opens WhatsApp.
+    var ALERT_URL = "https://script.google.com/macros/s/AKfycbyi59OWP3JmG8kkcP8NTnY43CtMJU1BXX1RMByJ3f_vbACxki3rBnOmqRBhyBZzihjvHA/exec";
+    function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function submitBooking(dateText, vehicle) {
+      var base = pendingUrl, svc = chosenSvc, v = vehicle || {};
+      var ctxName = svc ? svc.ctx : ""; if (!ctxName) for (var ck in CTX) if (CTX[ck] === curCtx) ctxName = ck;
+      var what = svc ? svc.base : "";
+      if (!what) { try { what = decodeURIComponent((base.split("?text=")[1] || "").replace(/\+/g, " ")); } catch (e2) {} }
+      what = String(what || "Booking").replace(/^Hi AutoDrive,?\s*/i, "").slice(0, 200);
+      var name = el("#dateask-name").value.replace(/\s+/g, " ").trim().slice(0, 80);
+      var phone = el("#dateask-phone").value.trim().slice(0, 30);
+      var car = [v.year, v.make, v.model].filter(Boolean).join(" ");
+      var issue = tidy(v.issue);
+      var rows = [["Asked for", what], ["Date picked", dateText || "none"]];
+      if (car) rows.push(["Car", car]);
+      if (v.km) rows.push(["Odometer", v.km + " km"]);
+      if (v.rego) rows.push(["Rego", v.rego]);
+      if (issue) rows.push(["Issue", issue]);
+      rows.push(["Name", name], ["Phone", phone]);
+      if (v.email) rows.push(["Email", v.email]);
+      // Where they came from: Stalin's copy only (sent as `ad`; the script leaves it out of Jitty's).
+      var src = [], ls = window.LEADSRC && window.LEADSRC.describe ? window.LEADSRC.describe() : null;
+      if (ls && ls.last) src.push(["Came from", ls.last.how + (ls.last.when ? " (" + ls.last.when + ")" : "")]);
+      if (ls && ls.last) src.push(["Details", ["utm_source", "utm_medium", "utm_campaign", "ref", "page"].filter(function (k) { return ls.last[k]; }).map(function (k) { return k.replace("utm_", "") + " " + ls.last[k]; }).join(" | ") || "none"]);
+      if (ls && ls.first && ls.first.when !== (ls.last && ls.last.when)) src.push(["First found us via", ls.first.how + " (" + ls.first.when + ")"]);
+      if (ls && ls.last && (ls.last.gclid || ls.last.gbraid || ls.last.wbraid)) src.push(["Google click ID", ls.last.gclid || ls.last.gbraid || ls.last.wbraid]);
+      var kind = ctxName === "cars" ? "car_visit" : "service";
+      var label = svc ? svc.label.replace("&amp;", "&") : ({ service: "Car service", problem: "Car problem / repair", detail: "Detailing", paint: "Paint and panel", cars: what }[ctxName] || "Booking");
+      var go = el(".dateask__vgo"), err = el(".dateask__verr");
+      go.disabled = true; go.textContent = "Booking\u2026"; err.hidden = true;
+      var body = JSON.stringify({ token: "ad-find-2026", kind: kind, name: name, phone: phone, email: v.email || "",
+        what: (label + (car ? ", " + car : "")).slice(0, 120), when: dateText || "no date picked", rows: rows, ad: src, page: location.href.split("#")[0] });
+      function done() {
+        if (typeof window.gtag === "function") window.gtag("event", "generate_lead", { method: "booking_window", lead_type: ctxName });
+        if (window.ADCLICK && window.ADCLICK.lead) window.ADCLICK.lead("booking");
+        el("#dateask-h").hidden = true; el(".dateask__copy").hidden = true;
+        el(".dateask__vehiclewrap").hidden = true;
+        var d = el(".dateask__done");
+        d.innerHTML = '<h3>Done, ' + esc(name.split(" ")[0]) + '. Your booking is in.</h3>' +
+          '<p>We will call you on <strong>' + esc(phone) + '</strong> to confirm ' + (dateText ? esc(dateText) : "a time") + '.</p>' +
+          '<ul class="dateask__sum">' + rows.filter(function (r) { return r[0] !== "Name" && r[0] !== "Phone"; }).map(function (r) { return "<li><b>" + esc(r[0]) + ":</b> " + esc(r[1]) + "</li>"; }).join("") + "</ul>" +
+          '<a class="btn btn--lg btn--block" href="tel:+61432520230">Call 0432 520 230</a>' +
+          '<button type="button" class="dateask__skip dateask__doneclose">Close</button>';
+        d.hidden = false;
+        d.querySelector(".dateask__doneclose").addEventListener("click", close);
       }
-      if (mode === "service") {
-        var msg = svc ? svc.base : "Hi AutoDrive, I would like to book my car in.";
-        url = "https://wa.me/61432520230?text=" + encodeURIComponent(msg + extra);
-      } else if (extra) {
-        var joiner = base.indexOf("?text=") > -1 ? "%20" : "?text=";
-        url += joiner + encodeURIComponent(extra.trim());
+      function fail() {
+        go.disabled = false; go.textContent = curCtx === CTX.cars ? "Book my visit" : "Book my car in";
+        err.textContent = "That didn\u2019t go through. Check your connection and try again, or call us on 0432 520 230.";
+        err.hidden = false;
       }
-      if (dateText && typeof window.gtag === "function") window.gtag("event", "booking_date_picked", { date_text: dateText });
-      if (window.LEADSRC) {   // where this lead came from: emailed to Stalin only (no name / phone / email sent)
-        var ctxName = ""; for (var ck in CTX) if (CTX[ck] === curCtx) ctxName = ck;
-        var what = svc ? svc.base : ""; if (!what) { try { what = decodeURIComponent((base.split("?text=")[1] || "").replace(/\+/g, " ")); } catch (e2) {} }
-        var v = vehicle || {};
-        window.LEADSRC.send({ kind: "wa_booking", ctx: mode === "service" && svc ? svc.ctx : ctxName, what: String(what).slice(0, 200), date: dateText || "",
-          car: [v.year, v.make, v.model].filter(Boolean).join(" ").slice(0, 80), km: v.km ? String(v.km).slice(0, 20) : "" });
-      }
-      window.location.href = url;
+      try {
+        fetch(ALERT_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body })
+          .then(function () { go.disabled = false; done(); }, fail);
+      } catch (e3) { fail(); }
     }
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');

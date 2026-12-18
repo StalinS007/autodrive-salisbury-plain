@@ -14,6 +14,8 @@
  * lines (d.ad: "Ad ref", "Ad clicked", "Google click ID" from the ads landing page's click capture) and the
  * page address. Owner: "All this tracking information should be only sent to my email."
  *
+ * Version 9 (2026-12-19, owner): kind "car_visit" (CAR VIEWING subject) for the main-site booking window, which now
+ * emails the booking instead of opening WhatsApp; bookings sent from a preview page (pages.dev) go to Stalin only.
  * Version 8 (2026-12-19, owner): WhatsApp email subject/top now say REACHED WHATSAPP, NOT CONFIRMED SENT (the site cannot see Send).
  * Version 7 (2026-12-14, owner): WhatsApp bookings from the main website (kind "wa_booking", sent by main.js the moment
  * the customer is handed to WhatsApp). No name, phone or email in it: just the page, what they asked for, the date, the
@@ -52,7 +54,7 @@ function doPost(e) {
   try {
     var d = JSON.parse((e && e.postData && e.postData.contents) || "{}");
     if (d.token !== TOKEN) return out({ ok: false, error: "bad token" });
-    if (d.kind === "service" || d.kind === "test_drive") return booking(d);
+    if (d.kind === "service" || d.kind === "test_drive" || d.kind === "car_visit") return booking(d);
     if (d.kind === "wa_booking") return waBooking(d);
     if (!d.name || !d.mobile) return out({ ok: false, error: "missing contact" });
     if (!underDailyCap()) return out({ ok: false, error: "daily cap" });
@@ -120,11 +122,16 @@ function booking(d) {
   if (d.page) mine.push("", "Sent from: " + clip(d.page, 300));
   var subject = d.kind === "service"
     ? "SERVICE BOOKING: " + clip(d.name, 60) + " | " + clip(d.what, 60) + " | " + clip(d.when, 60)
+    : d.kind === "car_visit"
+    ? "CAR VIEWING: " + clip(d.name, 60) + " | " + clip(d.what, 80) + " | " + clip(d.when, 60)
     : "TEST DRIVE: " + clip(d.name, 60) + " | " + clip(d.what, 80) + " | " + clip(d.when, 60);
+  // v9: a booking sent from a preview page (pages.dev) goes to Stalin only, marked [PREVIEW]; Jitty never gets tests.
+  var preview = /pages\.dev/.test(String(d.page || ""));
+  if (preview) subject = "[PREVIEW] " + subject;
   var mail = { to: BOOKING_TO, subject: subject, body: lines.join("\n"), name: "AutoDrive website" };
   var email = clip(d.email, 120).trim();
   if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) mail.replyTo = email;   // Reply goes straight to the customer
-  MailApp.sendEmail(mail);
+  if (!preview) MailApp.sendEmail(mail);
   var copy = { to: OWNER_TO, subject: subject, body: mine.join("\n"), name: "AutoDrive website" };
   if (mail.replyTo) copy.replyTo = mail.replyTo;
   MailApp.sendEmail(copy);

@@ -46,6 +46,8 @@
   function pack(t) { if (!t) return null; var x = { how: label(t) }; for (var k in t) if (k !== "at") x[k] = t[k]; x.when = new Date(t.at).toLocaleString("en-AU", { timeZone: "Australia/Adelaide" }); return x; }
   window.LEADSRC = {
     get: function () { return load(); },
+    // Readable first + latest source, for the booking window's email (Stalin's copy only).
+    describe: function () { var s = load() || o || {}; return { last: pack(s.last), first: pack(s.first) }; },
     // Fire-and-forget record of a WhatsApp booking. Never delays the hand-off to WhatsApp.
     send: function (rec) {
       if (team) return;
