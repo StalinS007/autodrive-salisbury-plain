@@ -345,7 +345,10 @@
       if (ls && ls.first && ls.first.when !== (ls.last && ls.last.when)) src.push(["First found us via", ls.first.how + " (" + ls.first.when + ")"]);
       if (ls && ls.last && (ls.last.gclid || ls.last.gbraid || ls.last.wbraid)) src.push(["Google click ID", ls.last.gclid || ls.last.gbraid || ls.last.wbraid]);
       var kind = ctxName === "cars" ? "car_visit" : "service";
-      var label = svc ? svc.label.replace("&amp;", "&") : ({ service: "Car service", problem: "Car problem / repair", detail: "Detailing", paint: "Paint and panel", cars: what }[ctxName] || "Booking");
+      // Subject label: the picked service, else the button's own words ("diagnostics and repairs", "the Basic Service (from $149)").
+      var short = String(what).replace(/^(I would like to|I'd like to|I am interested in|I'm interested in)\s+/i, "").replace(/^book\s+(my car in for|my car in|the)\s*/i, "").replace(/\.$/, "").trim();
+      if (short.length < 3 || /^book/i.test(short)) short = "";
+      var label = svc ? svc.label.replace("&amp;", "&") : (short ? short.charAt(0).toUpperCase() + short.slice(1) : ({ service: "Car service", problem: "Car problem / repair", detail: "Detailing", paint: "Paint and panel", cars: "Car enquiry" }[ctxName] || "Booking"));
       var go = el(".dateask__vgo"), err = el(".dateask__verr");
       go.disabled = true; go.textContent = "Booking\u2026"; err.hidden = true;
       var body = JSON.stringify({ token: "ad-find-2026", kind: kind, name: name, phone: phone, email: v.email || "",
