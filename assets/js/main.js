@@ -346,7 +346,7 @@
       if (ls && ls.last && (ls.last.gclid || ls.last.gbraid || ls.last.wbraid)) src.push(["Google click ID", ls.last.gclid || ls.last.gbraid || ls.last.wbraid]);
       var kind = ctxName === "cars" ? "car_visit" : "service";
       // Subject label: the picked service, else the button's own words ("diagnostics and repairs", "the Basic Service (from $149)").
-      var short = String(what).replace(/^(I would like to|I'd like to|I am interested in|I'm interested in)\s+/i, "").replace(/^book\s+(my car in for|my car in|the)\s*/i, "").replace(/\.$/, "").trim();
+      var short = String(what).replace(/^(I would like to|I'd like to|I am interested in|I'm interested in)\s+/i, "").replace(/^book\s+(my car in for|my car in|the)\s*/i, "").split(/[.?!](\s|$)/)[0].replace(/^the\s+/i, "").trim();
       if (short.length < 3 || /^book/i.test(short)) short = "";
       var label = svc ? svc.label.replace("&amp;", "&") : (short ? short.charAt(0).toUpperCase() + short.slice(1) : ({ service: "Car service", problem: "Car problem / repair", detail: "Detailing", paint: "Paint and panel", cars: "Car enquiry" }[ctxName] || "Booking"));
       var go = el(".dateask__vgo"), err = el(".dateask__verr");
