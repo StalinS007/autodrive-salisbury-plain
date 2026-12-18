@@ -14,6 +14,7 @@
  * lines (d.ad: "Ad ref", "Ad clicked", "Google click ID" from the ads landing page's click capture) and the
  * page address. Owner: "All this tracking information should be only sent to my email."
  *
+ * Version 8 (2026-12-19, owner): WhatsApp email subject/top now say REACHED WHATSAPP, NOT CONFIRMED SENT (the site cannot see Send).
  * Version 7 (2026-12-14, owner): WhatsApp bookings from the main website (kind "wa_booking", sent by main.js the moment
  * the customer is handed to WhatsApp). No name, phone or email in it: just the page, what they asked for, the date, the
  * car and WHERE THEY CAME FROM (latest + first visit). Emailed to Stalin ONLY; Jitty gets nothing new. Own daily cap.
@@ -143,7 +144,14 @@ function waBooking(d) {
     return bits.join(" | ");
   };
   var how = clip(last.how || "Unknown", 80);
+  var at = clip(last.when || "", 40);
+  // Owner 19 Dec 2026: two "bookings" in 3 days never arrived. The site only knows they reached
+  // WhatsApp with the message ready, NOT that they pressed Send. Say so first, loudly.
   var lines = [
+    "NOT CONFIRMED: they reached WhatsApp with their message ready" + (at ? " at " + at : "") + ".",
+    "The website cannot see if they pressed Send. If no new chat shows in WhatsApp Business",
+    "from about that time, they did NOT send it and we have no way to contact them.",
+    "",
     "Came from: " + how,
     "  details: " + src(last),
     "First found us via: " + clip(first.how || "Unknown", 80) + (first.when && first.when !== last.when ? " (" + clip(first.when, 40) + ")" : ""),
@@ -154,12 +162,11 @@ function waBooking(d) {
     "Car: " + clip(d.car || "not given", 80) + (d.km ? ", " + clip(d.km, 20) + " km" : ""),
     "Page: " + clip(d.page, 300),
     "",
-    "They were just handed to WhatsApp. Match this to the new chat by the car and the time.",
     "(Only you get this email. Nothing was added to their WhatsApp message.)"
   ];
   var preview = /pages\.dev/.test(String(d.page || "")) ? "[PREVIEW] " : "";
   MailApp.sendEmail({ to: OWNER_TO, name: "AutoDrive website",
-    subject: preview + "WEBSITE WHATSAPP BOOKING: " + how + " | " + clip(CTX[d.ctx] || d.ctx, 40) + " | " + clip(d.car || "no car given", 60),
+    subject: preview + "REACHED WHATSAPP, NOT CONFIRMED SENT: " + how + " | " + clip(CTX[d.ctx] || d.ctx, 40) + " | " + clip(d.car || "no car given", 60),
     body: lines.join("\n") });
   return out({ ok: true });
 }
