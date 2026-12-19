@@ -117,6 +117,8 @@ html.go #sEnq,html.go .more__btns a[href*="wa.me"],html.go .read__biz span:has(a
   .tile__cta{padding:10px 12px 12px; margin-top:auto;}
   .enq{display:flex; align-items:center; justify-content:center; gap:7px; width:100%; background:var(--red); color:#fff; text-decoration:none; font-weight:700; font-size:15px; padding:11px 10px; border-radius:10px; border:0; cursor:pointer;}
   .enq:hover{background:var(--red-dk);}
+  /* "Book a test drive" under each tile: one line, even in the two-column phone grid */
+  .tile__cta .enq{white-space:nowrap; font-size:clamp(12px,3.55vw,15px); padding:11px 4px; letter-spacing:-.01em;}
   .enq svg{width:17px; height:17px; flex:none;}
 
   .state{padding:40px 0; text-align:center; color:var(--g500);}
