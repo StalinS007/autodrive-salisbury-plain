@@ -99,8 +99,8 @@ export async function onRequest({ request, env, params }) {
     const url = SITE + "/cars/" + slug;
     const name = car.title + (car.price ? " · " + car.price : "");
     const desc = (car.specs.length ? car.specs.join(" · ") + ". " : "") +
-      "Workshop-inspected at AutoDrive Salisbury Plain, Adelaide. See the photos and enquire on WhatsApp.";
-    html = set(html, /(<title>)[^<]*(<\/title>)/, attr(name + " | AutoDrive Salisbury Plain"));
+      "Workshop-inspected at AutoDrive Salisbury Plain, Adelaide. See the photos and apply for a test drive.";
+    html = set(html, /(<title>)[^<]*(<\/title>)/, attr("Used " + name + " | AutoDrive Salisbury Plain"));
     html = set(html, /(<meta name="description" content=")[^"]*(")/, attr(name + ". " + desc));
     html = set(html, /(<link rel="canonical" href=")[^"]*(")/, url);
     html = set(html, /(<meta property="og:url" content=")[^"]*(")/, url);

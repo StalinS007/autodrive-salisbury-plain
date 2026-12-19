@@ -25,6 +25,9 @@
         document.body.appendChild(n); setTimeout(function () { n.remove(); }, 6000);
       });
     } catch (e) {}
+    // How this visitor found us (leadsrc.js, kept 90 days): sent with every event as found_via / first_found_via,
+    // so GA4 can show calls and bookings by the way people found us (owner 2026-12-19).
+    try { if (window.LEADSRC && window.LEADSRC.ga) gtag("set", window.LEADSRC.ga()); } catch (e0) {}
     gtag("config", GA_ID, adTeam ? { traffic_type: "internal" } : {});
   }());
 

@@ -46,6 +46,8 @@
   function pack(t) { if (!t) return null; var x = { how: label(t) }; for (var k in t) if (k !== "at") x[k] = t[k]; x.when = new Date(t.at).toLocaleString("en-AU", { timeZone: "Australia/Adelaide" }); return x; }
   window.LEADSRC = {
     get: function () { return load(); },
+    // For Google Analytics: how this visitor found us (latest and first), in the same words the booking emails use.
+    ga: function () { var s = load() || o || {}; return { found_via: label(s.last).slice(0, 100), first_found_via: label(s.first).slice(0, 100) }; },
     // Readable first + latest source, for the booking window's email (Stalin's copy only).
     describe: function () { var s = load() || o || {}; return { last: pack(s.last), first: pack(s.first) }; },
     // Fire-and-forget record of a WhatsApp booking. Never delays the hand-off to WhatsApp.
@@ -61,4 +63,7 @@
       } catch (e) {}
     }
   };
+  // Pages that start Google Analytics in the <head> (cars, the ads pages): attach the source to every later event.
+  // Pages using main.js do the same just before GA starts, so their page views carry it too.
+  try { if (typeof window.gtag === "function") window.gtag("set", window.LEADSRC.ga()); } catch (e) {}
 }());

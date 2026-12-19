@@ -75,6 +75,22 @@ function fillGrid(html, tiles) {
   return html.replace(/(<div class="grid" id="grid">)[\s\S]*?(<\/div>\s*<div class="state" id="empty")/, (_, a, b) => a + tiles + b);
 }
 
+// "Used Audi, BMW and Mazda cars in Salisbury Plain, from $8,600. ..." from the cars in stock right now.
+function stockDescription(list) {
+  const makes = [], prices = [];
+  for (const c of list) {
+    const mk = (String(c.title).replace(/^\s*(19|20)\d\d\s+/, "").split(/\s+/)[0] || "").trim();
+    if (mk && makes.indexOf(mk) < 0) makes.push(mk);
+    const n = parseInt(String(c.priceText || "").replace(/[^0-9]/g, ""), 10);
+    if (n > 0) prices.push(n);
+  }
+  if (!makes.length) return "";
+  makes.sort((a, b) => a.localeCompare(b));
+  const names = makes.length > 1 ? makes.slice(0, -1).join(", ") + " and " + makes[makes.length - 1] : makes[0];
+  const from = prices.length ? ", from $" + Math.min.apply(null, prices).toLocaleString("en-AU") : "";
+  return "Used " + names + " cars in Salisbury Plain, Adelaide" + from + ". Photos and prices on every car, each one inspected in our own workshop.";
+}
+
 async function asset(env, request, path) {
   let res = await env.ASSETS.fetch(new Request(new URL(path, request.url)));
   const to = res.headers.get("location");
@@ -88,7 +104,16 @@ export async function onRequest({ request, env }) {
   let html;
   try {
     const [page, stock] = await Promise.all([asset(env, request, "/cars"), asset(env, request, "/used-cars")]);
-    html = fillGrid(page, tilesHTML(stockList(stock, page), page));
+    const list = stockList(stock, page);
+    html = fillGrid(page, tilesHTML(list, page));
+    // Search result description: the makes in stock and the lowest price, read live, so it never goes stale.
+    try {
+      const d = stockDescription(list);
+      if (d) {
+        html = html.replace(/(<meta name="description" content=")[^"]*(")/, (_, a, b) => a + esc(d) + b);
+        html = html.replace(/(<meta property="og:description" content=")[^"]*(")/, (_, a, b) => a + esc(d) + b);
+      }
+    } catch (e) { /* keep the description typed in cars.html */ }
   } catch (e) {
     return env.ASSETS.fetch(request);
   }

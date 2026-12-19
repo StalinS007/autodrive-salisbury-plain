@@ -53,6 +53,23 @@ Automatic GA4: page_view, session_start, first_visit, user_engagement, scroll (9
 (outbound). Sessions ≈ visits; Total users ≈ people.
 - **Test drive form on /cars shortened 19 Dec 2026 (live the same day):** one funds question, then name + phone, button "Book a call". `test_drive_step` now has only `pay`, `contact`, `end` (old steps trade, when, hist, day, slot are gone, so step counts before and after are not comparable). `generate_lead` lead_type test_drive now carries method `test_drive_form` and `payment` = Cash, funds ready / Finance, already approved / Finance, still to arrange, and fires only when the booking email is confirmed. Failed sends: `booking_send_failed` with lead_type test_drive.
 
+- **CHANGE 19 Dec 2026 (how each lead found us, inside GA4; on the preview until the owner approves):**
+  every event now carries two extra parameters from the site's own 90-day memory (`leadsrc.js`):
+  `found_via` (latest outside arrival) and `first_found_via` (how they first found us). Values are plain
+  labels: "Google search", "Google listing (Business Profile)", "Google ad", "Instagram", "Facebook",
+  "ChatGPT", "Search (bing.com)", "Another website (<host>)", "Typed the address, a saved link or an app
+  (no referrer)". Custom dimensions **Found via** and **First found via** (event scope). Use them to split
+  `phone_click`, `whatsapp_click` and `generate_lead` by the way people found us; unlike GA4's own session
+  source, they survive a return visit days later. On `/cars` pages the first `page_view` does not carry them
+  (GA starts before the source script there); every later event does.
+- **Search Console baseline, 6 to 17 Dec 2026 (first 12 days of data), taken before the 19 Dec wording
+  changes:** 1,110 shown, 28 clicks, CTR 2.5%, average position 19.3. Google listing link 447 shown / 22
+  clicks; `/used-cars` 160 shown / 0 clicks / position 9.4; `/cars` 76 / 1 / 10.7; `/services/diesel-dpf`
+  77 / 2 / 47.7; `/services/air-conditioning` 89 / 0 / 22.3; "used <make> salisbury plain" searches 163
+  shown / 0 clicks; "mechanic salisbury" + "mechanic sailsbury" 62 shown / position about 57;
+  "dpf cleaning adelaide" position 40.9. 18 pages indexed, 13 found but not indexed. Compare the same
+  figures about four weeks after the changes go live.
+
 ## Known caveats that WILL skew screenshots
 1. **Owner/dev testing inflates early numbers.** Much of the first week's whatsapp_click
    volume (85 by 20 Jul) was Stalin/Claude testing buttons. Treat early absolute counts
