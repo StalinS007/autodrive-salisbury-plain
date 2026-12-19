@@ -27,7 +27,7 @@
 -->
 <script>if (/^\/(cars|go)\/[a-z0-9-]+/.test(location.pathname)) document.documentElement.className += " solo";</script>
 <style>/* /go/<slug> = the Meta ads copy of a car page (functions/go/[slug].js, owner 19 Dec 2026): no WhatsApp or call buttons, the buyer applies through the form, which emails Stalin only */
-html.go #sEnq,html.go .more__btns a[href*="wa.me"],html.go .read__biz span:has(a[href*="wa.me"]),html.go .tf-call{display:none!important}</style>
+html.go #sEnq,html.go .tile__cta,html.go .more__btns a[href*="wa.me"],html.go .read__biz span:has(a[href*="wa.me"]),html.go .tf-call{display:none!important}</style>
 <style>
   :root{
     --red:#C01418; --red-dk:#930E12; --ink:#0E0E0E; --charcoal:#1C1C1E;
@@ -394,6 +394,7 @@ html.go #sEnq,html.go .more__btns a[href*="wa.me"],html.go .read__biz span:has(a
 </style>
 <!-- Lead source (where this visitor came from, kept 90 days). Loaded here, before Google Analytics starts, so GA carries it. -->
 <script src="/assets/js/leadsrc.js?v=104"></script>
+<script>/* A Meta ad visitor (landed on /go/<slug> in the last 90 days) gets the form-only layout on every /cars page too, so their enquiry reaches Stalin first */ try { if (window.LEADSRC && LEADSRC.meta()) document.documentElement.classList.add("go"); } catch (e) {}</script>
 <!-- Google Analytics 4 (same property as the rest of the site) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5QT9NZ63W1"></script>
 <script>
