@@ -70,6 +70,13 @@ Automatic GA4: page_view, session_start, first_visit, user_engagement, scroll (9
   "dpf cleaning adelaide" position 40.9. 18 pages indexed, 13 found but not indexed. Compare the same
   figures about four weeks after the changes go live.
 
+- **Where leads came from, 21 Nov to 18 Dec 2026 (GA4 Traffic acquisition, session source / medium; key
+  events = call taps, WhatsApp taps, date picked, confirmed bookings; taken 19 Dec before the wording changes):**
+  450 sessions, 101 key events. `google / profile` (Google listing) 75 sessions, 29 key events (20% of
+  sessions); `google / organic` 29 sessions, 13 key events (24%); `instagram / bio` 36 / 14 (22%);
+  `(direct)` 119 / 10 (4%); `google / cpc` 92 / 8 (4%; the campaign is paused since); `meta / dm` 34 / 1;
+  Facebook referrals about 33 / 4; Unassigned 11 / 19; AI assistants 5 / 3.
+
 ## Known caveats that WILL skew screenshots
 1. **Owner/dev testing inflates early numbers.** Much of the first week's whatsapp_click
    volume (85 by 20 Jul) was Stalin/Claude testing buttons. Treat early absolute counts
