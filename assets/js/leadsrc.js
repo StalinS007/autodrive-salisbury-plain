@@ -14,7 +14,10 @@
   function label(t) {
     if (!t) return "Unknown";
     var s = (t.utm_source || "").toLowerCase(), m = (t.utm_medium || "").toLowerCase(), r = (t.ref || "").toLowerCase();
-    if (t.gclid || t.gbraid || t.wbraid || /^(cpc|ppc|paid)/.test(m)) return "Google ad";
+    // Meta ad (owner 19 Dec 2026): a /go/<slug> landing, or a Facebook/Instagram/Meta source with a paid medium.
+    // Checked BEFORE the Google rule, which used to read any "paid..." medium as a Google ad.
+    if (t.go || (/^(facebook|fb|instagram|ig|meta)$/.test(s) && /^(meta_ads|paid|paid_social|paidsocial|cpc|ppc|ads?)$/.test(m))) return "Meta ad";
+    if (t.gclid || t.gbraid || t.wbraid || (/^(cpc|ppc|paid)/.test(m) && (!s || s === "google"))) return "Google ad";
     if (s === "google" && /profile|gbp|business|maps/.test(m)) return "Google listing (Business Profile)";
     if (s === "meta" && m === "dm") return "Instagram or Facebook message (auto reply link)";   // one shared auto-reply link for both
     if (s === "fbgroup") return "Facebook group post";
@@ -25,6 +28,7 @@
     if (/facebook|^fb$|meta/.test(s)) return "Facebook" + (m ? " " + m : "");
     if (/chatgpt|openai/.test(s) || /chatgpt\.com|openai\.com/.test(r)) return "ChatGPT";
     if (s) return s + (m ? " / " + m : "");
+    if (t.fbclid) return "Facebook or Instagram link";   // Meta adds fbclid to ordinary (unpaid) clicks too, so this is NOT an ad
     if (/(^|\.)google\./.test(r)) return "Google search";
     if (/bing\.com|duckduckgo|yahoo\./.test(r)) return "Search (" + r + ")";
     if (/instagram\.com/.test(r)) return "Instagram";
@@ -37,7 +41,16 @@
   var o = load();
   try {
     var q = new URLSearchParams(location.search), t = { at: now(), page: location.pathname }, outside = false;
-    ["utm_source", "utm_medium", "utm_campaign", "gclid", "gbraid", "wbraid"].forEach(function (k) { var v = q.get(k); if (v) { t[k] = v.slice(0, 120); outside = true; } });
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "gclid", "gbraid", "wbraid"].forEach(function (k) { var v = q.get(k); if (v) { t[k] = v.slice(0, 120); outside = true; } });
+    if (q.get("fbclid")) { t.fbclid = "yes"; outside = true; }
+    // /go/<slug> is only linked from Meta ads (functions/go/[slug].js): always an ad arrival, remembered 90 days in "meta_click".
+    var go = location.pathname.match(/^\/go\/([a-z0-9-]+)/);
+    if (go) {
+      t.go = go[1]; outside = true;
+      if (!t.utm_source) t.utm_source = "facebook";
+      if (!t.utm_medium) t.utm_medium = "meta_ads";
+      try { localStorage.setItem("meta_click", JSON.stringify({ at: now(), car: go[1] })); } catch (e) {}
+    }
     var rh = ""; try { rh = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
     if (rh && rh !== HOST && !/autodrive-salisbury-plain\.pages\.dev$|autodrivesalisburyplain\.com\.au$/.test(rh)) { t.ref = rh; outside = true; }
     if (!o) { o = { first: t, last: t }; }
@@ -47,6 +60,9 @@
   function pack(t) { if (!t) return null; var x = { how: label(t) }; for (var k in t) if (k !== "at") x[k] = t[k]; x.when = new Date(t.at).toLocaleString("en-AU", { timeZone: "Australia/Adelaide" }); return x; }
   window.LEADSRC = {
     get: function () { return load(); },
+    // The latest Meta ad landing ({at, car}) if within 90 days, else null. A test drive application from such a
+    // visitor is sent with meta: true, so the alert script emails it to Stalin only.
+    meta: function () { try { var m = JSON.parse(localStorage.getItem("meta_click") || "null"); return m && m.at && now() - m.at < DAYS * 864e5 ? m : null; } catch (e) { return null; } },
     // For Google Analytics: how this visitor found us (latest and first), in the same words the booking emails use.
     ga: function () { var s = load() || o || {}; return { found_via: label(s.last).slice(0, 100), first_found_via: label(s.first).slice(0, 100) }; },
     // Readable first + latest source, for the booking window's email (Stalin's copy only).

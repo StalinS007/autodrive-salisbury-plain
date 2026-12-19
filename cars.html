@@ -25,7 +25,9 @@
   functions/cars/[slug].js serves it with that car's title and link-preview image, and the script below
   lays the one car out as a page when the address is /cars/<slug>. So every path in here starts with "/".
 -->
-<script>if (/^\/cars\/[a-z0-9-]+/.test(location.pathname)) document.documentElement.className += " solo";</script>
+<script>if (/^\/(cars|go)\/[a-z0-9-]+/.test(location.pathname)) document.documentElement.className += " solo";</script>
+<style>/* /go/<slug> = the Meta ads copy of a car page (functions/go/[slug].js, owner 19 Dec 2026): no WhatsApp or call buttons, the buyer applies through the form, which emails Stalin only */
+html.go #sEnq,html.go .more__btns a[href*="wa.me"],html.go .read__biz span:has(a[href*="wa.me"]),html.go .tf-call{display:none!important}</style>
 <style>
   :root{
     --red:#C01418; --red-dk:#930E12; --ink:#0E0E0E; --charcoal:#1C1C1E;
@@ -391,7 +393,7 @@
   body.no-scroll{overflow:hidden;}
 </style>
 <!-- Lead source (where this visitor came from, kept 90 days). Loaded here, before Google Analytics starts, so GA carries it. -->
-<script src="/assets/js/leadsrc.js?v=103"></script>
+<script src="/assets/js/leadsrc.js?v=104"></script>
 <!-- Google Analytics 4 (same property as the rest of the site) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5QT9NZ63W1"></script>
 <script>
@@ -689,7 +691,9 @@
 
   /* ---- Each car's own page: /cars/<slug> ---- */
   // SOLO = the slug when this is a car's own page, "" on the grid page.
-  var SOLO = (location.pathname.match(/^\/cars\/([a-z0-9-]+?)(?:\.html)?\/?$/) || [])[1] || "";
+  var SOLO = (location.pathname.match(/^\/(?:cars|go)\/([a-z0-9-]+?)(?:\.html)?\/?$/) || [])[1] || "";
+  // META = this visitor came from a Meta ad (a /go/<slug> page, remembered 90 days by leadsrc.js): their test drive application goes to Stalin only.
+  function isMeta(){ try { return !!(window.LEADSRC && window.LEADSRC.meta && window.LEADSRC.meta()); } catch (e) { return false; } }
   function carUrl(id){ return "/cars/" + id; }
   // Old links looked like /cars#car-<slug>. Send them to the car's own page.
   var legacy = location.hash.match(/^#car-([a-z0-9-]+)$/);
@@ -1074,9 +1078,10 @@
   }
   // Where they came from: Stalin's copy only (sent as `ad`; the script leaves it out of Jitty's). Same rows as the booking window in main.js.
   function tfSrc(){
-    var src = [], ls = window.LEADSRC && window.LEADSRC.describe ? window.LEADSRC.describe() : null;
+    var src = [], ls = window.LEADSRC && window.LEADSRC.describe ? window.LEADSRC.describe() : null, mc = window.LEADSRC && window.LEADSRC.meta ? window.LEADSRC.meta() : null;
+    if (mc) src.push(["Meta ad", (mc.car ? "landed on /go/" + mc.car : "yes") + " (" + new Date(mc.at).toLocaleString("en-AU", { timeZone: "Australia/Adelaide" }) + ")"]);
     if (ls && ls.last) src.push(["Came from", ls.last.how + (ls.last.when ? " (" + ls.last.when + ")" : "")]);
-    if (ls && ls.last) src.push(["Details", ["utm_source", "utm_medium", "utm_campaign", "ref", "page"].filter(function(k){ return ls.last[k]; }).map(function(k){ return k.replace("utm_", "") + " " + ls.last[k]; }).join(" | ") || "none"]);
+    if (ls && ls.last) src.push(["Details", ["utm_source", "utm_medium", "utm_campaign", "utm_content", "ref", "page"].filter(function(k){ return ls.last[k]; }).map(function(k){ return k.replace("utm_", "") + " " + ls.last[k]; }).join(" | ") || "none"]);
     if (ls && ls.first && ls.first.when !== (ls.last && ls.last.when)) src.push(["First found us via", ls.first.how + " (" + ls.first.when + ")"]);
     if (ls && ls.last && (ls.last.gclid || ls.last.gbraid || ls.last.wbraid)) src.push(["Google click ID", ls.last.gclid || ls.last.gbraid || ls.last.wbraid]);
     var ac = null; try { ac = JSON.parse(localStorage.getItem("ad_click") || "null"); if (!(ac && ac.ref && Date.now() - ac.at < 90 * 864e5)) ac = null; } catch (e) { ac = null; }
@@ -1098,14 +1103,14 @@
     }
     function ok(){
       tfBusy = false; tfSent = true;
-      track("generate_lead", { method: "test_drive_form", lead_type: "test_drive", item_id: c.id, item_name: c.title, payment: a.pay, placement: SOLO ? "car_page" : "cars_page" });
+      track("generate_lead", { method: "test_drive_form", lead_type: "test_drive", meta_ad: isMeta() ? "yes" : "no", item_id: c.id, item_name: c.title, payment: a.pay, placement: SOLO ? "car_page" : "cars_page" });
       tfShow(tfVis().length - 1);
     }
     try {
       fetch(ALERT_URL, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ token: ALERT_TOKEN, kind: "test_drive", name: a.name, phone: a.phone, email: "",
-          what: c.title + (c.price ? ", " + c.priceText : ""), when: a.pay, rows: tfRows(), ad: tfSrc(),
-          page: location.origin + "/cars/" + c.id }) })
+          what: c.title + (c.price ? ", " + c.priceText : ""), when: a.pay, rows: tfRows(), ad: tfSrc(), meta: isMeta(),
+          page: location.origin + (isMeta() && /^\/go\//.test(location.pathname) ? "/go/" : "/cars/") + c.id }) })
         .then(function(r){ return r.json(); })
         .then(function(j){ if (j && j.ok) ok(); else fail((j && j.error) || "refused"); }, function(){ fail("network"); });
     } catch (e) { fail("network"); }
@@ -1120,7 +1125,7 @@
       h = '<h2 class="tf__h" id="tfH">Thank you, ' + esc(a.name.split(" ")[0]) + '. Your call is booked.</h2>' +
         '<p class="tf__help">We will call you on ' + esc(a.phone) + ' to arrange your test drive.</p>' +
         '<ul class="tf__sum">' + tfRows().map(function(r){ return "<li><b>" + r[0] + ":</b> " + esc(r[1]) + "</li>"; }).join("") + "</ul>" +
-        '<p class="tf__help" style="margin-top:18px">Want to talk sooner? Call <a href="tel:+61432520230" style="color:#fff">0432 520 230</a>.</p>';
+        '<p class="tf__help tf-call" style="margin-top:18px">Want to talk sooner? Call <a href="tel:+61432520230" style="color:#fff">0432 520 230</a>.</p>';
     } else {
       h = '<h2 class="tf__h" id="tfH"><span class="tf__n">' + (tfI + 1) + ARROW + "</span>" + esc(s.q) + "</h2>";
       if (s.help) h += '<p class="tf__help">' + esc(s.help) + "</p>";
