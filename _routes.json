@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/cars", "/cars/*", "/sitemap-cars"],
+  "include": ["/cars", "/cars/*", "/go/*", "/sitemap-cars"],
   "exclude": []
 }
