@@ -78,6 +78,17 @@ Automatic GA4: page_view, session_start, first_visit, user_engagement, scroll (9
   `facebook.com / referral` 14 / 2; `m.facebook.com / referral` 11 / 1; Unassigned 11 / 19; AI assistants 5 / 3
   (smaller rows not read).
 
+- **Leads NOT from Google Ads (owner 19 Dec 2026: the figure he needs to show Jitty; count leads, leave ads out):**
+  GA4 21 Nov to 18 Dec by session source / medium: `phone_click` 14 in all, 12 not from `google / cpc`
+  (profile 3, instagram bio 2, organic 2, facebook.com 1, m.facebook.com 1, smaller rows 3);
+  `whatsapp_click` (a Book or WhatsApp button tap, not a sent message) 67 in all, 65 not from ads
+  (profile 20, instagram bio 10, organic 8, direct 8, meta dm 1, facebook.com 1, smaller rows 17);
+  `generate_lead` 6 in all, 3 from ads. Completed booking window then WhatsApp (emails to Stalin, tracked
+  from 14 Dec): 4 in 16 to 19 Dec, none from ads (3 Google listing, 1 Instagram bio).
+  **Google listing itself (Performance panel, read 19 Dec, period Jul to Dec 2026):** 743 interactions =
+  calls 102 + direction requests 424 + website clicks 217. Calls by month: Jul 16, Aug 14, Sep 19, Oct 16,
+  Nov 17, Dec 20 (part month). Directions Nov 92, Dec 56 (part). Website clicks Nov 49, Dec 36 (part).
+
 ## Known caveats that WILL skew screenshots
 1. **Owner/dev testing inflates early numbers.** Much of the first week's whatsapp_click
    volume (85 by 20 Jul) was Stalin/Claude testing buttons. Treat early absolute counts
