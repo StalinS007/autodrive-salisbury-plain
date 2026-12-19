@@ -51,6 +51,7 @@ Custom (defined in `assets/js/main.js` — these are the business metrics):
   Funnel: whatsapp_click (opens=booking_window) → booking_date_picked → vehicle_step_done 1,2,3 → generate_lead.
 Automatic GA4: page_view, session_start, first_visit, user_engagement, scroll (90%), click
 (outbound). Sessions ≈ visits; Total users ≈ people.
+- **Test drive form on /cars shortened 19 Dec 2026 (preview first):** one funds question, then name + phone, button "Book a call". `test_drive_step` now has only `pay`, `contact`, `end` (old steps trade, when, hist, day, slot are gone, so step counts before and after are not comparable). `generate_lead` lead_type test_drive now carries method `test_drive_form` and `payment` = Cash, funds ready / Finance, already approved / Finance, still to arrange, and fires only when the booking email is confirmed. Failed sends: `booking_send_failed` with lead_type test_drive.
 
 ## Known caveats that WILL skew screenshots
 1. **Owner/dev testing inflates early numbers.** Much of the first week's whatsapp_click

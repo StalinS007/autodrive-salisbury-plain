@@ -543,27 +543,24 @@ Instagram bio and Marketplace-style sharing. URL: `/cars`.
     numbered "1 →", lettered answers (A, B, C; letter keys work), a single choice moves on by itself, text answers
     have OK / press Enter, up and down arrows bottom right, close X, phone back button closes it. No helper or
     explainer lines under the questions (owner 2026-11-25: "get rid of things like this"). **Every answer is a
-    commitment** (owner 2026-11-25): no "Not sure yet", "Just looking" or "talk to Jitty first" style options. Order:
-    pay (Cash / Finance); trade-in (No / Yes, then "What is your trade-in?" text only if Yes); when buying (This week / In the next 2 weeks / Within a month);
-    **write-off cars only** (whenever `#sPpsr` shows) "About this car's history": Jitty's exact line in bold, then the
-    fact (owner 2026-11-25) "Write-off cars often get overlooked, but many only had minor damage. This one was repaired
-    from minor damage and is as good as new[, with only N km]." (km part only under 70,000 km), then
-    "We'll give you a call to explain the process and discuss options if you are worried." (owner wording
-    2026-11-25, replaced the "repaired by a mechanic with over 14 years" sentence), answered "I'm comfortable
-    with that" or "Happy to have a chat" (owner 2026-11-25); day as a small calendar (owner 2026-11-25: Monday of this week to three weeks out, tomorrow to +21 days
-    pickable, Sundays and past days greyed, "Today" marked); Morning /
-    Midday / Afternoon; then one "Last one. Your details" screen with Full name, Phone number, Email in that order
-    (owner 2026-11-25; checked: two-word name, 8 to 12 digit phone, email shape; all three go in the email). **Submit EMAILS the booking (owner 2026-11-25, no WhatsApp hop)**: the moment the
-    details pass, the page POSTs to the alert script (v5, kind `test_drive`, see §7f) which emails autodrive5109@gmail.com
-    AND stalinsajie@gmail.com, subject "TEST DRIVE: <name> | <car, price> | <day, time>", every answer, call + wa.me
-    links, Reply goes to the customer. End screen: "Thank you for your interest, <first>." + "We'll be in touch shortly, so keep
-    a lookout." + summary, no button (owner 2026-11-25; the X closes it). Never promises a slot. (no-cors POST: delivery is not confirmed to the page.)
+    commitment** (owner 2026-11-25): no "Not sure yet", "Just looking" or "talk to Jitty first" style options. **SHORTENED 2026-12-19 (owner: "one qualifying question about funds and then their name and phone
+    details, which they complete and say book a call"; PREVIEW, not live yet).** Now three screens: (1) "How will you pay for the car?"
+    with Cash, funds ready / Finance, already approved / Finance, still to arrange; (2) "Who should we call?" + "We will
+    call you to arrange your test drive." with Your name and Mobile number (name of 2+ letters, 8 to 12 digit phone), button
+    **Book a call**; (3) "Thank you, <first>. Your call is booked." + "We will call you on <phone> to arrange your test
+    drive." + summary + "Call 0432 520 230". Removed: trade-in, timeframe, the write-off history question, day calendar,
+    time of day, email. **The write-off line is no longer asked inside the form**; it stays on the car page under "Please
+    read before enquiring" (never lead with it, never hide it), so Jitty explains it on the call. Welcome line now
+    "Takes 30 seconds. We call you to arrange a time." **Submit EMAILS the booking** (alert script kind `test_drive`,
+    subject "TEST DRIVE: <name> | <car, price> | <funds answer>", rows Car / Funds / Name / Phone, source rows in
+    Stalin's copy only like the booking window). The thank-you screen shows only when the script replies ok; otherwise
+    "That did not go through. Please try again, or call 0432 520 230." and GA `booking_send_failed`.
   - The grid pop-up and the full listing keep a red **Apply for a test drive** (`#sTd`, opens the questions
     directly) beside the white **Enquire** (`#sEnq`). Direct link to the questions: `/cars/<slug>#apply` (old
     `#test-drive` still works).
   - GA4: `test_drive_open` (item_id, from welcome|listing|enter|link, placement), `test_drive_step` (step, question
-    key, item_id; the in-form funnel), `generate_lead` (lead_type test_drive, item_id, item_name, payment, trade_in,
-    timeframe, history comfortable|chat|none, placement) and the usual `whatsapp_click`; typed text (name, phone,
+    key, item_id; the in-form funnel), `generate_lead` (method test_drive_form, lead_type test_drive, item_id, item_name, payment = the funds
+    answer, placement; fires only on a confirmed send since 2026-12-19; `test_drive_step` questions are now `pay`, `contact`, `end`) and the usual `whatsapp_click`; typed text (name, phone,
     email, trade-in car) never goes to GA. No call options, as everywhere on /cars.
   **Confirmed by Jitty (owner, 2026-11-25):** all 13 write-off cars on /cars had only minor damage, so the history box
   is true for each. Rule (owner 2026-11-25): a car is a PPSR / write-off car ONLY if Jitty's own listing says so; if he never mentioned it, treat it as non-PPSR (no write-off line, no history question). Jitty's PPSR cars are minor-damage repairs, which is what the shared box says.
