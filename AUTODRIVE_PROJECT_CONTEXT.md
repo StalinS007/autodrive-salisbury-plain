@@ -544,7 +544,7 @@ Instagram bio and Marketplace-style sharing. URL: `/cars`.
     have OK / press Enter, up and down arrows bottom right, close X, phone back button closes it. No helper or
     explainer lines under the questions (owner 2026-11-25: "get rid of things like this"). **Every answer is a
     commitment** (owner 2026-11-25): no "Not sure yet", "Just looking" or "talk to Jitty first" style options. **SHORTENED 2026-12-19 (owner: "one qualifying question about funds and then their name and phone
-    details, which they complete and say book a call"; PREVIEW, not live yet).** Now three screens: (1) "How will you pay for the car?"
+    details, which they complete and say book a call"; LIVE 2026-12-19, owner approved).** Now three screens: (1) "How will you pay for the car?"
     with Cash, funds ready / Finance, already approved / Finance, still to arrange; (2) "Who should we call?" + "We will
     call you to arrange your test drive." with Your name and Mobile number (name of 2+ letters, 8 to 12 digit phone), button
     **Book a call**; (3) "Thank you, <first>. Your call is booked." + "We will call you on <phone> to arrange your test
