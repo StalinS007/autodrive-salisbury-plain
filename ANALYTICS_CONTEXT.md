@@ -60,8 +60,8 @@ Automatic GA4: page_view, session_start, first_visit, user_engagement, scroll (9
   "ChatGPT", "Search (bing.com)", "Another website (<host>)", "Typed the address, a saved link or an app
   (no referrer)". Custom dimensions **Found via** and **First found via** (event scope). Use them to split
   `phone_click`, `whatsapp_click` and `generate_lead` by the way people found us; unlike GA4's own session
-  source, they survive a return visit days later. On `/cars` pages the first `page_view` does not carry them
-  (GA starts before the source script there); every later event does.
+  source, they survive a return visit days later. Sent from every main-site page and the `/cars` pages; the
+  ads pages (book-service and its copies) do not send them.
 - **Search Console baseline, 6 to 17 Dec 2026 (first 12 days of data), taken before the 19 Dec wording
   changes:** 1,110 shown, 28 clicks, CTR 2.5%, average position 19.3. Google listing link 447 shown / 22
   clicks; `/used-cars` 160 shown / 0 clicks / position 9.4; `/cars` 76 / 1 / 10.7; `/services/diesel-dpf`

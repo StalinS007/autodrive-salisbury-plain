@@ -27,8 +27,10 @@
     } catch (e) {}
     // How this visitor found us (leadsrc.js, kept 90 days): sent with every event as found_via / first_found_via,
     // so GA4 can show calls and bookings by the way people found us (owner 2026-12-19).
-    try { if (window.LEADSRC && window.LEADSRC.ga) gtag("set", window.LEADSRC.ga()); } catch (e0) {}
-    gtag("config", GA_ID, adTeam ? { traffic_type: "internal" } : {});
+    // Must go in the config call: gtag("set") does not pass custom parameters on to GA4 (tested 19 Dec).
+    var cfg = adTeam ? { traffic_type: "internal" } : {};
+    try { if (window.LEADSRC && window.LEADSRC.ga) { var via = window.LEADSRC.ga(); cfg.found_via = via.found_via; cfg.first_found_via = via.first_found_via; } } catch (e0) {}
+    gtag("config", GA_ID, cfg);
   }());
 
   // Track customer contact actions as GA4 events (phone, WhatsApp, booking, email)

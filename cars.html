@@ -390,6 +390,8 @@
   .tf__nav svg{width:20px; height:20px;}
   body.no-scroll{overflow:hidden;}
 </style>
+<!-- Lead source (where this visitor came from, kept 90 days). Loaded here, before Google Analytics starts, so GA carries it. -->
+<script src="/assets/js/leadsrc.js?v=103"></script>
 <!-- Google Analytics 4 (same property as the rest of the site) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5QT9NZ63W1"></script>
 <script>
@@ -409,7 +411,10 @@
       document.body.appendChild(n); setTimeout(function () { n.remove(); }, 6000);
     });
   } catch (e) {}
-  gtag("config", "G-5QT9NZ63W1", adTeam ? { traffic_type: "internal" } : {});
+  // How this visitor found us: sent with every event (found_via / first_found_via), owner 2026-12-19.
+  var gaCfg = adTeam ? { traffic_type: "internal" } : {};
+  try { if (window.LEADSRC && window.LEADSRC.ga) { var via = window.LEADSRC.ga(); gaCfg.found_via = via.found_via; gaCfg.first_found_via = via.first_found_via; } } catch (e) {}
+  gtag("config", "G-5QT9NZ63W1", gaCfg);
 </script>
 </head>
 <body>
@@ -1344,7 +1349,6 @@
 })();
 </script>
 <!-- Lead source (owner 14 Dec 2026): which outside source each WhatsApp enquiry came from, emailed to Stalin only -->
-<script src="/assets/js/leadsrc.js?v=102"></script>
 <script>
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');

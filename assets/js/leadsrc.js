@@ -1,4 +1,5 @@
-/* Lead source capture: loaded on every main-site page (before main.js) and on /cars + /cars/<slug>.
+/* Lead source capture: loaded on every main-site page (before main.js) and on /cars + /cars/<slug>
+   (there in the <head>, before Google Analytics starts, so GA can carry LEADSRC.ga() on every event).
    main.js finish() and the cars page call window.LEADSRC.send(...) when a customer is handed to WhatsApp.
    Changing this file needs the same ?v= bump as main.js. */
 // Lead source (owner, 14 Dec 2026): remember where each visitor came from, on every page, for 90 days.
@@ -63,7 +64,4 @@
       } catch (e) {}
     }
   };
-  // Pages that start Google Analytics in the <head> (cars, the ads pages): attach the source to every later event.
-  // Pages using main.js do the same just before GA starts, so their page views carry it too.
-  try { if (typeof window.gtag === "function") window.gtag("set", window.LEADSRC.ga()); } catch (e) {}
 }());
