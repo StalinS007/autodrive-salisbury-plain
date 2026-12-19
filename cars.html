@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <!--
-  CARS FOR SALE — marketplace-style landing page (all stock in a grid, Enquire under each car).
+  CARS FOR SALE — marketplace-style landing page (all stock in a grid, Book a test drive under each car).
   The stock is NOT typed in here: the page reads every <article class="car"> from used-cars.html
   and builds the grid from it. Add, edit or remove a car in used-cars.html and this page follows.
 
@@ -27,7 +27,7 @@
 -->
 <script>if (/^\/(cars|go)\/[a-z0-9-]+/.test(location.pathname)) document.documentElement.className += " solo";</script>
 <style>/* /go/<slug> = the Meta ads copy of a car page (functions/go/[slug].js, owner 19 Dec 2026): no WhatsApp or call buttons, the buyer applies through the form, which emails Stalin only */
-html.go #sEnq,html.go .tile__cta,html.go .more__btns a[href*="wa.me"],html.go .read__biz span:has(a[href*="wa.me"]),html.go .tf-call{display:none!important}</style>
+html.go #sEnq,html.go .more__btns a[href*="wa.me"],html.go .read__biz span:has(a[href*="wa.me"]),html.go .tf-call{display:none!important}</style>
 <style>
   :root{
     --red:#C01418; --red-dk:#930E12; --ink:#0E0E0E; --charcoal:#1C1C1E;
@@ -435,7 +435,7 @@ html.go #sEnq,html.go .tile__cta,html.go .more__btns a[href*="wa.me"],html.go .r
 <section class="intro">
   <div class="wrap">
     <h1>Cars for <span>sale</span></h1>
-    <p>Every car in stock right now, each one inspected in our own workshop in Salisbury Plain, Adelaide. Tap a car for photos, or Enquire to message us.</p>
+    <p>Every car in stock right now, each one inspected in our own workshop in Salisbury Plain, Adelaide. Tap a car for photos, or book a test drive.</p>
     <ul class="intro__trust">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Workshop-inspected</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Mechanic-owned</li>
@@ -775,7 +775,8 @@ html.go #sEnq,html.go .tile__cta,html.go .more__btns a[href*="wa.me"],html.go .r
           '<div class="tile__title">' + esc(c.title) + '</div>' +
           '<div class="tile__meta">' + esc(meta) + '<br>Salisbury Plain, SA</div></div>' +
       '</a>' +
-      '<div class="tile__cta"><a class="enq" href="' + esc(c.wa) + '" data-car="' + esc(c.id) + '" target="_blank" rel="noopener">' + WA_ICON + 'Enquire</a></div>' +
+      // Owner, 19 Dec 2026: the button under each car in the list is "Book a test drive" and opens the two-step form (funds, then name and phone) for that car. Before: "Enquire", a WhatsApp link.
+      '<div class="tile__cta"><button class="enq" type="button" data-td="' + esc(c.id) + '">Book a test drive</button></div>' +
     '</article>';
   }
 
@@ -1043,7 +1044,7 @@ html.go #sEnq,html.go .tile__cta,html.go .more__btns a[href*="wa.me"],html.go .r
   /* ---- Apply for a test drive: one question per screen (Typeform style), then name and phone, emailed as a booking (no WhatsApp hop) ---- */
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var TFTICK = '<svg class="tf__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
-  var tfOn = false, tfLock = false, tfPushed = false, tfBusy = false, tfCar = null, tfI = 0, tfA = {}, tfSteps = [], tfSeen = {};
+  var tfOn = false, tfLock = false, tfPushed = false, tfBusy = false, tfCar = null, tfI = 0, tfA = {}, tfSteps = [], tfSeen = {}, tfFrom = "";
   // Owner, 19 Dec 2026: ONE qualifying question about funds, then name and phone, then "Book a call".
   // (Before: payment, trade-in, timeframe, write-off history, day, time, then name, phone and email.)
   var TF_FIELDS = [
@@ -1088,6 +1089,7 @@ html.go #sEnq,html.go .tile__cta,html.go .more__btns a[href*="wa.me"],html.go .r
     var ac = null; try { ac = JSON.parse(localStorage.getItem("ad_click") || "null"); if (!(ac && ac.ref && Date.now() - ac.at < 90 * 864e5)) ac = null; } catch (e) { ac = null; }
     if (ac) src.push(["Ad ref", ac.ref], ["Ad clicked", new Date(ac.at).toLocaleString("en-AU", { timeZone: "Australia/Adelaide" })]);
     if (!src.length) src.push(["Came from", "Unknown"]);
+    src.push(["Form opened from", ({ tile: "Book a test drive button in the car list", listing: "the car's details", welcome: "top of the car's own page", enter: "top of the car's own page (Enter key)", link: "a direct #apply link" })[tfFrom] || tfFrom || "unknown"]);
     return src;
   }
   // Sends the booking and shows "done" only when the script confirms it (its JSON reply is readable from the site).
@@ -1104,7 +1106,7 @@ html.go #sEnq,html.go .tile__cta,html.go .more__btns a[href*="wa.me"],html.go .r
     }
     function ok(){
       tfBusy = false; tfSent = true;
-      track("generate_lead", { method: "test_drive_form", lead_type: "test_drive", meta_ad: isMeta() ? "yes" : "no", item_id: c.id, item_name: c.title, payment: a.pay, placement: SOLO ? "car_page" : "cars_page" });
+      track("generate_lead", { method: "test_drive_form", lead_type: "test_drive", meta_ad: isMeta() ? "yes" : "no", item_id: c.id, item_name: c.title, payment: a.pay, from: tfFrom, placement: SOLO ? "car_page" : "cars_page" });
       tfShow(tfVis().length - 1);
     }
     try {
@@ -1180,9 +1182,10 @@ html.go #sEnq,html.go .tile__cta,html.go .more__btns a[href*="wa.me"],html.go .r
     tfBusy = true;
     setTimeout(function(){ tfBusy = false; tfNext(); }, 420);
   }
-  function openTf(from){
-    var c = current;
+  function openTf(from, car){   // car = set when started from a tile in the list (no car is open then)
+    var c = car || current;
     if (!c || tfOn) return;
+    tfFrom = from || "";
     tfCar = c; tfA = {}; tfSeen = {}; tfBusy = false; tfSent = false;
     tfSteps = tfBuild();
     $("tfBrand").textContent = c.title + (c.price ? " · " + c.priceText : "");
@@ -1306,6 +1309,8 @@ html.go #sEnq,html.go .tile__cta,html.go .more__btns a[href*="wa.me"],html.go .r
       openCar(o.getAttribute("data-open"));
       return;
     }
+    var td = e.target.closest("[data-td]");
+    if (td){ openTf("tile", find(td.getAttribute("data-td"))); return; }
     var a = e.target.closest("a");
     if (!a) return;
     var href = a.getAttribute("href") || "";
