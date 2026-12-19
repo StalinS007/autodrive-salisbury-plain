@@ -895,7 +895,7 @@
       $("sTitle").setAttribute("aria-level", "1");
       $("soloSlot").appendChild(s);
       s.hidden = false;
-      document.title = c.title + " · " + c.priceText + " | AutoDrive Salisbury Plain";
+      document.title = "Used " + c.title + " · " + c.priceText + " | AutoDrive Salisbury Plain";   // same title the server sends (functions/cars/[slug].js)
       track("view_item", { item_id: c.id, item_name: c.title, price: c.price, currency: "AUD", placement: "car_page" });
       fillWel(c);
       $("sTitle").removeAttribute("aria-level");
