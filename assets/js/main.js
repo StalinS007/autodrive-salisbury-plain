@@ -38,7 +38,8 @@
       if (!a) return;
       var href = a.getAttribute("href") || "";
       if (href.indexOf("tel:") === 0) track("phone_click", { link_url: href });
-      else if (/wa\.me|whatsapp/i.test(href)) track("whatsapp_click", { link_url: href });
+      // Since 19 Dec 2026 most of these buttons open the booking window, not WhatsApp: `opens` says which.
+      else if (/wa\.me|whatsapp/i.test(href)) track("whatsapp_click", { link_url: href, opens: /wa\.me\//i.test(href) && a.getAttribute("data-ctx") !== "direct" ? "booking_window" : "whatsapp" });
       else if (href.indexOf("mailto:") === 0) track("email_click", { link_url: href });
       else if (/#book\b/.test(href)) track("book_click", { link_url: href });
     });
@@ -156,6 +157,7 @@
         if (!selISO) return;
         var dateText = fmt(selISO);
         pendingDate = dateText;
+        if (typeof window.gtag === "function") window.gtag("event", "booking_date_picked", { date_text: dateText });
         if (curCtx.vehicle) showVehicle(); else showContactOnly();
       });
       // Car details, one screen at a time. Each screen must be filled before the next
@@ -344,6 +346,9 @@
       if (ls && ls.last) src.push(["Details", ["utm_source", "utm_medium", "utm_campaign", "ref", "page"].filter(function (k) { return ls.last[k]; }).map(function (k) { return k.replace("utm_", "") + " " + ls.last[k]; }).join(" | ") || "none"]);
       if (ls && ls.first && ls.first.when !== (ls.last && ls.last.when)) src.push(["First found us via", ls.first.how + " (" + ls.first.when + ")"]);
       if (ls && ls.last && (ls.last.gclid || ls.last.gbraid || ls.last.wbraid)) src.push(["Google click ID", ls.last.gclid || ls.last.gbraid || ls.last.wbraid]);
+      var ac = null; try { ac = JSON.parse(localStorage.getItem("ad_click") || "null"); if (!(ac && ac.ref && Date.now() - ac.at < 90 * 864e5)) ac = null; } catch (e4) { ac = null; }
+      if (ac) src.push(["Ad ref", ac.ref], ["Ad clicked", new Date(ac.at).toLocaleString("en-AU", { timeZone: "Australia/Adelaide" })]);
+      if (!src.length) src.push(["Came from", "Unknown"]);
       var kind = ctxName === "cars" ? "car_visit" : "service";
       // Subject label: the picked service, else the button's own words ("diagnostics and repairs", "the Basic Service (from $149)").
       var short = String(what).replace(/^(I would like to|I'd like to|I am interested in|I'm interested in)\s+/i, "").replace(/^book\s+(my car in for|my car in|the)\s*/i, "").split(/[.?!](\s|$)/)[0].replace(/^the\s+/i, "").trim();
@@ -354,8 +359,17 @@
       var body = JSON.stringify({ token: "ad-find-2026", kind: kind, name: name, phone: phone, email: v.email || "",
         what: (label + (car ? ", " + car : "")).slice(0, 120), when: dateText || "no date picked", rows: rows, ad: src, page: location.href.split("#")[0] });
       function done() {
-        if (typeof window.gtag === "function") window.gtag("event", "generate_lead", { method: "booking_window", lead_type: ctxName });
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "generate_lead", { method: "booking_window", lead_type: ctxName, placement: "booking_window" });
+          if (vehicle) window.gtag("event", "vehicle_info_submitted", { make: v.make, model: v.model, year: v.year, km: v.km, has_issue: issue ? "yes" : "no" });
+        }
+        // Tie the booking to its Google ad click in the CRM log (same record the ads pages send).
+        var isTeam = false; try { isTeam = localStorage.getItem("ad_team") === "1"; } catch (e5) {}
         if (window.ADCLICK && window.ADCLICK.lead) window.ADCLICK.lead("booking");
+        else if (ac && !isTeam) { try {
+          var lb = JSON.stringify({ t: "lead", ref: ac.ref, type: "booking", page: location.pathname }), api = "https://autodrive-workshop.pages.dev/api/click";
+          if (!(navigator.sendBeacon && navigator.sendBeacon(api, new Blob([lb], { type: "text/plain" })))) fetch(api, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" }, body: lb });
+        } catch (e6) {} }
         el("#dateask-h").hidden = true; el(".dateask__copy").hidden = true;
         el(".dateask__vehiclewrap").hidden = true;
         var d = el(".dateask__done");
@@ -373,8 +387,13 @@
         err.hidden = false;
       }
       try {
-        fetch(ALERT_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body })
-          .then(function () { go.disabled = false; done(); }, fail);
+        // The script answers {"ok":true} once the emails are sent. Anything else shows "try again or call us".
+        fetch(ALERT_URL, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (j && j.ok) { go.disabled = false; done(); }
+            else { if (typeof window.gtag === "function") window.gtag("event", "booking_send_failed", { reason: String(j && j.error || "no ok").slice(0, 60) }); fail(); }
+          }, function () { if (typeof window.gtag === "function") window.gtag("event", "booking_send_failed", { reason: "network" }); fail(); });
       } catch (e3) { fail(); }
     }
     document.addEventListener("click", function (e) {

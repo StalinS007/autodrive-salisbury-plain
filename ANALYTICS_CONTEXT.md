@@ -39,6 +39,16 @@ Custom (defined in `assets/js/main.js` — these are the business metrics):
 - **phone_click** (tel: taps), **email_click**, **book_click** (links to contact.html#book),
   **generate_lead** (booking form submit), **booking_date_picked** (chose a date in the
   site's WhatsApp date-ask modal; `date_text` param).
+- **CHANGE 19 Dec 2026 (booking window no longer opens WhatsApp):** Book/Enquire buttons on the main
+  site now end in a name + mobile screen and email the booking. From this date:
+  **whatsapp_click** = tap on a Book/Enquire button; new param `opens` = `booking_window` (most) or
+  `whatsapp` (plain "Message us" links). It is button interest, NOT a lead.
+  **generate_lead** with `method: booking_window` (+ `lead_type` service/problem/detail/paint/cars) =
+  a CONFIRMED booking from the window (the email was sent). This is now the main-site lead number.
+  **booking_date_picked** now fires when the date's Continue is pressed (before: only at the WhatsApp
+  hand-off), so it reads higher than before for service bookings. **vehicle_step_done** {step 1-3},
+  **vehicle_info_submitted** (confirmed booking with car details), **booking_send_failed** {reason}.
+  Funnel: whatsapp_click (opens=booking_window) → booking_date_picked → vehicle_step_done 1,2,3 → generate_lead.
 Automatic GA4: page_view, session_start, first_visit, user_engagement, scroll (90%), click
 (outbound). Sessions ≈ visits; Total users ≈ people.
 
