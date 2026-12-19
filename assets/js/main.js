@@ -302,7 +302,7 @@
       el(".dateask__vcount").textContent = curCtx.vehicle ? "Step " + n + " of 4" : "Last step";
       modal.querySelectorAll(".dateask__vstep").forEach(function (d) { d.hidden = +d.getAttribute("data-v") !== n; });
       el(".dateask__verr").hidden = true;
-      el(".dateask__vgo").textContent = n === 4 ? (curCtx === CTX.cars ? "Book my visit" : "Book my car in") : "Next";
+      el(".dateask__vgo").textContent = n === 4 ? (curCtx === CTX.cars ? "Book my visit" : "Book a call") : "Next";
       var first = modal.querySelector('.dateask__vstep[data-v="' + n + '"] input:not([hidden]), .dateask__vstep[data-v="' + n + '"] textarea');
       if (first && window.matchMedia("(min-width: 760px)").matches) first.focus();
     }
@@ -368,7 +368,7 @@
         d.querySelector(".dateask__doneclose").addEventListener("click", close);
       }
       function fail() {
-        go.disabled = false; go.textContent = curCtx === CTX.cars ? "Book my visit" : "Book my car in";
+        go.disabled = false; go.textContent = curCtx === CTX.cars ? "Book my visit" : "Book a call";
         err.textContent = "That didn\u2019t go through. Check your connection and try again, or call us on 0432 520 230.";
         err.hidden = false;
       }
