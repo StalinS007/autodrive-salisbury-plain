@@ -89,6 +89,19 @@ Automatic GA4: page_view, session_start, first_visit, user_engagement, scroll (9
   calls 102 + direction requests 424 + website clicks 217. Calls by month: Jul 16, Aug 14, Sep 19, Oct 16,
   Nov 17, Dec 20 (part month). Directions Nov 92, Dec 56 (part). Website clicks Nov 49, Dec 36 (part).
 
+- **SEO scorecard (owner 19 Dec 2026: "SEO optimisation efforts need to be quantified"; same rows every time):**
+  SEO = unpaid Google only: the Google listing (maps) and Google search. Rows: (1) listing calls, direction
+  requests, website clicks (Performance panel, by month); (2) Search Console shown, clicks, average position,
+  pages indexed; (3) website leads whose `found_via` is "Google search" or "Google listing": call taps and
+  confirmed bookings. Compare each month with the **baseline = Aug to Oct 2026 monthly average, before the SEO
+  work started (2 to 9 Dec): calls 16, directions 79, website clicks 32** (file `GBP baseline 2026-11-08.md`
+  in Autodrive downloads). Read 19 Dec: Nov calls 17 / directions 92 / website clicks 49; Dec to about 17 Dec
+  20 / 56 / 36. Search Console shown per day 78 (6 to 11 Dec) then 107 (12 to 17 Dec); clicks 16 then 12;
+  18 pages indexed, 14 more requested. Website leads from the two Google sources, 21 Nov to 18 Dec: 5 call
+  taps, 28 Book or WhatsApp taps, 3 completed bookings (16 to 19 Dec). **Caveat to state every time:** Google
+  Ads ran 24 Nov to 11 Dec, so listing activity in those weeks is not all SEO; the first ad-free full month is
+  January 2027 if ads stay paused.
+
 ## Known caveats that WILL skew screenshots
 1. **Owner/dev testing inflates early numbers.** Much of the first week's whatsapp_click
    volume (85 by 20 Jul) was Stalin/Claude testing buttons. Treat early absolute counts
