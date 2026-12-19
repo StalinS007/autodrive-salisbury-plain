@@ -53,7 +53,7 @@ Automatic GA4: page_view, session_start, first_visit, user_engagement, scroll (9
 (outbound). Sessions ≈ visits; Total users ≈ people.
 - **Test drive form on /cars shortened 19 Dec 2026 (live the same day):** one funds question, then name + phone, button "Book a call". `test_drive_step` now has only `pay`, `contact`, `end` (old steps trade, when, hist, day, slot are gone, so step counts before and after are not comparable). `generate_lead` lead_type test_drive now carries method `test_drive_form` and `payment` = Cash, funds ready / Finance, already approved / Finance, still to arrange, and fires only when the booking email is confirmed. Failed sends: `booking_send_failed` with lead_type test_drive.
 
-- **CHANGE 19 Dec 2026 (how each lead found us, inside GA4; on the preview until the owner approves):**
+- **CHANGE 19 Dec 2026 (how each lead found us, inside GA4; LIVE 19 Dec about 2:45 pm, so the fields fill from then):**
   every event now carries two extra parameters from the site's own 90-day memory (`leadsrc.js`):
   `found_via` (latest outside arrival) and `first_found_via` (how they first found us). Values are plain
   labels: "Google search", "Google listing (Business Profile)", "Google ad", "Instagram", "Facebook",
@@ -63,7 +63,7 @@ Automatic GA4: page_view, session_start, first_visit, user_engagement, scroll (9
   source, they survive a return visit days later. Sent from every main-site page and the `/cars` pages; the
   ads pages (book-service and its copies) do not send them.
 - **Search Console baseline, 6 to 17 Dec 2026 (first 12 days of data), taken before the 19 Dec wording
-  changes:** 1,110 shown, 28 clicks, CTR 2.5%, average position 19.3. Google listing link 447 shown / 22
+  changes (live 19 Dec about 2:45 pm):** 1,110 shown, 28 clicks, CTR 2.5%, average position 19.3. Google listing link 447 shown / 22
   clicks; `/used-cars` 160 shown / 0 clicks / position 9.4; `/cars` 76 / 1 / 10.7; `/services/diesel-dpf`
   77 / 2 / 47.7; `/services/air-conditioning` 89 / 0 / 22.3; "used <make> salisbury plain" searches 163
   shown / 0 clicks; "mechanic salisbury" + "mechanic sailsbury" 62 shown / position about 57;
