@@ -14,6 +14,12 @@
  * lines (d.ad: "Ad ref", "Ad clicked", "Google click ID" from the ads landing page's click capture) and the
  * page address. Owner: "All this tracking information should be only sent to my email."
  *
+ * Version 11 (2026-12-20, owner): Meta ad LEAD SHEET (a small CRM). Every Meta ad test drive is also written as a row
+ * in Stalin's Google Sheet (LEADS_SHEET_ID): received, car, name, phone, funds, interest (Hot = cash or finance approved),
+ * status, first call time (stamped automatically when Status leaves "New"), minutes to call, and so on. Preview tests go
+ * to a "Tests" tab instead. Stalin's email gets a link to the sheet. Jitty still gets nothing for Meta leads.
+ * AFTER PASTING v11: choose setupLeadSheet in the function menu at the top, click Run once and Allow (it builds the
+ * Leads + Summary tabs and the auto-stamp), THEN Deploy -> Manage deployments -> edit -> New version -> Deploy.
  * Version 10 (2026-12-19, owner): Meta ad leads. A test drive sent with meta: true (the buyer came through a /go/<slug>
  * page, which only Meta ads link to) goes to STALIN ONLY, subject "META AD TEST DRIVE: ...". Stalin decides whether
  * to pass it on to Jitty. Nothing else changes.
@@ -47,6 +53,7 @@ var BOOKING_TO  = "autodrive5109@gmail.com";   // service + test drive bookings:
 var OWNER_TO    = "stalinsajie@gmail.com";     // Stalin: the same booking + ad tracking + page address (v6)
 var MAX_PER_DAY = 30;
 var GUIDE_URL   = "https://autodrivesalisburyplain.com.au/car-guide.pdf";
+var LEADS_SHEET_ID = "1iI_4vLtKIFaGQCjZwIhoq4mPjITcHdUy7PqNE3iK5To";   // v11: Stalin's Meta ad lead sheet (his Drive > AutoDrive)
 
 var LABELS = {
   name: "Name", mobile: "Mobile", email: "Email", location: "Location", about: "About them", budget: "Budget",
@@ -137,6 +144,13 @@ function booking(d) {
   var mail = { to: BOOKING_TO, subject: subject, body: lines.join("\n"), name: "AutoDrive website" };
   var email = clip(d.email, 120).trim();
   if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) mail.replyTo = email;   // Reply goes straight to the customer
+  // v11: Meta ad leads are also logged in Stalin's lead sheet. A sheet problem never stops the email.
+  if (meta) {
+    var logged = false;
+    try { logged = logMetaLead(d, preview); } catch (err) { logged = false; }
+    mine.push("", logged ? "Lead sheet: https://docs.google.com/spreadsheets/d/" + LEADS_SHEET_ID + "/edit"
+                         : "Lead sheet: COULD NOT LOG THIS ONE, add it by hand");
+  }
   if (!preview && !meta) MailApp.sendEmail(mail);
   var copy = { to: OWNER_TO, subject: subject, body: mine.join("\n"), name: "AutoDrive website" };
   if (mail.replyTo) copy.replyTo = mail.replyTo;
@@ -199,6 +213,147 @@ function sendGuide(to, first) {
     "<p>AutoDrive Salisbury Plain<br>6 Lolands Rd, Salisbury Plain SA 5109</p></div>";
   MailApp.sendEmail({ to: to, subject: "Your free car buying guide", body: text, htmlBody: html,
     name: "AutoDrive Salisbury Plain", replyTo: "autodrive5109@gmail.com" });
+}
+
+// ---------- v11: Meta ad lead sheet (a small CRM in Google Sheets) ----------
+var LEAD_COLS = ["Received", "Car", "Name", "Phone", "Funds", "Interest", "Status", "First call",
+  "Mins to call", "Test drive (day, time)", "Reminded", "Next step", "Sale date", "A$500", "Sent to Jitty", "Notes", "Ad"];
+var LEAD_STATUS = ["New", "No answer", "Follow up", "Not interested", "Booked", "No-show", "Test drive done", "Sold", "Lost after test drive"];
+var LC = {}; LEAD_COLS.forEach(function (h, i) { LC[h] = i + 1; });   // column numbers by heading
+
+function logMetaLead(d, preview) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return false;
+  try {
+    var ss = SpreadsheetApp.openById(LEADS_SHEET_ID);
+    ensureLeadSheet(ss);
+    var sh = leadTab(ss, preview ? "Tests" : "Leads");
+    var clip = function (v, n) { return String(v == null ? "" : v).replace(/[\r\n]+/g, " ").slice(0, n || 200); };
+    var ad = Array.isArray(d.ad) ? d.ad : [], find = function (k) {
+      for (var i = 0; i < ad.length; i++) if (ad[i] && ad[i][0] === k) return String(ad[i][1] || "");
+      return "";
+    };
+    var content = (find("Details").match(/content (\S+)/) || [])[1] || (find("Meta ad").match(/\/go\/([a-z0-9-]+)/) || [])[1] || "";
+    var funds = clip(d.when, 60);
+    var hot = /cash|approved/i.test(funds);
+    var r = sh.getLastRow() + 1;
+    var row = [];
+    row[LC["Received"] - 1] = new Date();
+    row[LC["Car"] - 1] = clip(d.what, 120);
+    row[LC["Name"] - 1] = clip(d.name, 80);
+    row[LC["Phone"] - 1] = clip(d.phone, 30).replace(/[^\d+ ]/g, "");
+    row[LC["Funds"] - 1] = funds;
+    row[LC["Interest"] - 1] = hot ? "Hot" : "Warm";
+    row[LC["Status"] - 1] = "New";
+    row[LC["Mins to call"] - 1] = '=IF(H' + r + '="","",ROUND((H' + r + '-A' + r + ')*1440))';
+    row[LC["Notes"] - 1] = preview ? "PREVIEW TEST" : "";
+    row[LC["Ad"] - 1] = clip(content, 60);
+    for (var i = 0; i < LEAD_COLS.length; i++) if (row[i] === undefined) row[i] = "";
+    sh.getRange(r, 1, 1, row.length).setValues([row]);
+    return true;
+  } finally { lock.releaseLock(); }
+}
+
+// Run ONCE from the editor after pasting v11 (function menu -> setupLeadSheet -> Run -> Allow).
+// Builds the tabs and installs the auto-stamp. Safe to run again.
+function setupLeadSheet() {
+  var ss = SpreadsheetApp.openById(LEADS_SHEET_ID);
+  ensureLeadSheet(ss);
+  var has = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === "onLeadEdit"; });
+  if (!has) ScriptApp.newTrigger("onLeadEdit").forSpreadsheet(ss).onEdit().create();
+}
+
+function leadTab(ss, name) {
+  var sh = ss.getSheetByName(name);
+  if (sh) return sh;
+  sh = ss.insertSheet(name);
+  sh.getRange(1, 1, 1, LEAD_COLS.length).setValues([LEAD_COLS]).setFontWeight("bold").setBackground("#0E0E0E").setFontColor("#FFFFFF");
+  sh.setFrozenRows(1);
+  sh.setFrozenColumns(1);
+  var n = 999;
+  sh.getRange(2, LC["Received"], n, 1).setNumberFormat("ddd d mmm, h:mm am/pm");
+  sh.getRange(2, LC["First call"], n, 1).setNumberFormat("ddd d mmm, h:mm am/pm");
+  sh.getRange(2, LC["Sale date"], n, 1).setNumberFormat("d mmm yyyy");
+  sh.getRange(2, LC["Phone"], n, 1).setNumberFormat("@");
+  var list = function (vals) { return SpreadsheetApp.newDataValidation().requireValueInList(vals, true).setAllowInvalid(true).build(); };
+  sh.getRange(2, LC["Interest"], n, 1).setDataValidation(list(["Hot", "Warm", "Cold"]));
+  sh.getRange(2, LC["Status"], n, 1).setDataValidation(list(LEAD_STATUS));
+  sh.getRange(2, LC["Reminded"], n, 1).setDataValidation(list(["Y", "N"]));
+  sh.getRange(2, LC["Sent to Jitty"], n, 1).setDataValidation(list(["Y", "N"]));
+  sh.getRange(2, LC["A$500"], n, 1).setDataValidation(list(["Owed", "Paid"]));
+  sh.getRange(2, LC["Sale date"], n, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireDate().setAllowInvalid(true).build());
+  var col = function (c) { return sh.getRange(2, c, n, 1); };
+  var cf = function (range, text, bg) { return SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(text).setBackground(bg).setRanges([range]).build(); };
+  sh.setConditionalFormatRules([
+    cf(col(LC["Interest"]), "Hot", "#F8D7D8"),
+    cf(col(LC["Status"]), "New", "#FFF3C4"),
+    cf(col(LC["Status"]), "Booked", "#DCEBFF"),
+    cf(col(LC["Status"]), "Test drive done", "#DCEBFF"),
+    cf(col(LC["Status"]), "Sold", "#D6F2DC"),
+    cf(col(LC["A$500"]), "Owed", "#F8D7D8"),
+    cf(col(LC["A$500"]), "Paid", "#D6F2DC")
+  ]);
+  sh.setColumnWidth(LC["Received"], 140); sh.setColumnWidth(LC["Car"], 220); sh.setColumnWidth(LC["Name"], 130);
+  sh.setColumnWidth(LC["Funds"], 170); sh.setColumnWidth(LC["Next step"], 200); sh.setColumnWidth(LC["Notes"], 240);
+  return sh;
+}
+
+function ensureLeadSheet(ss) {
+  if (ss.getSheetByName("Leads") && ss.getSheetByName("Summary")) return;
+  var leads = leadTab(ss, "Leads");
+  ss.setActiveSheet(leads); ss.moveActiveSheet(1);
+  if (!ss.getSheetByName("Summary")) {
+    var s = ss.insertSheet("Summary");
+    ss.setActiveSheet(s); ss.moveActiveSheet(2);
+    var st = "Leads!G2:G", any = function (vals) { return "SUM(" + vals.map(function (v) { return 'COUNTIF(' + st + ',"' + v + '")'; }).join(",") + ")"; };
+    var booked = any(["Booked", "No-show", "Test drive done", "Sold", "Lost after test drive"]);
+    var showed = any(["Test drive done", "Sold", "Lost after test drive"]);
+    s.getRange(1, 1, 14, 5).setValues([
+      ["AutoDrive Meta car ads test: 14 days, A$350 cap", "", "", "", ""],
+      ["Ad spend so far (A$)", 350, "<- update from Ads Manager", "", ""],
+      ["", "Target", "Actual", "Cost each (A$)", "Rate"],
+      ["Leads", "", "=COUNTA(Leads!C2:C)", '=IFERROR(ROUND($B$2/C4),"")', ""],
+      ["Hot leads (cash or finance approved)", "", '=COUNTIF(Leads!F2:F,"Hot")', "", '=IFERROR(TEXT(C5/C4,"0%")&" of leads","")'],
+      ["Booked test drives", 8, "=" + booked, '=IFERROR(ROUND($B$2/C6),"")', '=IFERROR(TEXT(C6/C4,"0%")&" of leads","")'],
+      ["Showed up", 5, "=" + showed, '=IFERROR(ROUND($B$2/C7),"")', '=IFERROR(TEXT(C7/C6,"0%")&" of booked","")'],
+      ["Sold", 2, '=COUNTIF(' + st + ',"Sold")', '=IFERROR(ROUND($B$2/C8),"")', '=IFERROR(TEXT(C8/C7,"0%")&" of show-ups","")'],
+      ["Not called yet (Status New)", "", '=COUNTIF(' + st + ',"New")', "", ""],
+      ["Average minutes to call (aim 5-10)", "", '=IFERROR(ROUND(AVERAGE(Leads!I2:I)),"")', "", ""],
+      ["A$500 owed (not yet paid)", "", '=COUNTIF(Leads!N2:N,"Owed")*500', "", ""],
+      ["A$500 paid", "", '=COUNTIF(Leads!N2:N,"Paid")*500', "", ""],
+      ["", "", "", "", ""],
+      ["Day 7: if under 4 booked, change the ads or the cars. Do not just raise the spend.", "", "", "", ""]
+    ]);
+    s.getRange("A1").setFontWeight("bold"); s.getRange("A3:E3").setFontWeight("bold");
+    s.setColumnWidth(1, 260); s.setColumnWidth(3, 90);
+  }
+  // Remove the empty placeholder tab made on 20 Dec (headings in row 12, no leads under them).
+  ss.getSheets().forEach(function (sh) {
+    var n = sh.getName();
+    if (n === "Leads" || n === "Summary" || n === "Tests") return;
+    if (sh.getLastRow() <= 12 && String(sh.getRange("A12").getValue()) === "Date applied") ss.deleteSheet(sh);
+  });
+}
+
+// Installed by setupLeadSheet. Changing Status from "New" stamps First call (so Mins to call fills itself);
+// setting "Sold" fills Sale date (today) and A$500 = Owed if they are empty.
+function onLeadEdit(e) {
+  if (!e || !e.range) return;
+  var sh = e.range.getSheet(), name = sh.getName();
+  if (name !== "Leads" && name !== "Tests") return;
+  var r0 = e.range.getRow(), c0 = e.range.getColumn(), rows = e.range.getNumRows(), cols = e.range.getNumColumns();
+  if (LC["Status"] < c0 || LC["Status"] > c0 + cols - 1) return;
+  for (var r = Math.max(2, r0); r < r0 + rows; r++) {
+    var status = String(sh.getRange(r, LC["Status"]).getValue());
+    if (!status) continue;
+    var first = sh.getRange(r, LC["First call"]);
+    if (status !== "New" && !first.getValue()) first.setValue(new Date());
+    if (status === "Sold") {
+      var sd = sh.getRange(r, LC["Sale date"]), fee = sh.getRange(r, LC["A$500"]);
+      if (!sd.getValue()) sd.setValue(new Date());
+      if (!fee.getValue()) fee.setValue("Owed");
+    }
+  }
 }
 
 function underDailyCap(prefix, max) {
