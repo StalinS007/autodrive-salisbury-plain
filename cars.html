@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Used Cars for Sale Salisbury Plain | Photos &amp; Prices | AutoDrive</title>
-<meta name="description" content="Used cars for sale in Salisbury Plain, Adelaide. Photos and prices on every car, each one inspected in our own workshop. Apply for a test drive online." />
+<meta name="description" content="Used cars for sale in Salisbury Plain, Adelaide. Photos and prices on every car, each one inspected in our own workshop. Book a test drive online." />
 <link rel="canonical" href="https://autodrivesalisburyplain.com.au/cars" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://autodrivesalisburyplain.com.au/cars" />
@@ -27,7 +27,7 @@
 -->
 <script>if (/^\/(cars|go)\/[a-z0-9-]+/.test(location.pathname)) document.documentElement.className += " solo";</script>
 <style>/* /go/<slug> = the Meta ads copy of a car page (functions/go/[slug].js, owner 19 Dec 2026): no WhatsApp or call buttons, the buyer applies through the form, which emails Stalin only */
-html.go #sEnq,html.go .more__btns a[href*="wa.me"],html.go .read__biz span:has(a[href*="wa.me"]),html.go .tf-call{display:none!important}</style>
+html.go .more__btns a[href*="wa.me"],html.go .read__biz span:has(a[href*="wa.me"]),html.go .tf-call{display:none!important}</style>
 <style>
   :root{
     --red:#C01418; --red-dk:#930E12; --ink:#0E0E0E; --charcoal:#1C1C1E;
@@ -192,7 +192,7 @@ html.go #sEnq,html.go .more__btns a[href*="wa.me"],html.go .read__biz span:has(a
   .desc__rows dt{font-weight:700; color:var(--ink); font-size:13.5px; line-height:1.55;}
   .desc__rows dd{margin:0; font-size:14.5px; line-height:1.45;}
   /* White strip right to the bottom edge, so nothing shows under the button while it is stuck */
-  .sheet__cta{display:grid; grid-template-columns:1.5fr 1fr; gap:10px; position:sticky; bottom:0; background:#fff; margin:0 -18px calc(-22px - env(safe-area-inset-bottom)); padding:10px 18px calc(12px + env(safe-area-inset-bottom));}
+  .sheet__cta{display:grid; grid-template-columns:1fr; gap:10px; position:sticky; bottom:0; background:#fff; margin:0 -18px calc(-22px - env(safe-area-inset-bottom)); padding:10px 18px calc(12px + env(safe-area-inset-bottom));}
   .sheet__head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px;}
   .share{display:inline-flex; align-items:center; gap:6px; flex:none; background:#fff; border:1px solid var(--g300); border-radius:999px; padding:7px 12px; font-size:13.5px; font-weight:700; color:var(--ink); cursor:pointer;}
   .share:hover{border-color:var(--ink);}
@@ -395,7 +395,7 @@ html.go #sEnq,html.go .more__btns a[href*="wa.me"],html.go .read__biz span:has(a
   body.no-scroll{overflow:hidden;}
 </style>
 <!-- Lead source (where this visitor came from, kept 90 days). Loaded here, before Google Analytics starts, so GA carries it. -->
-<script src="/assets/js/leadsrc.js?v=104"></script>
+<script src="/assets/js/leadsrc.js?v=105"></script>
 <script>/* A Meta ad visitor (landed on /go/<slug> in the last 90 days) gets the form-only layout on every /cars page too, so their enquiry reaches Stalin first */ try { if (window.LEADSRC && LEADSRC.meta()) document.documentElement.classList.add("go"); } catch (e) {}</script>
 <!-- Google Analytics 4 (same property as the rest of the site) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5QT9NZ63W1"></script>
@@ -508,7 +508,7 @@ html.go #sEnq,html.go .more__btns a[href*="wa.me"],html.go .read__biz span:has(a
         </div>
       </div>
       <p class="wel__fine">Takes 30 seconds. We call you to arrange a time.</p>
-      <div class="wel__go"><button class="tf-btn" id="welGo" type="button">Apply for a test drive</button><span class="tf-key">press <b>Enter &crarr;</b></span></div>
+      <div class="wel__go"><button class="tf-btn" id="welGo" type="button">Book a test drive</button><span class="tf-key">press <b>Enter &crarr;</b></span></div>
       <button class="wel__det" id="welDet" type="button">See all photos and full details</button>
     </div>
   </div>
@@ -652,15 +652,15 @@ html.go #sEnq,html.go .more__btns a[href*="wa.me"],html.go .read__biz span:has(a
       </section>
 
       <div class="sheet__cta">
-        <button class="enq" id="sTd" type="button">Apply for a test drive</button>
-        <a class="enq enq--ghost" id="sEnq" href="#"></a>
+        <!-- Owner, 21 Dec 2026: one button, "Book a test drive" (the two-step form). The white WhatsApp "Enquire" beside it is gone. -->
+        <button class="enq" id="sTd" type="button">Book a test drive</button>
       </div>
     </div>
   </div>
 </div>
 
 <!-- Apply for a test drive: one funds question, then name and phone, then "Book a call" (owner 19 Dec 2026). Emailed as a booking. -->
-<div class="tf" id="tf" role="dialog" aria-modal="true" aria-label="Apply for a test drive" hidden>
+<div class="tf" id="tf" role="dialog" aria-modal="true" aria-label="Book a test drive" hidden>
   <div class="tf__bar"><i id="tfBar"></i></div>
   <div class="tf__top">
     <span class="tf__brand" id="tfBrand"></span>
@@ -870,11 +870,6 @@ html.go #sEnq,html.go .more__btns a[href*="wa.me"],html.go .read__biz span:has(a
     $("sPpsr").hidden = !m;
     $("woMore").hidden = true;
     $("woQ").setAttribute("aria-expanded", "false");
-    $("sEnq").href = c.wa;
-    $("sEnq").setAttribute("data-car", c.id);
-    $("sEnq").setAttribute("target", "_blank");
-    $("sEnq").setAttribute("rel", "noopener");
-    $("sEnq").innerHTML = WA_ICON + "Enquire";
     $("sShare").querySelector("span").textContent = "Share";
     updateCount();
   }

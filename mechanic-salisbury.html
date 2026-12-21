@@ -179,7 +179,7 @@
 </script>
 <!-- Ad click capture: saves the Google click ID + a short ref, sent with the booking (owner 9 Dec 2026) -->
 <script src="/assets/js/adclick.js?v=1"></script>
-<script src="/assets/js/leadsrc.js?v=104"></script>  <!-- lead source capture only (owner 14 Dec 2026); bookings here use their own form -->
+<script src="/assets/js/leadsrc.js?v=105"></script>  <!-- lead source capture only (owner 14 Dec 2026); bookings here use their own form -->
 </head>
 <body>
 
@@ -268,7 +268,10 @@
   function opt(c){ return typeof c === "string" ? { v: c, t: c } : c; }
   function make(){ return A.make === "Another make" ? (A.otherMake || "") : A.make; }
 
-  // Calendar: this week to two weeks out. Today is open until 11am; closed Sundays.
+  // Calendar: this week to two weeks out. Today is open until 11am; closed Sundays and South Australian public holidays
+  // (owner, 21 Dec 2026; same list as HOLIDAYS in assets/js/main.js, change both, add 2029 before then).
+  var HOLIDAYS = ["2026-12-25","2026-12-26","2026-12-28","2027-01-01","2027-01-26","2027-03-08","2027-03-26","2027-03-27","2027-03-28","2027-03-29","2027-04-25","2027-06-14","2027-10-04","2027-12-25","2027-12-26","2027-12-27","2027-12-28","2028-01-01","2028-01-03","2028-01-26","2028-03-13","2028-04-14","2028-04-15","2028-04-16","2028-04-17","2028-04-25","2028-06-12","2028-10-02","2028-12-25","2028-12-26"];
+  function isoOf(d){ return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   var DN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
       MFULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   function cal(sel){
@@ -283,7 +286,7 @@
       '</p><div class="tf__cal-g" role="radiogroup" aria-labelledby="tfH">' +
       ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(function(d){ return "<span>" + d + "</span>"; }).join("");
     for (var d = new Date(first); d <= last; d.setDate(d.getDate() + 1)){
-      var diff = Math.round((d - t) / 864e5), open = diff >= from && diff <= to && d.getDay() !== 0;
+      var diff = Math.round((d - t) / 864e5), open = diff >= from && diff <= to && d.getDay() !== 0 && HOLIDAYS.indexOf(isoOf(d)) < 0;
       var v = (diff === 0 ? "Today, " : "") + DN[d.getDay()] + " " + d.getDate() + " " + MN[d.getMonth()], ok = open && sel === v;
       var lab = diff === 0 ? "Today" : (d.getDate() === 1 ? MN[d.getMonth()] : "");
       h += '<button type="button" class="tf__d' + (ok ? " is-on" : "") + '"' + (open ? ' data-v="' + v + '" role="radio" aria-checked="' + ok + '" aria-label="' + v + '"' : " disabled") + ">" +

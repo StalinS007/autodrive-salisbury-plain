@@ -84,6 +84,9 @@
     function el(sel) { return modal.querySelector(sel); }
     function pad(n) { return n < 10 ? "0" + n : "" + n; }
     function isoOf(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+    // South Australian public holidays: not bookable (owner, 21 Dec 2026). From SafeWork SA's list and rules, to the end of 2028.
+    // The same list is in book-service.html (the ads landing page calendar): change both, and add 2029 before then.
+    var HOLIDAYS = ["2026-12-25","2026-12-26","2026-12-28","2027-01-01","2027-01-26","2027-03-08","2027-03-26","2027-03-27","2027-03-28","2027-03-29","2027-04-25","2027-06-14","2027-10-04","2027-12-25","2027-12-26","2027-12-27","2027-12-28","2028-01-01","2028-01-03","2028-01-26","2028-03-13","2028-04-14","2028-04-15","2028-04-16","2028-04-17","2028-04-25","2028-06-12","2028-10-02","2028-12-25","2028-12-26"];
     function fmt(v) { return new Date(v + "T00:00:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long" }); }
     function build() {
       modal = document.createElement("div");
@@ -104,7 +107,7 @@
             "<div><strong>Where to Find Us</strong>6 Lolands Rd, Salisbury Plain SA 5109</div>" +
           "</div>" +
           '<div class="dateask__cal"></div>' +
-          '<p class="dateask__note">Closed Sundays.</p>' +
+          '<p class="dateask__note">Closed Sundays and public holidays.</p>' +
           '<button type="button" class="btn btn--lg btn--block dateask__go" hidden>Continue</button>' +
         "</div>" +
         '<div class="dateask__vehiclewrap" hidden>' +
@@ -244,7 +247,7 @@
       for (var day = 1; day <= total; day++) {
         var dt = new Date(viewY, viewM, day);
         var s = isoOf(dt);
-        var off = dt.getDay() === 0 || dt < today; // Sundays closed, no past dates
+        var off = dt.getDay() === 0 || dt < today || HOLIDAYS.indexOf(s) >= 0; // Sundays and public holidays closed, no past dates
         h += '<button type="button" class="cal__day' + (off ? " is-off" : "") + (s === selISO ? " is-sel" : "") +
              '" data-iso="' + s + '"' + (off ? " disabled" : "") + ">" + day + "</button>";
       }
