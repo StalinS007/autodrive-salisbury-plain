@@ -54,7 +54,7 @@ function stockList(stock, page) {
 // The same tile the page script draws (tileHTML in cars.html), so nothing jumps when the script takes over.
 function tilesHTML(list, page) {
   const icon = (name) => (page.match(new RegExp("var " + name + " = '([^']*)'")) || [])[1] || "";
-  const CAM = icon("CAM_ICON"), WA = icon("WA_ICON");
+  const CAM = icon("CAM_ICON");
   return list.map((c) => {
     const n = c.photos.length + (c.video ? 1 : 0), hero = c.photos[0];
     const meta = [c.km, c.trans].filter(Boolean).join(" · ");
@@ -66,7 +66,7 @@ function tilesHTML(list, page) {
           '<div class="tile__title">' + esc(c.title) + "</div>" +
           '<div class="tile__meta">' + esc(meta) + "<br>Salisbury Plain, SA</div></div>" +
       "</a>" +
-      '<div class="tile__cta"><a class="enq" href="' + esc(c.wa) + '" data-car="' + esc(c.id) + '" target="_blank" rel="noopener">' + WA + "Enquire</a></div>" +
+      '<div class="tile__cta"><button class="enq" type="button" data-td="' + esc(c.id) + '">Book a test drive</button></div>' +
     "</article>";
   }).join("");
 }

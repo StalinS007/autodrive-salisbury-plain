@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Used Cars for Sale Salisbury Plain | Photos &amp; Prices | AutoDrive</title>
-<meta name="description" content="Used cars for sale in Salisbury Plain, Adelaide. Photos and prices on every car, each one inspected in our own workshop. Apply for a test drive online." />
+<meta name="description" content="Used cars for sale in Salisbury Plain, Adelaide. Photos and prices on every car, each one inspected in our own workshop. Book a test drive online." />
 <link rel="canonical" href="https://autodrivesalisburyplain.com.au/cars" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://autodrivesalisburyplain.com.au/cars" />
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <!--
-  CARS FOR SALE — marketplace-style landing page (all stock in a grid, Enquire under each car).
+  CARS FOR SALE — marketplace-style landing page (all stock in a grid, Book a test drive under each car).
   The stock is NOT typed in here: the page reads every <article class="car"> from used-cars.html
   and builds the grid from it. Add, edit or remove a car in used-cars.html and this page follows.
 
@@ -115,6 +115,8 @@
   .tile__cta{padding:10px 12px 12px; margin-top:auto;}
   .enq{display:flex; align-items:center; justify-content:center; gap:7px; width:100%; background:var(--red); color:#fff; text-decoration:none; font-weight:700; font-size:15px; padding:11px 10px; border-radius:10px; border:0; cursor:pointer;}
   .enq:hover{background:var(--red-dk);}
+  /* "Book a test drive" under each tile: one line, even in the two-column phone grid */
+  .tile__cta .enq{white-space:nowrap; font-size:clamp(12px,3.55vw,15px); padding:11px 4px; letter-spacing:-.01em;}
   .enq svg{width:17px; height:17px; flex:none;}
 
   .state{padding:40px 0; text-align:center; color:var(--g500);}
@@ -188,7 +190,7 @@
   .desc__rows dt{font-weight:700; color:var(--ink); font-size:13.5px; line-height:1.55;}
   .desc__rows dd{margin:0; font-size:14.5px; line-height:1.45;}
   /* White strip right to the bottom edge, so nothing shows under the button while it is stuck */
-  .sheet__cta{display:grid; grid-template-columns:1.5fr 1fr; gap:10px; position:sticky; bottom:0; background:#fff; margin:0 -18px calc(-22px - env(safe-area-inset-bottom)); padding:10px 18px calc(12px + env(safe-area-inset-bottom));}
+  .sheet__cta{display:grid; grid-template-columns:1fr; gap:10px; position:sticky; bottom:0; background:#fff; margin:0 -18px calc(-22px - env(safe-area-inset-bottom)); padding:10px 18px calc(12px + env(safe-area-inset-bottom));}
   .sheet__head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px;}
   .share{display:inline-flex; align-items:center; gap:6px; flex:none; background:#fff; border:1px solid var(--g300); border-radius:999px; padding:7px 12px; font-size:13.5px; font-weight:700; color:var(--ink); cursor:pointer;}
   .share:hover{border-color:var(--ink);}
@@ -391,7 +393,7 @@
   body.no-scroll{overflow:hidden;}
 </style>
 <!-- Lead source (where this visitor came from, kept 90 days). Loaded here, before Google Analytics starts, so GA carries it. -->
-<script src="/assets/js/leadsrc.js?v=103"></script>
+<script src="/assets/js/leadsrc.js?v=105"></script>
 <!-- Google Analytics 4 (same property as the rest of the site) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5QT9NZ63W1"></script>
 <script>
@@ -432,7 +434,7 @@
 <section class="intro">
   <div class="wrap">
     <h1>Cars for <span>sale</span></h1>
-    <p>Every car in stock right now, each one inspected in our own workshop in Salisbury Plain, Adelaide. Tap a car for photos, or Enquire to message us.</p>
+    <p>Every car in stock right now, each one inspected in our own workshop in Salisbury Plain, Adelaide. Tap a car for photos, or book a test drive.</p>
     <ul class="intro__trust">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Workshop-inspected</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Mechanic-owned</li>
@@ -503,7 +505,7 @@
         </div>
       </div>
       <p class="wel__fine">Takes 30 seconds. We call you to arrange a time.</p>
-      <div class="wel__go"><button class="tf-btn" id="welGo" type="button">Apply for a test drive</button><span class="tf-key">press <b>Enter &crarr;</b></span></div>
+      <div class="wel__go"><button class="tf-btn" id="welGo" type="button">Book a test drive</button><span class="tf-key">press <b>Enter &crarr;</b></span></div>
       <button class="wel__det" id="welDet" type="button">See all photos and full details</button>
     </div>
   </div>
@@ -647,15 +649,15 @@
       </section>
 
       <div class="sheet__cta">
-        <button class="enq" id="sTd" type="button">Apply for a test drive</button>
-        <a class="enq enq--ghost" id="sEnq" href="#"></a>
+        <!-- Owner, 21 Dec 2026: one button, "Book a test drive" (the two-step form). The white WhatsApp "Enquire" beside it is gone. -->
+        <button class="enq" id="sTd" type="button">Book a test drive</button>
       </div>
     </div>
   </div>
 </div>
 
 <!-- Apply for a test drive: one funds question, then name and phone, then "Book a call" (owner 19 Dec 2026). Emailed as a booking. -->
-<div class="tf" id="tf" role="dialog" aria-modal="true" aria-label="Apply for a test drive" hidden>
+<div class="tf" id="tf" role="dialog" aria-modal="true" aria-label="Book a test drive" hidden>
   <div class="tf__bar"><i id="tfBar"></i></div>
   <div class="tf__top">
     <span class="tf__brand" id="tfBrand"></span>
@@ -770,7 +772,8 @@
           '<div class="tile__title">' + esc(c.title) + '</div>' +
           '<div class="tile__meta">' + esc(meta) + '<br>Salisbury Plain, SA</div></div>' +
       '</a>' +
-      '<div class="tile__cta"><a class="enq" href="' + esc(c.wa) + '" data-car="' + esc(c.id) + '" target="_blank" rel="noopener">' + WA_ICON + 'Enquire</a></div>' +
+      // Owner, 19 Dec 2026: the button under each car in the list is "Book a test drive" and opens the two-step form (funds, then name and phone) for that car. Before: "Enquire", a WhatsApp link.
+      '<div class="tile__cta"><button class="enq" type="button" data-td="' + esc(c.id) + '">Book a test drive</button></div>' +
     '</article>';
   }
 
@@ -862,11 +865,6 @@
     $("sPpsr").hidden = !m;
     $("woMore").hidden = true;
     $("woQ").setAttribute("aria-expanded", "false");
-    $("sEnq").href = c.wa;
-    $("sEnq").setAttribute("data-car", c.id);
-    $("sEnq").setAttribute("target", "_blank");
-    $("sEnq").setAttribute("rel", "noopener");
-    $("sEnq").innerHTML = WA_ICON + "Enquire";
     $("sShare").querySelector("span").textContent = "Share";
     updateCount();
   }
@@ -1038,7 +1036,7 @@
   /* ---- Apply for a test drive: one question per screen (Typeform style), then name and phone, emailed as a booking (no WhatsApp hop) ---- */
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var TFTICK = '<svg class="tf__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
-  var tfOn = false, tfLock = false, tfPushed = false, tfBusy = false, tfCar = null, tfI = 0, tfA = {}, tfSteps = [], tfSeen = {};
+  var tfOn = false, tfLock = false, tfPushed = false, tfBusy = false, tfCar = null, tfI = 0, tfA = {}, tfSteps = [], tfSeen = {}, tfFrom = "";
   // Owner, 19 Dec 2026: ONE qualifying question about funds, then name and phone, then "Book a call".
   // (Before: payment, trade-in, timeframe, write-off history, day, time, then name, phone and email.)
   var TF_FIELDS = [
@@ -1082,6 +1080,7 @@
     var ac = null; try { ac = JSON.parse(localStorage.getItem("ad_click") || "null"); if (!(ac && ac.ref && Date.now() - ac.at < 90 * 864e5)) ac = null; } catch (e) { ac = null; }
     if (ac) src.push(["Ad ref", ac.ref], ["Ad clicked", new Date(ac.at).toLocaleString("en-AU", { timeZone: "Australia/Adelaide" })]);
     if (!src.length) src.push(["Came from", "Unknown"]);
+    src.push(["Form opened from", ({ tile: "Book a test drive button in the car list", listing: "the car's details", welcome: "top of the car's own page", enter: "top of the car's own page (Enter key)", link: "a direct #apply link" })[tfFrom] || tfFrom || "unknown"]);
     return src;
   }
   // Sends the booking and shows "done" only when the script confirms it (its JSON reply is readable from the site).
@@ -1098,7 +1097,7 @@
     }
     function ok(){
       tfBusy = false; tfSent = true;
-      track("generate_lead", { method: "test_drive_form", lead_type: "test_drive", item_id: c.id, item_name: c.title, payment: a.pay, placement: SOLO ? "car_page" : "cars_page" });
+      track("generate_lead", { method: "test_drive_form", lead_type: "test_drive", item_id: c.id, item_name: c.title, payment: a.pay, from: tfFrom, placement: SOLO ? "car_page" : "cars_page" });
       tfShow(tfVis().length - 1);
     }
     try {
@@ -1174,9 +1173,10 @@
     tfBusy = true;
     setTimeout(function(){ tfBusy = false; tfNext(); }, 420);
   }
-  function openTf(from){
-    var c = current;
+  function openTf(from, car){   // car = set when started from a tile in the list (no car is open then)
+    var c = car || current;
     if (!c || tfOn) return;
+    tfFrom = from || "";
     tfCar = c; tfA = {}; tfSeen = {}; tfBusy = false; tfSent = false;
     tfSteps = tfBuild();
     $("tfBrand").textContent = c.title + (c.price ? " · " + c.priceText : "");
@@ -1300,6 +1300,8 @@
       openCar(o.getAttribute("data-open"));
       return;
     }
+    var td = e.target.closest("[data-td]");
+    if (td){ openTf("tile", find(td.getAttribute("data-td"))); return; }
     var a = e.target.closest("a");
     if (!a) return;
     var href = a.getAttribute("href") || "";
