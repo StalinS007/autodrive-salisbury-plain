@@ -1104,6 +1104,8 @@ html.go .more__btns a[href*="wa.me"],html.go .read__biz span:has(a[href*="wa.me"
     function ok(){
       tfBusy = false; tfSent = true;
       track("generate_lead", { method: "test_drive_form", lead_type: "test_drive", meta_ad: isMeta() ? "yes" : "no", item_id: c.id, item_name: c.title, payment: a.pay, from: tfFrom, placement: SOLO ? "car_page" : "cars_page" });
+      // Meta pixel Lead: the pixel is only loaded on the /go/<slug> Meta ads pages (functions/go/[slug].js)
+      try { if (window.fbq) fbq("track", "Lead", { content_name: c.title, content_ids: [c.id], content_type: "vehicle", value: 0, currency: "AUD" }); } catch (e) {}
       tfShow(tfVis().length - 1);
     }
     try {

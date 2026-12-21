@@ -63,8 +63,15 @@ const LP_HOW = `<section class="lp-how" aria-labelledby="lpHowH">
   <p>Independent inspections welcome. Every car is inspected in our own workshop.</p>
 </section>`;
 
+// Meta pixel "AutoDrive car ads website" (dataset 1661445138298372, in Stalin's business Private Client Acquisition,
+// connected to ad account 1388315896628847). Loaded ONLY on these /go/ pages: PageView here, Lead in cars.html when a
+// test drive application goes through.
+const META_PIXEL = "1661445138298372";
+const PIXEL = `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${META_PIXEL}');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=${META_PIXEL}&ev=PageView&noscript=1"/></noscript>`;
+
 function onlyThisCar(html) {
-  html = html.replace(/<\/head>/i, LP_CSS + "\n</head>");
+  html = html.replace(/<\/head>/i, LP_CSS + "\n" + PIXEL + "\n</head>");
   // Logo stays, but is not a link to the main site; dealer details where the links were.
   html = html.replace(/<a class="top__logo" href="\/">([\s\S]*?)<\/a>/, (_, img) =>
     '<span class="top__logo">' + img + '</span><span class="lp-dealer"><b>AutoDrive Salisbury Plain</b>Licensed dealer, MVD 343921</span>');
