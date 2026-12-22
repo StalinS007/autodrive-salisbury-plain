@@ -143,8 +143,8 @@ function thanksPage(ctx) {
   <div class="card">
     <div class="tick" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h1 id="h">${look ? "Thanks for having a look" : "Thank you for your interest"}</h1>
-${later ? `<p class="lead">${look ? "We'll be in touch when you're ready." : "We'll be in touch in the future."}</p>
-    <p class="sub">${look ? "We have your details and will reach out when you're ready to buy." : "We have your details and will reach out for a chat down the track."}</p>` : `<p class="lead">We'll be in touch shortly.</p>
+${later ? `<p class="lead">${look ? "We'll check in with you in a few weeks." : "We'll be in touch in the future."}</p>
+    <p class="sub">${look ? "We have your details and will get in touch in a few weeks to see where you're at." : "We have your details and will reach out for a chat down the track."}</p>` : `<p class="lead">We'll be in touch shortly.</p>
     <p class="sub" id="sub">We have your test drive application and will call you to book a time that suits you.</p>
     <ol>
       <li><div><b>We call you</b><span>We answer your questions about the car and pick a test drive time.</span></div></li>
