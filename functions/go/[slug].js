@@ -50,19 +50,22 @@ html.lp .sheet__head{margin:0 0 2px}
 html.lp .sheet__loc{margin:2px 0 0}
 html.lp .sheet__body .gal{margin:14px -18px 0;border-radius:0}
 html.lp.solo .gal__track,html.lp .gal__track{height:auto;aspect-ratio:4/3}
-.lp-apply{margin:16px 0 22px}
+/* Owner 22 Dec 2026: the Apply button stays on screen the whole time. Under the photos at first, then held
+   just under the black header while they read the details. The bottom sticky button is not used on these pages. */
+.lp-apply{position:sticky;top:64px;z-index:15;background:#fff;margin:0 -18px;padding:14px 18px 10px}
 .lp-apply .enq{font-size:17px;padding:15px 10px}
-.lp-apply p{margin:8px 0 0;color:var(--g500);font-size:13.5px;text-align:center}
+html.lp-stuck .lp-apply{box-shadow:0 6px 12px -8px rgba(0,0,0,.25)}
+.lp-apply__note{margin:0 0 20px;color:var(--g500);font-size:13.5px;text-align:center}
+html.lp .sheet__cta{display:none!important}
 .lp-about{font-size:18px;font-weight:800;margin:0 0 10px}
-html.lp .sheet__cta{transition:transform .2s ease,opacity .2s ease}
-html.lp.lp-applyon .sheet__cta{transform:translateY(110%);opacity:0;pointer-events:none}
-@media(min-width:860px){html.lp .sheet__body .gal{margin:16px -28px 0}html.lp .sheet__body{padding-top:26px}html.lp .sheet__title{font-size:30px}}
+@media(min-width:860px){.lp-apply{margin:0 -28px;padding:16px 28px 12px}html.lp .sheet__body .gal{margin:16px -28px 0}html.lp .sheet__body{padding-top:26px}html.lp .sheet__title{font-size:30px}}
 </style>`;
 
 // Straight under the photos: the one button that starts the application (same form as the rest of the page).
-const LP_APPLY = `<div class="lp-apply" id="lpApply"><button class="enq" type="button" onclick="document.getElementById('welGo').click()">Apply for a test drive</button><p>Takes 30 seconds. We call you to arrange a time.</p></div>
-<script>(function(){var a=document.getElementById("lpApply"),h=document.documentElement;if(!a||!window.IntersectionObserver)return;new IntersectionObserver(function(e){h.classList.toggle("lp-applyon",e[0].isIntersecting);}).observe(a);})();</script>`;
-// While that button is on screen the sticky one at the bottom slides away, so there is never two Apply buttons at once.
+// It is sticky, so it stays just under the header while they scroll through the details (owner 22 Dec 2026).
+const LP_APPLY = `<div class="lp-apply" id="lpApply"><button class="enq" type="button" onclick="document.getElementById('welGo').click()">Apply for a test drive</button></div>
+      <p class="lp-apply__note">Takes 30 seconds. We call you to arrange a time.</p>
+<script>(function(){var a=document.getElementById("lpApply"),h=document.documentElement;window.addEventListener("scroll",function(){h.classList.toggle("lp-stuck",a.getBoundingClientRect().top<=65&&scrollY>200);},{passive:true});})();</script>`;
 
 // Meta pixel "AutoDrive car ads website" (dataset 1661445138298372, in Stalin's business Private Client Acquisition,
 // connected to ad account 1388315896628847). Loaded ONLY on these /go/ pages: PageView here, Lead in cars.html when a
