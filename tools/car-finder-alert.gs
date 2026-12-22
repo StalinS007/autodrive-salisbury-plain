@@ -14,6 +14,12 @@
  * lines (d.ad: "Ad ref", "Ad clicked", "Google click ID" from the ads landing page's click capture) and the
  * page address. Owner: "All this tracking information should be only sent to my email."
  *
+ * Version 14 (2026-12-22, owner): EVERY email to Stalin starts with its SOURCE in brackets, so each lead's origin is
+ * visible in the inbox at a glance: [META ADS], [GOOGLE ADS], [GOOGLE LISTING], [WEBSITE: <how they found us>],
+ * [FIND MY CAR PAGE], plus [PREVIEW TEST] for preview pages. The body opens with a SOURCE banner. Meta ads emails are
+ * split by type: NEW LEAD (Hot/Warm), NOT READY, and WHATSAPP TAP ONLY (no name or number, NOT a lead). The source is
+ * decided here from the page and tracking (a /go/ page or medium meta_ads = Meta ads), not only from the site's label.
+ * Jitty's plain booking emails are unchanged.
  * Version 13 (2026-12-22, owner): /go/ form asks "When are you looking to buy?" (sent as d.buy: This week / Within 2 weeks /
  * Just looking for now). "Just looking for now" is treated like no cash or finance (Not ready tab, future contact).
  * Lead sheet Funds cell shows both answers; Hot = cash or approved finance AND buying this week, otherwise Warm.
@@ -68,6 +74,30 @@ var LABELS = {
   funds: "Funds", timing: "Buying in next couple of months", priority: "Matters most", source: "Lead source"
 };
 
+// v14: one source for every email, decided from the page and the tracking the site sent.
+// d.page = page address; d.src_last = latest arrival (WhatsApp records); d.ad = ad tracking rows (bookings).
+function sourceOf(d) {
+  var last = d.src_last || {}, page = String(d.page || ""), how = String(last.how || "");
+  var ad = Array.isArray(d.ad) ? JSON.stringify(d.ad).toLowerCase() : "";
+  if (!how && Array.isArray(d.ad)) d.ad.forEach(function (r) {   // bookings send the site's label as a "Came from" row
+    if (r && r[0] === "Came from" && !/^not a google ad/i.test(String(r[1]))) how = String(r[1]).replace(/\s*\([^)]*\)\s*$/, "");
+  });
+  var med = String(last.utm_medium || "").toLowerCase();
+  var preview = /pages\.dev/.test(page);
+  var tag, banner;
+  if (d.meta === true || /\/go\//.test(page) || last.go || med === "meta_ads" || /^meta ad/i.test(how) || /meta_ads|"meta ad"/.test(ad)) {
+    tag = "META ADS"; banner = "SOURCE: META ADS (a Facebook or Instagram ad from the AutoDrive car ads campaign)";
+  } else if (last.gclid || last.gbraid || last.wbraid || /^google ad/i.test(how) || /google click id|gclid|"ad ref"/.test(ad)) {
+    tag = "GOOGLE ADS"; banner = "SOURCE: GOOGLE ADS (clicked a Google search or Maps ad)";
+  } else if (/^google listing/i.test(how)) {
+    tag = "GOOGLE LISTING"; banner = "SOURCE: GOOGLE LISTING (the Google Business Profile)";
+  } else {
+    var h = how && how !== "Unknown" ? how : "not known";
+    tag = h === "not known" ? "WEBSITE" : "WEBSITE: " + h.slice(0, 40); banner = "SOURCE: WEBSITE, NOT AN AD (found us via: " + h.slice(0, 80) + ")";
+  }
+  return { tag: (preview ? "[PREVIEW TEST] " : "") + "[" + tag + "] ", banner: banner + (preview ? "\nPREVIEW TEST: sent from the preview site, not a real customer." : ""), meta: tag === "META ADS", preview: preview };
+}
+
 function doPost(e) {
   try {
     var d = JSON.parse((e && e.postData && e.postData.contents) || "{}");
@@ -84,7 +114,7 @@ function doPost(e) {
                   "Not qualified (" + clip(d.reason) + ")";
     var tag = d.outcome === "booked" ? "BOOKED" : d.outcome === "qualified" ? "QUALIFIED" : d.outcome === "contact" ? "NEW LEAD" : "not qualified";
 
-    var lines = ["Outcome: " + outcome, ""];
+    var lines = ["SOURCE: FIND MY CAR PAGE (the done-for-you car finder form)", "", "Outcome: " + outcome, ""];
     Object.keys(LABELS).forEach(function (k) { if (d[k]) lines.push(LABELS[k] + ": " + clip(d[k])); });
     var mobile = clip(d.mobile).replace(/[^\d+]/g, "");
     var wa = "https://wa.me/" + mobile.replace(/^\+/, "").replace(/^0/, "61");
@@ -113,7 +143,7 @@ function doPost(e) {
 
     MailApp.sendEmail({
       to: ALERT_TO,
-      subject: "Find My Car: " + clip(d.name) + " | " + tag +
+      subject: "[FIND MY CAR PAGE] " + tag + ": " + clip(d.name) +
                " | " + clip(d.budget || "no budget") + " | " + clip(d.location || ""),
       body: lines.join("\n"),
       name: "AutoDrive website"
@@ -145,19 +175,25 @@ function booking(d) {
     : "TEST DRIVE: " + clip(d.name, 60) + " | " + clip(d.what, 80) + " | " + clip(d.when, 60);
   // v10: Meta ad leads go to Stalin only; he forwards them to Jitty if he wants to.
   var meta = d.kind === "test_drive" && (d.meta === true || /\/go\//.test(String(d.page || "")));
-  if (meta) subject = "META AD " + subject;
+  var plain = subject;   // v14: Jitty's copy keeps the plain subject
+  var src = sourceOf({ page: d.page, ad: d.ad, meta: meta });
+  if (meta) {   // v14: Meta ads leads say NEW LEAD, the heat and the car up front
+    var hot = /cash|approved/i.test(String(d.when || "")) && (!d.buy || /this week/i.test(String(d.buy)));
+    subject = "NEW LEAD, " + (hot ? "HOT" : "WARM") + ": test drive application | " + clip(d.name, 60) + " | " + clip(d.what, 80);
+  }
   // v12: no cash or finance yet -> future contact only, own tab in the lead sheet.
   var look = /^Just looking/i.test(String(d.buy || ""));   // v13
   var later = meta && (d.future === true || look || /^No cash or finance/i.test(String(d.when || "")));
   if (later) {
-    subject = "META AD NOT READY (future contact only): " + clip(d.name, 60) + " | " + clip(d.what, 80);
+    subject = "NOT READY (future contact only, not a lead yet): " + clip(d.name, 60) + " | " + clip(d.what, 80);
     mine.unshift((look ? "NOT READY YET: just looking for now. They were told we will check in with them in a few weeks (Next step date in the sheet)." : "NOT SUITABLE YET: no cash or finance. They are happy for us to contact them in the future."),
                  "Logged in the 'Not ready' tab of the lead sheet, not in Leads.", "");
   }
   // v9: a booking sent from a preview page (pages.dev) goes to Stalin only, marked [PREVIEW]; Jitty never gets tests.
-  var preview = /pages\.dev/.test(String(d.page || ""));
-  if (preview) subject = "[PREVIEW] " + subject;
-  var mail = { to: BOOKING_TO, subject: subject, body: lines.join("\n"), name: "AutoDrive website" };
+  var preview = src.preview;
+  subject = src.tag + subject;
+  mine.unshift(src.banner, "");
+  var mail = { to: BOOKING_TO, subject: plain, body: lines.join("\n"), name: "AutoDrive website" };
   var email = clip(d.email, 120).trim();
   if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) mail.replyTo = email;   // Reply goes straight to the customer
   // v11: Meta ad leads are also logged in Stalin's lead sheet. A sheet problem never stops the email.
@@ -190,7 +226,11 @@ function waBooking(d) {
   var at = clip(last.when || "", 40);
   // Owner 19 Dec 2026: two "bookings" in 3 days never arrived. The site only knows they reached
   // WhatsApp with the message ready, NOT that they pressed Send. Say so first, loudly.
+  var S = sourceOf(d);   // v14
   var lines = [
+    S.banner,
+    S.meta ? "NOT A LEAD: no name or number. They tapped a WhatsApp link on an ad page instead of applying. Automated checks by Meta can also set this off." : "",
+    "",
     "NOT CONFIRMED: they reached WhatsApp with their message ready" + (at ? " at " + at : "") + ".",
     "The website cannot see if they pressed Send. If no new chat shows in WhatsApp Business",
     "from about that time, they did NOT send it and we have no way to contact them.",
@@ -207,10 +247,11 @@ function waBooking(d) {
     "",
     "(Only you get this email. Nothing was added to their WhatsApp message.)"
   ];
-  var preview = /pages\.dev/.test(String(d.page || "")) ? "[PREVIEW] " : "";
+  var page = String(d.page || ""), gocar = (page.match(/\/go\/([a-z0-9-]+)/) || [])[1];
+  var car = d.car || (gocar && gocar !== "thanks" ? gocar + " ad page" : "") || "no car given";
   MailApp.sendEmail({ to: OWNER_TO, name: "AutoDrive website",
-    subject: preview + "REACHED WHATSAPP, NOT CONFIRMED SENT: " + how + " | " + clip(CTX[d.ctx] || d.ctx, 40) + " | " + clip(d.car || "no car given", 60),
-    body: lines.join("\n") });
+    subject: S.tag + (S.meta ? "WHATSAPP TAP ONLY, NOT A LEAD (unconfirmed): " : "WHATSAPP TAP, NOT CONFIRMED SENT: ") + clip(CTX[d.ctx] || d.ctx, 40) + " | " + clip(car, 60),
+    body: lines.filter(function (l, i, a) { return l !== "" || a[i - 1] !== ""; }).join("\n") });
   return out({ ok: true });
 }
 
