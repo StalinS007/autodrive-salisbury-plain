@@ -9,7 +9,7 @@
 //     who's trying to buy that specific car"): <html class="go lp"> hides the other cars, the "All cars" and
 //     "Main site" links, the share button and the "Can't see the one you want?" box; the logo and footer do
 //     not link out. Page order (owner 22 Dec 2026): car name and price, the photos as a swipe slide, "Apply for a
-//     test drive", a short "How it works", then the car's description. The dark welcome block is hidden here.
+//     test drive", then the car's description ("How it works" removed, owner 22 Dec 2026). The dark welcome block is hidden here.
 //     A sold or unknown car keeps the normal "no longer listed" page with the other cars (no lp class);
 //   - leadsrc.js sees the /go/ path, labels the visitor "Meta ad" and remembers it for 90 days, and cars.html
 //     sends the test drive application with meta: true -> the alert script emails it to STALIN ONLY
@@ -42,22 +42,15 @@ html.lp .top .wrap{justify-content:space-between}
 .lp-dealer b{display:block;color:#fff;font-size:13.5px}
 html.lp .sheet__cta{grid-template-columns:1fr}
 html.lp main.wrap{padding-bottom:28px}
-.lp-how{background:var(--bg);border-radius:12px;padding:18px 16px;margin:18px 0 20px}
-.lp-how h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.3px;font-size:22px;line-height:1.05;margin:0 0 14px}
-.lp-how ol{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:s}
-.lp-how li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;counter-increment:s}
-.lp-how li:before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:16px}
-.lp-how li b{display:block;font-size:16px}
-.lp-how li span{color:var(--g700);font-size:15px;line-height:1.4}
 /* Owner 22 Dec 2026: the page reads top to bottom as 1 the car (name, price), 2 the photos as a swipe slide,
-   3 Apply for a test drive, 4 how it works, 5 the car's description. The dark welcome block is not used here. */
+   3 Apply for a test drive, 4 the car's description (no "How it works"). The dark welcome block is not used here. */
 html.lp .wel{display:none!important}
 html.lp .sheet__title{font-size:26px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
 html.lp .sheet__head{margin:0 0 2px}
 html.lp .sheet__loc{margin:2px 0 0}
 html.lp .sheet__body .gal{margin:14px -18px 0;border-radius:0}
 html.lp.solo .gal__track,html.lp .gal__track{height:auto;aspect-ratio:4/3}
-.lp-apply{margin:16px 0 0}
+.lp-apply{margin:16px 0 22px}
 .lp-apply .enq{font-size:17px;padding:15px 10px}
 .lp-apply p{margin:8px 0 0;color:var(--g500);font-size:13.5px;text-align:center}
 .lp-about{font-size:18px;font-weight:800;margin:0 0 10px}
@@ -65,15 +58,6 @@ html.lp .sheet__cta{transition:transform .2s ease,opacity .2s ease}
 html.lp.lp-applyon .sheet__cta{transform:translateY(110%);opacity:0;pointer-events:none}
 @media(min-width:860px){html.lp .sheet__body .gal{margin:16px -28px 0}html.lp .sheet__body{padding-top:26px}html.lp .sheet__title{font-size:30px}}
 </style>`;
-
-const LP_HOW = `<section class="lp-how" aria-labelledby="lpHowH">
-  <h2 id="lpHowH">How it works</h2>
-  <ol>
-    <li><div><b>Apply in 30 seconds</b><span>Tell us how you plan to pay, then your name and mobile.</span></div></li>
-    <li><div><b>We call you</b><span>We answer your questions about this car and pick a time that suits you.</span></div></li>
-    <li><div><b>Test drive it</b><span>At our workshop, 6 Lolands Rd, Salisbury Plain. Bring your driver's licence. Independent inspections welcome.</span></div></li>
-  </ol>
-</section>`;
 
 // Straight under the photos: the one button that starts the application (same form as the rest of the page).
 const LP_APPLY = `<div class="lp-apply" id="lpApply"><button class="enq" type="button" onclick="document.getElementById('welGo').click()">Apply for a test drive</button><p>Takes 30 seconds. We call you to arrange a time.</p></div>
@@ -94,7 +78,7 @@ function onlyThisCar(html) {
     '<span class="top__logo">' + img + '</span><span class="lp-dealer"><b>AutoDrive Salisbury Plain</b>Licensed dealer, MVD 343921</span>');
   // Footer keeps the address and hours, drops the website link.
   html = html.replace(/\s*<span><a href="\/">autodrivesalisburyplain\.com\.au<\/a><\/span>/, "");
-  // Page order (owner 22 Dec 2026): car name and price, photo slide, Apply, how it works, then the description.
+  // Page order (owner 22 Dec 2026): car name and price, photo slide, Apply, then the description.
   // The listing's gallery moves from the top of the panel to under the name; nothing else changes (same ids, same script).
   const gal = html.match(/\n    <div class="gal">[\s\S]*?\n    <\/div>(?=\n    <div class="sheet__body">)/);
   if (gal) {
@@ -105,7 +89,7 @@ function onlyThisCar(html) {
       html = html.replace(t[0], "");
       html = html.replace(/<div class="sheet__head">/, t[0].trim() + '\n      <div class="sheet__head">');
     }
-    html = html.replace(/(<p class="sheet__loc">[^<]*<\/p>)/, "$1" + gal[0] + "\n      " + LP_APPLY + "\n      " + LP_HOW + '\n      <h3 class="lp-about">About this car</h3>');
+    html = html.replace(/(<p class="sheet__loc">[^<]*<\/p>)/, "$1" + gal[0] + "\n      " + LP_APPLY + '\n      <h3 class="lp-about">About this car</h3>');
   }
   html = html.replace(/(<button class="enq" id="sTd" type="button">)Book a test drive(<\/button>)/, "$1Apply for a test drive$2");
   return html;
