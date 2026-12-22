@@ -19,6 +19,7 @@ export async function onRequest(ctx) {
   const slug = String(ctx.params.slug || "").toLowerCase().replace(/\.html$/, "");
   if (!/^[a-z0-9-]{1,40}$/.test(slug)) return Response.redirect(new URL("/cars", ctx.request.url).href, 302);
   if (ctx.params.slug !== slug) return Response.redirect(new URL("/go/" + slug + new URL(ctx.request.url).search, ctx.request.url).href, 301);
+  if (slug === "thanks") return thanksPage(ctx);
   const res = await carPage(ctx);
   if (res.status >= 300 && res.status < 400) return res;   // the car page could not be built: same fallback as /cars/<slug>
   let html = await res.text();
@@ -80,4 +81,91 @@ function onlyThisCar(html) {
   // "How it works" between the top of the page and the full details.
   html = html.replace(/(<div class="solo-only" id="solo">)/, LP_HOW + "\n  $1");
   return html;
+}
+
+// /go/thanks : the thank-you page a Meta ad visitor lands on after the test drive application goes through
+// (owner 2026-12-22: "Thank you for your interest, we'll be in touch shortly"). cars.html sends them here from a
+// /go/<slug> page once the alert script confirms the application (the pixel Lead fires there, before the move).
+// ?car=<slug> only: the first name, car and mobile come from sessionStorage (never in the URL). Pixel PageView only,
+// no Lead here, so a refresh cannot count a second lead. Nothing links away from the car.
+function thanksPage(ctx) {
+  const car = String(new URL(ctx.request.url).searchParams.get("car") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
+  const back = car ? "/go/" + car : "";
+  const html = `<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Thank you | AutoDrive Salisbury Plain</title>
+<link rel="icon" href="/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{--red:#C01418;--ink:#0E0E0E;--g700:#3F3F46;--g500:#6B7280;--bg:#F7F7F8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5}
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px}
+  .top{background:var(--ink)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px;max-width:1180px}
+  .top img{height:46px;width:auto;display:block}
+  .dealer{color:#a1a1aa;font-size:12.5px;font-weight:600;text-align:right;line-height:1.3}
+  .dealer b{display:block;color:#fff;font-size:13.5px}
+  main{padding:28px 0 36px}
+  .card{background:#fff;border-radius:14px;padding:28px 20px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);text-align:center}
+  .tick{width:64px;height:64px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin:0 auto 16px}
+  h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.3px;font-size:30px;line-height:1.05;margin:0 0 10px}
+  .lead{font-size:18px;font-weight:600;margin:0 0 6px}
+  .sub{color:var(--g700);margin:0}
+  ol{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px;text-align:left;counter-reset:s}
+  li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;counter-increment:s}
+  li:before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800}
+  li b{display:block}
+  li span{color:var(--g700);font-size:15px;line-height:1.4}
+  .back{display:inline-block;margin-top:24px;color:var(--ink);font-weight:700;text-decoration:underline}
+  .foot{color:var(--g500);font-size:13.5px;text-align:center;padding:0 0 32px}
+  .foot strong{display:block;color:var(--ink)}
+</style>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${META_PIXEL}');fbq('track','PageView');</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="/images/logo-dark.png" alt="AutoDrive Salisbury Plain" width="46" height="46" onerror="this.onerror=null;this.src='/images/logo-autodrive.png'">
+  <span class="dealer"><b>AutoDrive Salisbury Plain</b>Licensed dealer, MVD 343921</span>
+</div></header>
+<main class="wrap">
+  <div class="card">
+    <div class="tick" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 id="h">Thank you for your interest</h1>
+    <p class="lead">We'll be in touch shortly.</p>
+    <p class="sub" id="sub">We have your test drive application and will call you to book a time that suits you.</p>
+    <ol>
+      <li><div><b>We call you</b><span>We answer your questions about the car and pick a test drive time.</span></div></li>
+      <li><div><b>Test drive it</b><span>At our workshop, 6 Lolands Rd, Salisbury Plain. Bring your driver's licence.</span></div></li>
+    </ol>
+    ${back ? `<a class="back" href="${back}">Back to the car</a>` : ""}
+  </div>
+</main>
+<footer class="foot"><div class="wrap">
+  <strong>AutoDrive Salisbury Plain</strong>
+  6 Lolands Rd, Salisbury Plain SA 5109<br>Mon to Fri 9:30am to 5:30pm &middot; Sat 9:30am to 3:30pm &middot; Sun closed
+</div></footer>
+<script>
+try {
+  var t = JSON.parse(sessionStorage.getItem("go_thanks") || "null");
+  if (t) {
+    var esc = function(s){ return String(s || "").replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    if (t.name) document.getElementById("h").textContent = "Thank you, " + t.name;
+    if (t.car || t.phone) document.getElementById("sub").innerHTML = "We have your test drive application" + (t.car ? " for the <b>" + esc(t.car) + "</b>" : "") +
+      ". We will call you" + (t.phone ? " on <b>" + esc(t.phone) + "</b>" : "") + " to book a time that suits you.";
+  }
+} catch (e) {}
+</script>
+</body>
+</html>`;
+  return new Response(ctx.request.method === "HEAD" ? null : html, {
+    status: 200,
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" }
+  });
 }
