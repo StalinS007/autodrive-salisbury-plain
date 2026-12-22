@@ -1123,10 +1123,12 @@ html.go .more__btns a[href*="wa.me"],html.go .read__biz span:has(a[href*="wa.me"
       track("generate_lead", { method: "test_drive_form", lead_type: "test_drive", meta_ad: isMeta() ? "yes" : "no", item_id: c.id, item_name: c.title, payment: a.pay, buying: a.buy || "", from: tfFrom, placement: SOLO ? "car_page" : "cars_page" });
       // Meta pixel Lead: the pixel is only loaded on the /go/<slug> Meta ads pages (functions/go/[slug].js)
       if (!later) try { if (window.fbq) fbq("track", "Lead", { content_name: c.title, content_ids: [c.id], content_type: "vehicle", value: 0, currency: "AUD" }); } catch (e) {}
-      tfShow(tfVis().length - 1);
-      // Meta ads one-car page (/go/<slug>): after the Lead, move to the /go/thanks thank-you page (owner 2026-12-22).
+      // Meta ads one-car page (/go/<slug>): after the Lead, go straight to the /go/thanks thank-you page (owner 2026-12-22:
+      // no summary screen in between, that is the Cars for Sale sequence). The button keeps saying "Booking..." meanwhile.
       // Name, car and mobile go by sessionStorage, never in the URL. The short wait lets the pixel and GA hits leave first.
-      if (/^\/go\//.test(location.pathname) && document.documentElement.classList.contains("lp")) {
+      var goLp = /^\/go\//.test(location.pathname) && document.documentElement.classList.contains("lp");
+      if (!goLp) tfShow(tfVis().length - 1);
+      if (goLp) {
         try { sessionStorage.setItem("go_thanks", JSON.stringify({ name: a.name.split(" ")[0], car: c.title, phone: a.phone })); } catch (e) {}
         setTimeout(function(){ location.href = "/go/thanks?car=" + encodeURIComponent(c.id) + (later ? (tfLook() ? "&r=look" : "&r=later") : ""); }, 900);
       }
