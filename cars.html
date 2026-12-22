@@ -1057,11 +1057,20 @@ html.go .more__btns a[href*="wa.me"],html.go .read__biz span:has(a[href*="wa.me"
     tfA.name = v.name; tfA.phone = v.phone; tfA.contact = "1";
     return "";
   }
+  // Meta ads one-car page (/go/<slug>, functions/go/[slug].js). Only there: a 4th payment answer for people with no
+  // cash or finance (Stalin 2026-12-22: "if they have neither ... turn them off"), told politely they may not be
+  // suitable yet; they can leave details for a future chat. Not a Meta Lead, own "Not ready" tab in Stalin's sheet.
+  var GO_LP = /^\/go\//.test(location.pathname) && document.documentElement.classList.contains("lp");
+  var TF_NONE = "No cash or finance yet";
+  function tfLater(){ return GO_LP && tfA.pay === TF_NONE; }
   function tfBuild(){
+    var pay = ["Cash, funds ready", "Finance, already approved", "Finance, still to arrange"];
+    if (GO_LP) pay.push(TF_NONE);
     return [
-      // Every answer moves them towards a decision: no "not sure" or "just looking" options (owner, 25 Nov 2026).
-      { k: "pay", q: "How will you pay for the car?", ch: ["Cash, funds ready", "Finance, already approved", "Finance, still to arrange"] },
-      { k: "contact", q: "Who should we call?", help: "We will call you to arrange your test drive.", contact: true, go: "Book a call" },
+      // Every answer moves them towards a decision: no "not sure" or "just looking" options on the main site (owner, 25 Nov 2026).
+      { k: "pay", q: "How will you pay for the car?", ch: pay },
+      { k: "contact", q: "Who should we call?", help: "We will call you to arrange your test drive.", contact: true, go: "Book a call", when: function(){ return !tfLater(); } },
+      { k: "contact", q: "Sorry, you might not be suitable at this stage.", help: "If you're happy for us to reach out for a chat in the future, leave your details below.", contact: true, go: "Keep in touch", when: tfLater },
       { k: "end", end: true }
     ];
   }
@@ -1103,21 +1112,23 @@ html.go .more__btns a[href*="wa.me"],html.go .read__biz span:has(a[href*="wa.me"
     }
     function ok(){
       tfBusy = false; tfSent = true;
+      var later = tfLater();
+      if (later) track("not_ready_contact", { item_id: c.id, item_name: c.title, placement: "car_page" }); else
       track("generate_lead", { method: "test_drive_form", lead_type: "test_drive", meta_ad: isMeta() ? "yes" : "no", item_id: c.id, item_name: c.title, payment: a.pay, from: tfFrom, placement: SOLO ? "car_page" : "cars_page" });
       // Meta pixel Lead: the pixel is only loaded on the /go/<slug> Meta ads pages (functions/go/[slug].js)
-      try { if (window.fbq) fbq("track", "Lead", { content_name: c.title, content_ids: [c.id], content_type: "vehicle", value: 0, currency: "AUD" }); } catch (e) {}
+      if (!later) try { if (window.fbq) fbq("track", "Lead", { content_name: c.title, content_ids: [c.id], content_type: "vehicle", value: 0, currency: "AUD" }); } catch (e) {}
       tfShow(tfVis().length - 1);
       // Meta ads one-car page (/go/<slug>): after the Lead, move to the /go/thanks thank-you page (owner 2026-12-22).
       // Name, car and mobile go by sessionStorage, never in the URL. The short wait lets the pixel and GA hits leave first.
       if (/^\/go\//.test(location.pathname) && document.documentElement.classList.contains("lp")) {
         try { sessionStorage.setItem("go_thanks", JSON.stringify({ name: a.name.split(" ")[0], car: c.title, phone: a.phone })); } catch (e) {}
-        setTimeout(function(){ location.href = "/go/thanks?car=" + encodeURIComponent(c.id); }, 900);
+        setTimeout(function(){ location.href = "/go/thanks?car=" + encodeURIComponent(c.id) + (later ? "&r=later" : ""); }, 900);
       }
     }
     try {
       fetch(ALERT_URL, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ token: ALERT_TOKEN, kind: "test_drive", name: a.name, phone: a.phone, email: "",
-          what: c.title + (c.price ? ", " + c.priceText : ""), when: a.pay, rows: tfRows(), ad: tfSrc(), meta: isMeta(),
+          what: c.title + (c.price ? ", " + c.priceText : ""), when: a.pay, rows: tfRows(), ad: tfSrc(), meta: isMeta(), future: tfLater(),
           page: location.origin + (isMeta() && /^\/go\//.test(location.pathname) ? "/go/" : "/cars/") + c.id }) })
         .then(function(r){ return r.json(); })
         .then(function(j){ if (j && j.ok) ok(); else fail((j && j.error) || "refused"); }, function(){ fail("network"); });
@@ -1130,6 +1141,7 @@ html.go .more__btns a[href*="wa.me"],html.go .read__biz span:has(a[href*="wa.me"
     $("tfBar").style.width = Math.round(100 * tfI / last) + "%";
     if (s.end){
       $("tfBar").style.width = "100%";
+      if (tfLater()) h = '<h2 class="tf__h" id="tfH">Thank you, ' + esc(a.name.split(" ")[0]) + '.</h2><p class="tf__help">We have your details and will reach out in the future.</p>'; else
       h = '<h2 class="tf__h" id="tfH">Thank you, ' + esc(a.name.split(" ")[0]) + '. Your call is booked.</h2>' +
         '<p class="tf__help">We will call you on ' + esc(a.phone) + ' to arrange your test drive.</p>' +
         '<ul class="tf__sum">' + tfRows().map(function(r){ return "<li><b>" + r[0] + ":</b> " + esc(r[1]) + "</li>"; }).join("") + "</ul>" +

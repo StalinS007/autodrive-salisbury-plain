@@ -14,6 +14,10 @@
  * lines (d.ad: "Ad ref", "Ad clicked", "Google click ID" from the ads landing page's click capture) and the
  * page address. Owner: "All this tracking information should be only sent to my email."
  *
+ * Version 12 (2026-12-22, owner): Meta ad visitors with NO cash or finance ("No cash or finance yet" on the /go/ form,
+ * sent with future: true) are told politely they may not be suitable at this stage and can leave details for a future chat.
+ * Those go to their own "Not ready" tab (Interest Cold, Status "Future contact"), never into Leads, and the email to Stalin
+ * says META AD NOT READY. Owner: "create a batch in the CRM dedicated to these unqualified people".
  * Version 11 (2026-12-20, owner): Meta ad LEAD SHEET (a small CRM). Every Meta ad test drive is also written as a row
  * in Stalin's Google Sheet (LEADS_SHEET_ID): received, car, name, phone, funds, interest (Hot = cash or finance approved),
  * status, first call time (stamped automatically when Status leaves "New"), minutes to call, and so on. Preview tests go
@@ -138,6 +142,13 @@ function booking(d) {
   // v10: Meta ad leads go to Stalin only; he forwards them to Jitty if he wants to.
   var meta = d.kind === "test_drive" && (d.meta === true || /\/go\//.test(String(d.page || "")));
   if (meta) subject = "META AD " + subject;
+  // v12: no cash or finance yet -> future contact only, own tab in the lead sheet.
+  var later = meta && (d.future === true || /^No cash or finance/i.test(String(d.when || "")));
+  if (later) {
+    subject = "META AD NOT READY (future contact only): " + clip(d.name, 60) + " | " + clip(d.what, 80);
+    mine.unshift("NOT SUITABLE YET: no cash or finance. They are happy for us to contact them in the future.",
+                 "Logged in the 'Not ready' tab of the lead sheet, not in Leads.", "");
+  }
   // v9: a booking sent from a preview page (pages.dev) goes to Stalin only, marked [PREVIEW]; Jitty never gets tests.
   var preview = /pages\.dev/.test(String(d.page || ""));
   if (preview) subject = "[PREVIEW] " + subject;
@@ -227,7 +238,8 @@ function logMetaLead(d, preview) {
   try {
     var ss = SpreadsheetApp.openById(LEADS_SHEET_ID);
     ensureLeadSheet(ss);
-    var sh = leadTab(ss, preview ? "Tests" : "Leads");
+    var later = d.future === true || /^No cash or finance/i.test(String(d.when || ""));   // v12
+    var sh = leadTab(ss, preview ? "Tests" : later ? "Not ready" : "Leads");
     var clip = function (v, n) { return String(v == null ? "" : v).replace(/[\r\n]+/g, " ").slice(0, n || 200); };
     var ad = Array.isArray(d.ad) ? d.ad : [], find = function (k) {
       for (var i = 0; i < ad.length; i++) if (ad[i] && ad[i][0] === k) return String(ad[i][1] || "");
@@ -243,10 +255,10 @@ function logMetaLead(d, preview) {
     row[LC["Name"] - 1] = clip(d.name, 80);
     row[LC["Phone"] - 1] = clip(d.phone, 30).replace(/[^\d+ ]/g, "");
     row[LC["Funds"] - 1] = funds;
-    row[LC["Interest"] - 1] = hot ? "Hot" : "Warm";
-    row[LC["Status"] - 1] = "New";
+    row[LC["Interest"] - 1] = later ? "Cold" : hot ? "Hot" : "Warm";
+    row[LC["Status"] - 1] = later ? "Future contact" : "New";
     row[LC["Mins to call"] - 1] = '=IF(H' + r + '="","",ROUND((H' + r + '-A' + r + ')*1440))';
-    row[LC["Notes"] - 1] = preview ? "PREVIEW TEST" : "";
+    row[LC["Notes"] - 1] = (preview ? "PREVIEW TEST. " : "") + (later ? "Not suitable yet (no cash or finance). OK to contact in future." : "");
     row[LC["Ad"] - 1] = clip(content, 60);
     for (var i = 0; i < LEAD_COLS.length; i++) if (row[i] === undefined) row[i] = "";
     sh.getRange(r, 1, 1, row.length).setValues([row]);
@@ -330,7 +342,7 @@ function ensureLeadSheet(ss) {
   // Remove the empty placeholder tab made on 20 Dec (headings in row 12, no leads under them).
   ss.getSheets().forEach(function (sh) {
     var n = sh.getName();
-    if (n === "Leads" || n === "Summary" || n === "Tests") return;
+    if (n === "Leads" || n === "Summary" || n === "Tests" || n === "Not ready") return;
     if (sh.getLastRow() <= 12 && String(sh.getRange("A12").getValue()) === "Date applied") ss.deleteSheet(sh);
   });
 }
