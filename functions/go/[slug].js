@@ -61,6 +61,8 @@ html.lp.solo .gal__track,html.lp .gal__track{height:auto;aspect-ratio:4/3}
 .lp-apply .enq{font-size:17px;padding:15px 10px}
 .lp-apply p{margin:8px 0 0;color:var(--g500);font-size:13.5px;text-align:center}
 .lp-about{font-size:18px;font-weight:800;margin:0 0 10px}
+html.lp .sheet__cta{transition:transform .2s ease,opacity .2s ease}
+html.lp.lp-applyon .sheet__cta{transform:translateY(110%);opacity:0;pointer-events:none}
 @media(min-width:860px){html.lp .sheet__body .gal{margin:16px -28px 0}html.lp .sheet__body{padding-top:26px}html.lp .sheet__title{font-size:30px}}
 </style>`;
 
@@ -74,7 +76,9 @@ const LP_HOW = `<section class="lp-how" aria-labelledby="lpHowH">
 </section>`;
 
 // Straight under the photos: the one button that starts the application (same form as the rest of the page).
-const LP_APPLY = `<div class="lp-apply"><button class="enq" type="button" onclick="document.getElementById('welGo').click()">Apply for a test drive</button><p>Takes 30 seconds. We call you to arrange a time.</p></div>`;
+const LP_APPLY = `<div class="lp-apply" id="lpApply"><button class="enq" type="button" onclick="document.getElementById('welGo').click()">Apply for a test drive</button><p>Takes 30 seconds. We call you to arrange a time.</p></div>
+<script>(function(){var a=document.getElementById("lpApply"),h=document.documentElement;if(!a||!window.IntersectionObserver)return;new IntersectionObserver(function(e){h.classList.toggle("lp-applyon",e[0].isIntersecting);}).observe(a);})();</script>`;
+// While that button is on screen the sticky one at the bottom slides away, so there is never two Apply buttons at once.
 
 // Meta pixel "AutoDrive car ads website" (dataset 1661445138298372, in Stalin's business Private Client Acquisition,
 // connected to ad account 1388315896628847). Loaded ONLY on these /go/ pages: PageView here, Lead in cars.html when a
@@ -95,8 +99,12 @@ function onlyThisCar(html) {
   const gal = html.match(/\n    <div class="gal">[\s\S]*?\n    <\/div>(?=\n    <div class="sheet__body">)/);
   if (gal) {
     html = html.replace(gal[0], "");
-    html = html.replace(/(\s*)<h2 class="sheet__title" id="sTitle"><\/h2>/, "");
-    html = html.replace(/<div class="sheet__head">/, '<h2 class="sheet__title" id="sTitle"></h2>\n      <div class="sheet__head">');
+    // The car page function fills the title in on the server, so move it whole (one #sTitle only).
+    const t = html.match(/\s*<h2 class="sheet__title" id="sTitle">[\s\S]*?<\/h2>/);
+    if (t) {
+      html = html.replace(t[0], "");
+      html = html.replace(/<div class="sheet__head">/, t[0].trim() + '\n      <div class="sheet__head">');
+    }
     html = html.replace(/(<p class="sheet__loc">[^<]*<\/p>)/, "$1" + gal[0] + "\n      " + LP_APPLY + "\n      " + LP_HOW + '\n      <h3 class="lp-about">About this car</h3>');
   }
   html = html.replace(/(<button class="enq" id="sTd" type="button">)Book a test drive(<\/button>)/, "$1Apply for a test drive$2");
