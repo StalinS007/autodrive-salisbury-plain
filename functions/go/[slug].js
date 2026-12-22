@@ -86,14 +86,16 @@ function onlyThisCar(html) {
 // /go/thanks : the thank-you page a Meta ad visitor lands on after the test drive application goes through
 // (owner 2026-12-22: "Thank you for your interest, we'll be in touch shortly"). cars.html sends them here from a
 // /go/<slug> page once the alert script confirms the application (the pixel Lead fires there, before the move).
-// ?car=<slug> (+ r=later for "no cash or finance yet": they still land here, so the ads exclusion audience
+// ?car=<slug> (+ r=later for "no cash or finance yet", r=look for "just looking for now": they still land here, so the ads exclusion audience
 // "URL contains /go/thanks" covers them too) only: the first name, car and mobile come from sessionStorage (never in the URL). Pixel PageView only,
 // no Lead here, so a refresh cannot count a second lead. Nothing links away from the car.
 function thanksPage(ctx) {
   const car = String(new URL(ctx.request.url).searchParams.get("car") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
   const back = car ? "/go/" + car : "";
   // r=later: no cash or finance yet (cars.html), details kept for a future chat; no test drive steps.
-  const later = new URL(ctx.request.url).searchParams.get("r") === "later";
+  // r=look: "Just looking for now" on the buying-time question (owner 2026-12-22), same not-ready path.
+  const r = new URL(ctx.request.url).searchParams.get("r");
+  const look = r === "look", later = r === "later" || look;
   const html = `<!doctype html>
 <html lang="en-AU">
 <head>
@@ -140,9 +142,9 @@ function thanksPage(ctx) {
 <main class="wrap">
   <div class="card">
     <div class="tick" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <h1 id="h">Thank you for your interest</h1>
-${later ? `<p class="lead">We'll be in touch in the future.</p>
-    <p class="sub">We have your details and will reach out for a chat down the track.</p>` : `<p class="lead">We'll be in touch shortly.</p>
+    <h1 id="h">${look ? "Thanks for having a look" : "Thank you for your interest"}</h1>
+${later ? `<p class="lead">${look ? "We'll be in touch when you're ready." : "We'll be in touch in the future."}</p>
+    <p class="sub">${look ? "We have your details and will reach out when you're ready to buy." : "We have your details and will reach out for a chat down the track."}</p>` : `<p class="lead">We'll be in touch shortly.</p>
     <p class="sub" id="sub">We have your test drive application and will call you to book a time that suits you.</p>
     <ol>
       <li><div><b>We call you</b><span>We answer your questions about the car and pick a test drive time.</span></div></li>
@@ -160,7 +162,7 @@ try {
   var t = JSON.parse(sessionStorage.getItem("go_thanks") || "null");
   if (t) {
     var esc = function(s){ return String(s || "").replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-    if (t.name) document.getElementById("h").textContent = "Thank you, " + t.name;
+    if (t.name) document.getElementById("h").textContent = (${look ? '"Thanks for looking, "' : '"Thank you, "'}) + t.name;
     if ((t.car || t.phone) && document.getElementById("sub")) document.getElementById("sub").innerHTML = "We have your test drive application" + (t.car ? " for the <b>" + esc(t.car) + "</b>" : "") +
       ". We will call you" + (t.phone ? " on <b>" + esc(t.phone) + "</b>" : "") + " to book a time that suits you.";
   }

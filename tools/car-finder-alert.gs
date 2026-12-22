@@ -14,6 +14,9 @@
  * lines (d.ad: "Ad ref", "Ad clicked", "Google click ID" from the ads landing page's click capture) and the
  * page address. Owner: "All this tracking information should be only sent to my email."
  *
+ * Version 13 (2026-12-22, owner): /go/ form asks "When are you looking to buy?" (sent as d.buy: This week / Within 2 weeks /
+ * Just looking for now). "Just looking for now" is treated like no cash or finance (Not ready tab, future contact).
+ * Lead sheet Funds cell shows both answers; Hot = cash or approved finance AND buying this week, otherwise Warm.
  * Version 12 (2026-12-22, owner): Meta ad visitors with NO cash or finance ("No cash or finance yet" on the /go/ form,
  * sent with future: true) are told politely they may not be suitable at this stage and can leave details for a future chat.
  * Those go to their own "Not ready" tab (Interest Cold, Status "Future contact"), never into Leads, and the email to Stalin
@@ -143,10 +146,11 @@ function booking(d) {
   var meta = d.kind === "test_drive" && (d.meta === true || /\/go\//.test(String(d.page || "")));
   if (meta) subject = "META AD " + subject;
   // v12: no cash or finance yet -> future contact only, own tab in the lead sheet.
-  var later = meta && (d.future === true || /^No cash or finance/i.test(String(d.when || "")));
+  var look = /^Just looking/i.test(String(d.buy || ""));   // v13
+  var later = meta && (d.future === true || look || /^No cash or finance/i.test(String(d.when || "")));
   if (later) {
     subject = "META AD NOT READY (future contact only): " + clip(d.name, 60) + " | " + clip(d.what, 80);
-    mine.unshift("NOT SUITABLE YET: no cash or finance. They are happy for us to contact them in the future.",
+    mine.unshift((look ? "NOT READY YET: just looking for now." : "NOT SUITABLE YET: no cash or finance.") + " They are happy for us to contact them in the future.",
                  "Logged in the 'Not ready' tab of the lead sheet, not in Leads.", "");
   }
   // v9: a booking sent from a preview page (pages.dev) goes to Stalin only, marked [PREVIEW]; Jitty never gets tests.
@@ -238,7 +242,8 @@ function logMetaLead(d, preview) {
   try {
     var ss = SpreadsheetApp.openById(LEADS_SHEET_ID);
     ensureLeadSheet(ss);
-    var later = d.future === true || /^No cash or finance/i.test(String(d.when || ""));   // v12
+    var buy = String(d.buy == null ? "" : d.buy).replace(/[\r\n]+/g, " ").slice(0, 40), look = /^Just looking/i.test(buy);   // v13
+    var later = d.future === true || look || /^No cash or finance/i.test(String(d.when || ""));   // v12
     var sh = leadTab(ss, preview ? "Tests" : later ? "Not ready" : "Leads");
     var clip = function (v, n) { return String(v == null ? "" : v).replace(/[\r\n]+/g, " ").slice(0, n || 200); };
     var ad = Array.isArray(d.ad) ? d.ad : [], find = function (k) {
@@ -247,7 +252,8 @@ function logMetaLead(d, preview) {
     };
     var content = (find("Details").match(/content (\S+)/) || [])[1] || (find("Meta ad").match(/\/go\/([a-z0-9-]+)/) || [])[1] || "";
     var funds = clip(d.when, 60);
-    var hot = /cash|approved/i.test(funds);
+    var hot = /cash|approved/i.test(funds) && (!buy || /this week/i.test(buy));   // v13: no buy answer = older page
+    if (buy) funds += " | buying " + buy.toLowerCase();
     var r = sh.getLastRow() + 1;
     var row = [];
     row[LC["Received"] - 1] = new Date();
@@ -258,7 +264,7 @@ function logMetaLead(d, preview) {
     row[LC["Interest"] - 1] = later ? "Cold" : hot ? "Hot" : "Warm";
     row[LC["Status"] - 1] = later ? "Future contact" : "New";
     row[LC["Mins to call"] - 1] = '=IF(H' + r + '="","",ROUND((H' + r + '-A' + r + ')*1440))';
-    row[LC["Notes"] - 1] = (preview ? "PREVIEW TEST. " : "") + (later ? "Not suitable yet (no cash or finance). OK to contact in future." : "");
+    row[LC["Notes"] - 1] = (preview ? "PREVIEW TEST. " : "") + (later ? (look ? "Just looking for now. OK to contact when ready to buy." : "Not suitable yet (no cash or finance). OK to contact in future.") : "");
     row[LC["Ad"] - 1] = clip(content, 60);
     for (var i = 0; i < LEAD_COLS.length; i++) if (row[i] === undefined) row[i] = "";
     sh.getRange(r, 1, 1, row.length).setValues([row]);
