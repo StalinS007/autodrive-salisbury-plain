@@ -8,8 +8,8 @@
 //   - a page for THAT ONE CAR only (owner 21 Dec 2026: "dedicated to that one car ... optimise it for someone
 //     who's trying to buy that specific car"): <html class="go lp"> hides the other cars, the "All cars" and
 //     "Main site" links, the share button and the "Can't see the one you want?" box; the logo and footer do
-//     not link out. Page order (owner 22 Dec 2026): car name and price, the photos as a swipe slide, "Apply for a
-//     test drive", then the car's description ("How it works" removed, owner 22 Dec 2026). The dark welcome block is hidden here.
+//     not link out. Layout (owner 22 Dec 2026): the same listing as Cars for Sale (photo slide on top, details
+//     underneath) plus a sticky "Apply for a test drive" button under the photos. The dark welcome block is hidden here.
 //     A sold or unknown car keeps the normal "no longer listed" page with the other cars (no lp class);
 //   - leadsrc.js sees the /go/ path, labels the visitor "Meta ad" and remembers it for 90 days, and cars.html
 //     sends the test drive application with meta: true -> the alert script emails it to STALIN ONLY
@@ -42,29 +42,20 @@ html.lp .top .wrap{justify-content:space-between}
 .lp-dealer b{display:block;color:#fff;font-size:13.5px}
 html.lp .sheet__cta{grid-template-columns:1fr}
 html.lp main.wrap{padding-bottom:28px}
-/* Owner 22 Dec 2026: the page reads top to bottom as 1 the car (name, price), 2 the photos as a swipe slide,
-   3 Apply for a test drive, 4 the car's description (no "How it works"). The dark welcome block is not used here. */
+/* Owner 22 Dec 2026: same layout as the Cars for Sale listing (photo slide on top, details underneath). The only
+   difference is the "Apply for a test drive" button under the photos, which sticks just under the black header
+   while they scroll. The dark welcome block and the bottom sticky button are not used on these pages. */
 html.lp .wel{display:none!important}
-html.lp .sheet__title{font-size:26px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
-html.lp .sheet__head{margin:0 0 2px}
-html.lp .sheet__loc{margin:2px 0 0}
-html.lp .sheet__body .gal{margin:14px -18px 0;border-radius:0}
-html.lp.solo .gal__track,html.lp .gal__track{height:auto;aspect-ratio:4/3}
-/* Owner 22 Dec 2026: the Apply button stays on screen the whole time. Under the photos at first, then held
-   just under the black header while they read the details. The bottom sticky button is not used on these pages. */
-.lp-apply{position:sticky;top:64px;z-index:15;background:#fff;margin:0 -18px;padding:14px 18px 10px}
+html.lp .sheet__cta{display:none!important}
+.lp-apply{position:sticky;top:64px;z-index:15;background:#fff;padding:12px 18px;border-bottom:1px solid var(--g100)}
 .lp-apply .enq{font-size:17px;padding:15px 10px}
 html.lp-stuck .lp-apply{box-shadow:0 6px 12px -8px rgba(0,0,0,.25)}
-.lp-apply__note{margin:0 0 20px;color:var(--g500);font-size:13.5px;text-align:center}
-html.lp .sheet__cta{display:none!important}
-.lp-about{font-size:18px;font-weight:800;margin:0 0 10px}
-@media(min-width:860px){.lp-apply{margin:0 -28px;padding:16px 28px 12px}html.lp .sheet__body .gal{margin:16px -28px 0}html.lp .sheet__body{padding-top:26px}html.lp .sheet__title{font-size:30px}}
+@media(min-width:860px){.lp-apply{padding:14px 28px}}
 </style>`;
 
 // Straight under the photos: the one button that starts the application (same form as the rest of the page).
 // It is sticky, so it stays just under the header while they scroll through the details (owner 22 Dec 2026).
 const LP_APPLY = `<div class="lp-apply" id="lpApply"><button class="enq" type="button" onclick="document.getElementById('welGo').click()">Apply for a test drive</button></div>
-      <p class="lp-apply__note">Takes 30 seconds. We call you to arrange a time.</p>
 <script>(function(){var a=document.getElementById("lpApply"),h=document.documentElement;window.addEventListener("scroll",function(){h.classList.toggle("lp-stuck",a.getBoundingClientRect().top<=65&&scrollY>200);},{passive:true});})();</script>`;
 
 // Meta pixel "AutoDrive car ads website" (dataset 1661445138298372, in Stalin's business Private Client Acquisition,
@@ -81,19 +72,10 @@ function onlyThisCar(html) {
     '<span class="top__logo">' + img + '</span><span class="lp-dealer"><b>AutoDrive Salisbury Plain</b>Licensed dealer, MVD 343921</span>');
   // Footer keeps the address and hours, drops the website link.
   html = html.replace(/\s*<span><a href="\/">autodrivesalisburyplain\.com\.au<\/a><\/span>/, "");
-  // Page order (owner 22 Dec 2026): car name and price, photo slide, Apply, then the description.
-  // The listing's gallery moves from the top of the panel to under the name; nothing else changes (same ids, same script).
-  const gal = html.match(/\n    <div class="gal">[\s\S]*?\n    <\/div>(?=\n    <div class="sheet__body">)/);
-  if (gal) {
-    html = html.replace(gal[0], "");
-    // The car page function fills the title in on the server, so move it whole (one #sTitle only).
-    const t = html.match(/\s*<h2 class="sheet__title" id="sTitle">[\s\S]*?<\/h2>/);
-    if (t) {
-      html = html.replace(t[0], "");
-      html = html.replace(/<div class="sheet__head">/, t[0].trim() + '\n      <div class="sheet__head">');
-    }
-    html = html.replace(/(<p class="sheet__loc">[^<]*<\/p>)/, "$1" + gal[0] + "\n      " + LP_APPLY + '\n      <h3 class="lp-about">About this car</h3>');
-  }
+  // Layout (owner 22 Dec 2026): the same listing as Cars for Sale (big photo slide on top, the details underneath),
+  // with one difference: an "Apply for a test drive" button straight under the photos that sticks under the header
+  // as they scroll. The dark welcome block is hidden on these pages.
+  html = html.replace(/(\n    <div class="gal">[\s\S]*?\n    <\/div>)(\n    <div class="sheet__body">)/, "$1\n    " + LP_APPLY + "$2");
   html = html.replace(/(<button class="enq" id="sTd" type="button">)Book a test drive(<\/button>)/, "$1Apply for a test drive$2");
   return html;
 }
