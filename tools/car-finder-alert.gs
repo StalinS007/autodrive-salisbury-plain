@@ -15,8 +15,8 @@
  * page address. Owner: "All this tracking information should be only sent to my email."
  *
  * Version 14 (2026-12-22, owner): EVERY email to Stalin starts with its SOURCE in brackets, so each lead's origin is
- * visible in the inbox at a glance: [META ADS], [GOOGLE ADS], [GOOGLE LISTING], [WEBSITE: <how they found us>],
- * [FIND MY CAR PAGE], plus [PREVIEW TEST] for preview pages. The body opens with a SOURCE banner. Meta ads emails are
+ * visible in the inbox at a glance, starting with WHERE they came from: [META AD - INSTAGRAM], [META AD - FACEBOOK], [GOOGLE AD],
+ * [GOOGLE LISTING], [INSTAGRAM], [FACEBOOK], [GOOGLE SEARCH], [DIRECT VISIT], [SOURCE UNKNOWN], [FIND MY CAR PAGE], plus [PREVIEW TEST]. The body opens with a SOURCE banner. Meta ads emails are
  * split by type: NEW LEAD (Hot/Warm), NOT READY, and WHATSAPP TAP ONLY (no name or number, NOT a lead). The source is
  * decided here from the page and tracking (a /go/ page or medium meta_ads = Meta ads), not only from the site's label.
  * Jitty's plain booking emails are unchanged.
@@ -78,24 +78,31 @@ var LABELS = {
 // d.page = page address; d.src_last = latest arrival (WhatsApp records); d.ad = ad tracking rows (bookings).
 function sourceOf(d) {
   var last = d.src_last || {}, page = String(d.page || ""), how = String(last.how || "");
-  var ad = Array.isArray(d.ad) ? JSON.stringify(d.ad).toLowerCase() : "";
-  if (!how && Array.isArray(d.ad)) d.ad.forEach(function (r) {   // bookings send the site's label as a "Came from" row
-    if (r && r[0] === "Came from" && !/^not a google ad/i.test(String(r[1]))) how = String(r[1]).replace(/\s*\([^)]*\)\s*$/, "");
-  });
+  var rows = Array.isArray(d.ad) ? d.ad : [], ad = JSON.stringify(rows).toLowerCase();
+  var row = function (k) { for (var i = 0; i < rows.length; i++) if (rows[i] && rows[i][0] === k) return String(rows[i][1] || ""); return ""; };
+  if (!how && row("Came from") && !/^not a google ad/i.test(row("Came from"))) how = row("Came from").replace(/\s*\([^)]*\)\s*$/, "");
+  // Which app: Instagram or Facebook (referrer or utm source; bookings send them in the "Details" row).
+  var trail = (String(last.ref || "") + " " + String(last.utm_source || "") + " " + row("Details") + " " + how).toLowerCase();
+  var app = /instagram|(^|[\s|])ig([\s|]|$)/.test(trail) ? "INSTAGRAM" : /facebook|messenger|fb\.com|(^|[\s|])fb([\s|]|$)/.test(trail) ? "FACEBOOK" : "";
   var med = String(last.utm_medium || "").toLowerCase();
   var preview = /pages\.dev/.test(page);
-  var tag, banner;
+  var tag, banner, meta = false;
   if (d.meta === true || /\/go\//.test(page) || last.go || med === "meta_ads" || /^meta ad/i.test(how) || /meta_ads|"meta ad"/.test(ad)) {
-    tag = "META ADS"; banner = "SOURCE: META ADS (a Facebook or Instagram ad from the AutoDrive car ads campaign)";
+    meta = true;
+    tag = "META AD - " + (app || "FACEBOOK OR INSTAGRAM");
+    banner = "SOURCE: META AD on " + (app ? app.charAt(0) + app.slice(1).toLowerCase() : "Facebook or Instagram (app not known)") + " (the AutoDrive car ads campaign)";
   } else if (last.gclid || last.gbraid || last.wbraid || /^google ad/i.test(how) || /google click id|gclid|"ad ref"/.test(ad)) {
-    tag = "GOOGLE ADS"; banner = "SOURCE: GOOGLE ADS (clicked a Google search or Maps ad)";
+    tag = "GOOGLE AD"; banner = "SOURCE: GOOGLE AD (clicked a Google search or Maps ad)";
   } else if (/^google listing/i.test(how)) {
-    tag = "GOOGLE LISTING"; banner = "SOURCE: GOOGLE LISTING (the Google Business Profile)";
+    tag = "GOOGLE LISTING"; banner = "SOURCE: GOOGLE LISTING (the Google Business Profile), not an ad";
+  } else if (!how || how === "Unknown") {
+    tag = "SOURCE UNKNOWN"; banner = "SOURCE: not known (the website could not tell where they came from)";
   } else {
-    var h = how && how !== "Unknown" ? how : "not known";
-    tag = h === "not known" ? "WEBSITE" : "WEBSITE: " + h.slice(0, 40); banner = "SOURCE: WEBSITE, NOT AN AD (found us via: " + h.slice(0, 80) + ")";
+    // Not an ad: start with the place itself, e.g. INSTAGRAM, FACEBOOK GROUP POST, GOOGLE SEARCH, CHATGPT.
+    var place = /^typed the address/i.test(how) ? "DIRECT VISIT" : how.replace(/\s*\(.*$/, "").toUpperCase().slice(0, 40);
+    tag = place; banner = "SOURCE: " + how.slice(0, 100) + " (not an ad)";
   }
-  return { tag: (preview ? "[PREVIEW TEST] " : "") + "[" + tag + "] ", banner: banner + (preview ? "\nPREVIEW TEST: sent from the preview site, not a real customer." : ""), meta: tag === "META ADS", preview: preview };
+  return { tag: (preview ? "[PREVIEW TEST] " : "") + "[" + tag + "] ", banner: banner + (preview ? "\nPREVIEW TEST: sent from the preview site, not a real customer." : ""), meta: meta, preview: preview };
 }
 
 function doPost(e) {
