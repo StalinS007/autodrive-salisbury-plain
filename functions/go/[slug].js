@@ -7,7 +7,7 @@
 //   - <html class="go">: cars.html hides the WhatsApp / call buttons, so the buyer applies through the form;
 //   - a page for THAT ONE CAR only (owner 21 Dec 2026: "dedicated to that one car ... optimise it for someone
 //     who's trying to buy that specific car"): <html class="go lp"> hides the other cars, the "All cars" and
-//     "Main site" links, the share button and the "Can't see the one you want?" box; the logo and footer do
+//     "Main site" links and the share button, and REMOVES the "Can't see the one you want?" box and every WhatsApp link; the logo and footer do
 //     not link out. Layout (owner 22 Dec 2026): the same listing as Cars for Sale (photo slide on top, details
 //     underneath) plus a sticky "Apply for a test drive" button under the photos. The dark welcome block is hidden here.
 //     A sold or unknown car keeps the normal "no longer listed" page with the other cars (no lp class);
@@ -72,6 +72,11 @@ function onlyThisCar(html) {
     '<span class="top__logo">' + img + '</span><span class="lp-dealer"><b>AutoDrive Salisbury Plain</b>Licensed dealer, MVD 343921</span>');
   // Footer keeps the address and hours, drops the website link.
   html = html.replace(/\s*<span><a href="\/">autodrivesalisburyplain\.com\.au<\/a><\/span>/, "");
+  // Hidden WhatsApp links are taken out of the page, not just hidden (owner 22 Dec 2026): Meta's automatic page
+  // checks tapped the hidden "Can't see the one you want?" Message us link and set off false WhatsApp alert emails.
+  // So the "more" box and the WhatsApp line in the dealer terms are removed; no wa.me link is left on these pages.
+  html = html.replace(/\n  <section class="more">[\s\S]*?<\/section>/, "");
+  html = html.replace(/\s*<span>WhatsApp <a href="https:\/\/wa\.me\/[^"]*"[^>]*>[^<]*<\/a><\/span>/, "");
   // Layout (owner 22 Dec 2026): the same listing as Cars for Sale (big photo slide on top, the details underneath),
   // with one difference: an "Apply for a test drive" button straight under the photos that sticks under the header
   // as they scroll. The dark welcome block is hidden on these pages.
