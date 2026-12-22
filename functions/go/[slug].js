@@ -115,7 +115,7 @@ function thanksPage(ctx) {
   .top img{height:46px;width:auto;display:block}
   .dealer{color:#a1a1aa;font-size:12.5px;font-weight:600;text-align:right;line-height:1.3}
   .dealer b{display:block;color:#fff;font-size:13.5px}
-  main{padding:28px 0 36px}
+  main.wrap{padding:28px 16px 36px}
   .card{background:#fff;border-radius:14px;padding:28px 20px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);text-align:center}
   .tick{width:64px;height:64px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin:0 auto 16px}
   h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.3px;font-size:30px;line-height:1.05;margin:0 0 10px}
