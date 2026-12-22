@@ -65,7 +65,23 @@ const META_PIXEL = "1661445138298372";
 const PIXEL = `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${META_PIXEL}');fbq('track','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=${META_PIXEL}&ev=PageView&noscript=1"/></noscript>`;
 
+// How ad visitors behave on the page (owner 22 Dec 2026): GA events sent ONLY from /go/ one-car pages. The answer is in
+// the event NAME, so no GA custom dimension is needed. Each fires once per visit:
+//   go_stay_10s / _30s / _60s  seconds with the page in view (Meta's own page checkers leave almost at once, so
+//                              go_stay_10s is the "real visitor" count)
+//   go_scroll_25 / _50 / _75   how far down they read (GA's own "scroll" event = 90%)
+//   go_photos_2 / _5 / _10     furthest photo they swiped to
+// The form is already counted in cars.html: test_drive_open, test_drive_step (one per question), generate_lead.
+const LP_TRACK = `<script>/* /go/ visitor behaviour */(function(){
+var sent={},t=0,g=document.getElementById("gTrack");
+function ev(n){ if(sent[n]) return; sent[n]=1; if(typeof gtag==="function") gtag("event",n,{placement:"go_page"}); }
+var iv=setInterval(function(){ if(document.visibilityState!=="visible") return; t++; if(t===10||t===30||t===60) ev("go_stay_"+t+"s"); if(t>=60) clearInterval(iv); },1000);
+window.addEventListener("scroll",function(){ var h=document.documentElement.scrollHeight-innerHeight; if(h<200||scrollY<40) return; var p=scrollY/h*100; [25,50,75].forEach(function(k){ if(p>=k) ev("go_scroll_"+k); }); },{passive:true});
+if(g) g.addEventListener("scroll",function(){ var i=Math.round(g.scrollLeft/Math.max(g.clientWidth,1))+1; [2,5,10].forEach(function(k){ if(i>=k) ev("go_photos_"+k); }); },{passive:true});
+})();</script>`;
+
 function onlyThisCar(html) {
+  html = html.replace(/<\/body>/i, () => LP_TRACK + "\n</body>");
   html = html.replace(/<\/head>/i, LP_CSS + "\n" + PIXEL + "\n</head>");
   // Logo stays, but is not a link to the main site; dealer details where the links were.
   html = html.replace(/<a class="top__logo" href="\/">([\s\S]*?)<\/a>/, (_, img) =>
