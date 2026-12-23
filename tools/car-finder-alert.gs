@@ -14,6 +14,13 @@
  * lines (d.ad: "Ad ref", "Ad clicked", "Google click ID" from the ads landing page's click capture) and the
  * page address. Owner: "All this tracking information should be only sent to my email."
  *
+ * Version 15 (2026-12-24, owner): the BOOKED email now carries the CALL DAY, TIME (Adelaide) and ZOOM LINK. Calendly only tells
+ * the website "booked", never the time, so the script looks the call up in Google Calendar (CALL_CALENDARS), where Calendly
+ * puts it. NEEDS: a Google calendar connected in Calendly (Calendly > Availability > Calendar settings). If the call is not
+ * found within about 40 seconds the email still goes out and says so.
+ * AFTER PASTING v15: choose checkCallLookup in the function menu, click Run and Allow (calendar access) BEFORE deploying the
+ * new version. Deploying without Allow could stop every lead email.
+ *
  * Version 14 (2026-12-22, owner): EVERY email to Stalin starts with its SOURCE in brackets, so each lead's origin is
  * visible in the inbox at a glance, starting with WHERE they came from: [META AD - INSTAGRAM], [META AD - FACEBOOK], [GOOGLE AD],
  * [GOOGLE LISTING], [INSTAGRAM], [FACEBOOK], [GOOGLE SEARCH], [DIRECT VISIT], [SOURCE UNKNOWN], [FIND MY CAR PAGE], plus [PREVIEW TEST]. The body opens with a SOURCE banner. Meta ads emails are
@@ -69,6 +76,8 @@ var MAX_PER_DAY = 30;
 var GUIDE_URL   = "https://autodrivesalisburyplain.com.au/car-guide.pdf";
 var LEADS_SHEET_ID = "1iI_4vLtKIFaGQCjZwIhoq4mPjITcHdUy7PqNE3iK5To";   // v11: Stalin's Meta ad lead sheet (his Drive > AutoDrive)
 
+var CALL_CALENDARS = ["stalinsajie@gmail.com", "autodrive5109@gmail.com"];   // v15: where Calendly may put the booked call
+
 var LABELS = {
   name: "Name", mobile: "Mobile", email: "Email", location: "Location", about: "About them", budget: "Budget",
   funds: "Funds", timing: "Buying in next couple of months", priority: "Matters most", source: "Lead source"
@@ -121,7 +130,10 @@ function doPost(e) {
                   "Not qualified (" + clip(d.reason) + ")";
     var tag = d.outcome === "booked" ? "BOOKED" : d.outcome === "qualified" ? "QUALIFIED" : d.outcome === "contact" ? "NEW LEAD" : "not qualified";
 
-    var lines = ["SOURCE: FIND MY CAR PAGE (the done-for-you car finder form)", "", "Outcome: " + outcome, ""];
+    var call = d.outcome === "booked" ? waitForCall(clip(d.email), clip(d.name)) : null;   // v15
+    var lines = ["SOURCE: FIND MY CAR PAGE (the done-for-you car finder form)", ""];
+    if (call) lines.push("CALL: " + call.when + " (Adelaide time)", "Zoom: " + (call.zoom || "see the calendar event"), "");
+    lines.push("Outcome: " + outcome, "");
     Object.keys(LABELS).forEach(function (k) { if (d[k]) lines.push(LABELS[k] + ": " + clip(d[k])); });
     var mobile = clip(d.mobile).replace(/[^\d+]/g, "");
     var wa = "https://wa.me/" + mobile.replace(/^\+/, "").replace(/^0/, "61");
@@ -134,7 +146,8 @@ function doPost(e) {
         GUIDE_URL + " We'd love to help you find a car that suits you. When's a good time to talk?"));
     }
     lines.push("", d.outcome === "booked"
-      ? "They booked their call. The time and Zoom link are in the Calendly email to autodrive5109@gmail.com."
+      ? (call ? "The call is in your Google Calendar too."
+              : "CALL TIME NOT FOUND in Google Calendar. Look in the Calendly email to autodrive5109@gmail.com (check its time zone).")
       : d.outcome === "qualified"
       ? "They were shown the booking calendar. If no BOOKED email follows soon, they didn't pick a time: message them."
       : d.outcome === "contact"
@@ -150,7 +163,7 @@ function doPost(e) {
 
     MailApp.sendEmail({
       to: ALERT_TO,
-      subject: "[FIND MY CAR PAGE] " + tag + ": " + clip(d.name) +
+      subject: "[FIND MY CAR PAGE] " + tag + (call ? " " + call.brief : "") + ": " + clip(d.name) +
                " | " + clip(d.budget || "no budget") + " | " + clip(d.location || ""),
       body: lines.join("\n"),
       name: "AutoDrive website"
@@ -159,6 +172,50 @@ function doPost(e) {
   } catch (err) {
     return out({ ok: false, error: String(err) });
   }
+}
+
+// ---------- v15: the booked call's day, time and Zoom link, read from Google Calendar ----------
+// Calendly adds the event a few seconds after they confirm, so look a few times before giving up.
+function waitForCall(email, name) {
+  for (var i = 0; i < 8; i++) {
+    var c = null;
+    try { c = findCall(email, name); } catch (err) { return null; }   // never let this stop the email
+    if (c) return c;
+    Utilities.sleep(5000);
+  }
+  return null;
+}
+
+function findCall(email, name) {
+  email = String(email || "").trim().toLowerCase(); name = String(name || "").trim().toLowerCase();
+  if (!email && !name) return null;
+  var now = new Date(), best = null;
+  CALL_CALENDARS.forEach(function (id) {
+    var cal = CalendarApp.getCalendarById(id);
+    if (!cal) return;
+    cal.getEvents(now, new Date(now.getTime() + 90 * 864e5)).forEach(function (ev) {
+      if (ev.isAllDayEvent()) return;
+      var guests = ev.getGuestList().map(function (g) { return g.getEmail(); }).join(" ");
+      var text = (ev.getTitle() + " " + ev.getDescription() + " " + guests).toLowerCase();
+      // Their email must match; without an email, their name in a Calendly event.
+      if (email ? text.indexOf(email) < 0 : (text.indexOf(name) < 0 || text.indexOf("calendly") < 0)) return;
+      if (!best || ev.getDateCreated() > best.getDateCreated()) best = ev;   // newest booking wins
+    });
+  });
+  if (!best) return null;
+  var tz = "Australia/Adelaide", f = function (d, p) { return Utilities.formatDate(d, tz, p); };
+  var start = best.getStartTime(), end = best.getEndTime();
+  var zoom = ((best.getLocation() + " " + best.getDescription()).match(/https?:\/\/[^\s"<>]*zoom\.us\/[^\s"<>]+/i) || [])[0] || "";
+  return { when: f(start, "EEEE d MMMM yyyy, h:mm a") + " to " + f(end, "h:mm a"),
+           brief: f(start, "EEE d MMM h:mm a"), zoom: zoom };
+}
+
+// Run once from the editor before deploying v15: asks for calendar access and proves both calendars open.
+function checkCallLookup() {
+  CALL_CALENDARS.forEach(function (id) {
+    var cal = CalendarApp.getCalendarById(id);
+    console.log(id + ": " + (cal ? cal.getEvents(new Date(), new Date(Date.now() + 14 * 864e5)).length + " events in the next 14 days" : "NOT AVAILABLE"));
+  });
 }
 
 // A booking from /book-service or a car page: every answer in the email, subject says what and when.

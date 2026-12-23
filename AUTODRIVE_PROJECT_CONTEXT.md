@@ -2,7 +2,7 @@
 
 **This is the one file to read first.** It replaces the older handoff notes and is kept
 current. Any Claude Code session (on Mac, phone, or the web app) should start here before
-touching the site. Last verified against the live code: **2026-12-23**.
+touching the site. Last verified against the live code: **2026-12-24**.
 
 > The other markdown files in this repo are historical and superseded:
 > - `Summary Website.md` — **OUTDATED**, describes an old black/industrial design that no
@@ -696,6 +696,12 @@ Offer details and decisions live in `STRATEGY_CONTEXT.md` (strategy branch).
   Apps Script, Execute as Me / Anyone; deployed + tested 2026-11-03, URL set in `ALERT_URL`). It emails stalinsajie@gmail.com: subject
   "Find My Car: <name> | QUALIFIED/not qualified | <budget> | <location>", body with all answers + a wa.me
   link. `ALERT_TOKEN` must match `TOKEN` in the script; cap 30/day. Empty `ALERT_URL` = no email.
+  **Script v15 (written 2026-12-24, NOT DEPLOYED YET; live is v14):** the BOOKED email carries the call day, time (Adelaide) and
+  Zoom link, looked up in Google Calendar (Calendly tells the site only "booked"). Before deploying: (1) Stalin signs in to
+  Calendly and connects his Google calendar, (2) paste v15, run `checkCallLookup`, Stalin clicks Allow, (3) then New version.
+  **Known issue (seen 2026-12-24):** Calendly has NO calendar connected (so it offers times while Stalin is rostered on, even
+  Christmas Day), its account time zone is US Eastern (its emails show Eastern times: add 15.5 h for Adelaide in summer),
+  and its Notetaker is on again.
   Calendly's own host notifications still go to autodrive5109@gmail.com (not Stalin). Calendly trial ended
   2026-11-03 → free plan; the booking page and prefilled notes question still work (checked signed out).
 - Still open: Jitty's 3 answers (on board 30 to 60 days; Australia-wide delivery or Adelaide
