@@ -71,13 +71,24 @@ const PIXEL = `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function
 //                              go_stay_10s is the "real visitor" count)
 //   go_scroll_25 / _50 / _75   how far down they read (GA's own "scroll" event = 90%)
 //   go_photos_2 / _5 / _10     furthest photo they swiped to
-// The form is already counted in cars.html: test_drive_open, test_drive_step (one per question), generate_lead.
+// How far they get in the application (owner 23 Dec 2026: "clear about how far they get in the apply part"):
+//   go_form_1_pay > go_form_2_when > go_form_3_contact > go_form_4a_name_typed > go_form_4b_phone_typed > go_form_5_send_tap
+//   go_answer_*                the answers they tapped. The name and number themselves are NEVER sent to GA.
+// Sent for real = generate_lead (or not_ready_contact) in cars.html, which also has test_drive_open / test_drive_step.
 const LP_TRACK = `<script>/* /go/ visitor behaviour */(function(){
 var sent={},t=0,g=document.getElementById("gTrack");
 function ev(n){ if(sent[n]) return; sent[n]=1; if(typeof gtag==="function") gtag("event",n,{placement:"go_page"}); }
 var iv=setInterval(function(){ if(document.visibilityState!=="visible") return; t++; if(t===10||t===30||t===60) ev("go_stay_"+t+"s"); if(t>=60) clearInterval(iv); },1000);
 window.addEventListener("scroll",function(){ var h=document.documentElement.scrollHeight-innerHeight; if(h<200||scrollY<40) return; var p=scrollY/h*100; [25,50,75].forEach(function(k){ if(p>=k) ev("go_scroll_"+k); }); },{passive:true});
 if(g) g.addEventListener("scroll",function(){ var i=Math.round(g.scrollLeft/Math.max(g.clientWidth,1))+1; [2,5,10].forEach(function(k){ if(i>=k) ev("go_photos_"+k); }); },{passive:true});
+var A={"Cash, funds ready":"cash","Finance, already approved":"finance_approved","Finance, still to arrange":"finance_to_arrange","No cash or finance yet":"no_funds","This week":"this_week","Within 2 weeks":"2_weeks","Just looking for now":"just_looking"},st=document.getElementById("tfStage");
+function send(){ if(document.getElementById("tfPhone")) ev("go_form_5_send_tap"); }
+if(st){
+new MutationObserver(function(){ if(document.getElementById("tfPhone")) ev("go_form_3_contact"); else if(st.querySelector('[data-v="This week"]')) ev("go_form_2_when"); else if(st.querySelector('[data-v="Cash, funds ready"]')) ev("go_form_1_pay"); }).observe(st,{childList:true,subtree:true});
+document.addEventListener("click",function(e){ if(!e.target.closest||!st.contains(e.target)) return; var b=e.target.closest("[data-v]"); if(b&&A[b.getAttribute("data-v")]) ev("go_answer_"+A[b.getAttribute("data-v")]); if(e.target.closest("[data-ok]")) send(); },true);
+st.addEventListener("keydown",function(e){ if(e.key==="Enter"&&e.target.id==="tfPhone") send(); },true);
+st.addEventListener("input",function(e){ var v=e.target.value||""; if(e.target.id==="tfIn"&&v.trim().length>1) ev("go_form_4a_name_typed"); if(e.target.id==="tfPhone"&&v.replace(/[^0-9]/g,"").length>7) ev("go_form_4b_phone_typed"); });
+}
 })();</script>`;
 
 function onlyThisCar(html) {
