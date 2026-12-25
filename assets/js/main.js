@@ -44,6 +44,7 @@
       var href = a.getAttribute("href") || "";
       if (href.indexOf("tel:") === 0) track("phone_click", { link_url: href });
       // Since 19 Dec 2026 most of these buttons open the booking window, not WhatsApp: `opens` says which.
+      else if (a.hasAttribute("data-autobook")) return; // ?book=1 opening the window by itself is not a tap
       else if (/wa\.me|whatsapp/i.test(href)) track("whatsapp_click", { link_url: href, opens: /wa\.me\//i.test(href) && a.getAttribute("data-ctx") !== "direct" ? "booking_window" : "whatsapp" });
       else if (href.indexOf("mailto:") === 0) track("email_click", { link_url: href });
       else if (/#book\b/.test(href)) track("book_click", { link_url: href });
@@ -429,6 +430,20 @@
       if (mode === "service") showService(); else showDate();
       modal.classList.add("open");
     });
+    // ?book=1 opens the booking window on arrival (service picker first), for the Google profile
+    // "Book online" link (owner, 25 Dec 2026). GA: booking_link_open {page}.
+    if (/[?&]book=1(&|$)/.test(location.search)) {
+      var auto = document.createElement("a");
+      auto.href = "https://wa.me/61432520230?text=" + encodeURIComponent("Hi AutoDrive, I would like to book my car in.");
+      auto.setAttribute("data-autobook", "");
+      auto.hidden = true;
+      document.body.appendChild(auto);
+      setTimeout(function () {
+        auto.click();
+        auto.remove();
+        if (typeof window.gtag === "function") window.gtag("event", "booking_link_open", { page: location.pathname });
+      }, 400);
+    }
   }());
 
   // Mobile nav toggle
