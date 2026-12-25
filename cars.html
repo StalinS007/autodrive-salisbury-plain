@@ -696,7 +696,8 @@ html.go .more__btns a[href*="wa.me"],html.go .read__biz span:has(a[href*="wa.me"
   // SOLO = the slug when this is a car's own page, "" on the grid page.
   var SOLO = (location.pathname.match(/^\/(?:cars|go)\/([a-z0-9-]+?)(?:\.html)?\/?$/) || [])[1] || "";
   // META = this visitor came from a Meta ad (a /go/<slug> page, remembered 90 days by leadsrc.js): their test drive application goes to Stalin only.
-  function isMeta(){ try { return !!(window.LEADSRC && window.LEADSRC.meta && window.LEADSRC.meta()); } catch (e) { return false; } }
+  // The address is checked first: some browsers block saved data (Facebook's in-app browser, private mode), so leadsrc.js remembers nothing (25 Dec 2026).
+  function isMeta(){ if (/^\/go\//.test(location.pathname)) return true; try { return !!(window.LEADSRC && window.LEADSRC.meta && window.LEADSRC.meta()); } catch (e) { return false; } }
   function carUrl(id){ return "/cars/" + id; }
   // Old links looked like /cars#car-<slug>. Send them to the car's own page.
   var legacy = location.hash.match(/^#car-([a-z0-9-]+)$/);
