@@ -88,6 +88,17 @@
     // South Australian public holidays: not bookable (owner, 21 Dec 2026). From SafeWork SA's list and rules, to the end of 2028.
     // The same list is in book-service.html (the ads landing page calendar): change both, and add 2029 before then.
     var HOLIDAYS = ["2026-12-25","2026-12-26","2026-12-28","2027-01-01","2027-01-26","2027-03-08","2027-03-26","2027-03-27","2027-03-28","2027-03-29","2027-04-25","2027-06-14","2027-10-04","2027-12-25","2027-12-26","2027-12-27","2027-12-28","2028-01-01","2028-01-03","2028-01-26","2028-03-13","2028-04-14","2028-04-15","2028-04-16","2028-04-17","2028-04-25","2028-06-12","2028-10-02","2028-12-25","2028-12-26"];
+    // Workshop closed periods (first day, last day): not bookable, and named under the calendar until they pass.
+    // From the Google Business Profile special hours (owner, 25 Dec 2026: Christmas break, then Jitty away 9 to 24 Jan).
+    // The same list is in book-service.html: change both, and clear old ones when you add new ones.
+    var CLOSURES = [["2026-12-25", "2027-01-03"], ["2027-01-09", "2027-01-24"]];
+    function shut(iso) { return CLOSURES.some(function (c) { return iso >= c[0] && iso <= c[1]; }); }
+    function closureNote() {
+      var now = isoOf(new Date()), mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      function dm(v) { return +v.slice(8) + " " + mon[+v.slice(5, 7) - 1]; }
+      var live = CLOSURES.filter(function (c) { return c[1] >= now; }).map(function (c) { return dm(c[0]) + " to " + dm(c[1]); });
+      return live.length ? " Also closed " + live.join(" and ") + "." : "";
+    }
     function fmt(v) { return new Date(v + "T00:00:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long" }); }
     function build() {
       modal = document.createElement("div");
@@ -108,7 +119,7 @@
             "<div><strong>Where to Find Us</strong>6 Lolands Rd, Salisbury Plain SA 5109</div>" +
           "</div>" +
           '<div class="dateask__cal"></div>' +
-          '<p class="dateask__note">Closed Sundays and public holidays.</p>' +
+          '<p class="dateask__note">Closed Sundays and public holidays.' + closureNote() + '</p>' +
           '<button type="button" class="btn btn--lg btn--block dateask__go" hidden>Continue</button>' +
         "</div>" +
         '<div class="dateask__vehiclewrap" hidden>' +
@@ -248,7 +259,7 @@
       for (var day = 1; day <= total; day++) {
         var dt = new Date(viewY, viewM, day);
         var s = isoOf(dt);
-        var off = dt.getDay() === 0 || dt < today || HOLIDAYS.indexOf(s) >= 0; // Sundays and public holidays closed, no past dates
+        var off = dt.getDay() === 0 || dt < today || HOLIDAYS.indexOf(s) >= 0 || shut(s); // Sundays, public holidays and closed periods off, no past dates
         h += '<button type="button" class="cal__day' + (off ? " is-off" : "") + (s === selISO ? " is-sel" : "") +
              '" data-iso="' + s + '"' + (off ? " disabled" : "") + ">" + day + "</button>";
       }
@@ -256,7 +267,10 @@
     }
     function resetDate() {
       selISO = ""; pendingDate = "";
-      viewY = today.getFullYear(); viewM = today.getMonth();
+      // Open on the month of the first bookable day, so a closed period at month end does not show a dead month
+      var fd = new Date(today);
+      for (var n = 0; n < 62 && (fd.getDay() === 0 || HOLIDAYS.indexOf(isoOf(fd)) >= 0 || shut(isoOf(fd))); n++) fd.setDate(fd.getDate() + 1);
+      viewY = fd.getFullYear(); viewM = fd.getMonth();
       if (modal) {
         renderCal();
         el(".dateask__go").hidden = true;
