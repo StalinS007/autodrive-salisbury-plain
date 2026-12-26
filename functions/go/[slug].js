@@ -9,7 +9,7 @@
 //     who's trying to buy that specific car"): <html class="go lp"> hides the other cars, the "All cars" and
 //     "Main site" links and the share button, and REMOVES the "Can't see the one you want?" box and every WhatsApp link; the logo and footer do
 //     not link out. Layout (owner 22 Dec 2026): the same listing as Cars for Sale (photo slide on top, details
-//     underneath) plus a sticky "Apply for a test drive" button under the photos. The dark welcome block is hidden here.
+//     underneath) plus a sticky "Book a test drive" button under the photos. The dark welcome block is hidden here.
 //     A sold or unknown car keeps the normal "no longer listed" page with the other cars (no lp class);
 //   - leadsrc.js sees the /go/ path, labels the visitor "Meta ad" and remembers it for 90 days, and cars.html
 //     sends the test drive application with meta: true -> the alert script emails it to STALIN ONLY
@@ -43,7 +43,7 @@ html.lp .top .wrap{justify-content:space-between}
 html.lp .sheet__cta{grid-template-columns:1fr}
 html.lp main.wrap{padding-bottom:28px}
 /* Owner 22 Dec 2026: same layout as the Cars for Sale listing (photo slide on top, details underneath). The only
-   difference is the "Apply for a test drive" button under the photos, which sticks just under the black header
+   difference is the "Book a test drive" button under the photos, which sticks just under the black header
    while they scroll. The dark welcome block and the bottom sticky button are not used on these pages. */
 html.lp .wel{display:none!important}
 html.lp .sheet__cta{display:none!important}
@@ -53,9 +53,10 @@ html.lp-stuck .lp-apply{box-shadow:0 6px 12px -8px rgba(0,0,0,.25)}
 @media(min-width:860px){.lp-apply{padding:14px 28px}}
 </style>`;
 
-// Straight under the photos: the one button that starts the application (same form as the rest of the page).
+// Straight under the photos: the one button that starts the form. "Book a test drive" since 27 Dec 2026 (owner; was "Apply for
+// a test drive": 202 page views, only 4 opened it). The questions still decide who can book: no cash or finance = polite no.
 // It is sticky, so it stays just under the header while they scroll through the details (owner 22 Dec 2026).
-const LP_APPLY = `<div class="lp-apply" id="lpApply"><button class="enq" type="button" onclick="document.getElementById('welGo').click()">Apply for a test drive</button></div>
+const LP_APPLY = `<div class="lp-apply" id="lpApply"><button class="enq" type="button" onclick="document.getElementById('welGo').click()">Book a test drive</button></div>
 <script>(function(){var a=document.getElementById("lpApply"),h=document.documentElement;window.addEventListener("scroll",function(){h.classList.toggle("lp-stuck",a.getBoundingClientRect().top<=65&&scrollY>200);},{passive:true});})();</script>`;
 
 // Meta pixel "AutoDrive car ads website" (dataset 1661445138298372, in Stalin's business Private Client Acquisition,
@@ -105,10 +106,9 @@ function onlyThisCar(html) {
   html = html.replace(/\n  <section class="more">[\s\S]*?<\/section>/, "");
   html = html.replace(/\s*<span>WhatsApp <a href="https:\/\/wa\.me\/[^"]*"[^>]*>[^<]*<\/a><\/span>/, "");
   // Layout (owner 22 Dec 2026): the same listing as Cars for Sale (big photo slide on top, the details underneath),
-  // with one difference: an "Apply for a test drive" button straight under the photos that sticks under the header
+  // with one difference: a "Book a test drive" button straight under the photos that sticks under the header
   // as they scroll. The dark welcome block is hidden on these pages.
   html = html.replace(/(\n    <div class="gal">[\s\S]*?\n    <\/div>)(\n    <div class="sheet__body">)/, "$1\n    " + LP_APPLY + "$2");
-  html = html.replace(/(<button class="enq" id="sTd" type="button">)Book a test drive(<\/button>)/, "$1Apply for a test drive$2");
   return html;
 }
 
@@ -174,7 +174,7 @@ function thanksPage(ctx) {
     <h1 id="h">${look ? "Thanks for having a look" : "Thank you for your interest"}</h1>
 ${later ? `<p class="lead">${look ? "We'll check in with you in a few weeks." : "We'll be in touch in the future."}</p>
     <p class="sub">Enjoy the rest of your day.</p>` : `<p class="lead">We'll be in touch shortly.</p>
-    <p class="sub" id="sub">We have your test drive application and will call you to book a time that suits you.</p>
+    <p class="sub" id="sub">We have your test drive request and will call you to book a time that suits you.</p>
     <ol>
       <li><div><b>We call you</b><span>We answer your questions about the car and pick a test drive time.</span></div></li>
       <li><div><b>Test drive it</b><span>At our workshop, 6 Lolands Rd, Salisbury Plain. Bring your driver's licence.</span></div></li>
@@ -192,7 +192,7 @@ try {
   if (t) {
     var esc = function(s){ return String(s || "").replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     if (t.name) document.getElementById("h").textContent = (${look ? '"Thanks for looking, "' : '"Thank you, "'}) + t.name;
-    if ((t.car || t.phone) && document.getElementById("sub")) document.getElementById("sub").innerHTML = "We have your test drive application" + (t.car ? " for the <b>" + esc(t.car) + "</b>" : "") +
+    if ((t.car || t.phone) && document.getElementById("sub")) document.getElementById("sub").innerHTML = "We have your test drive request" + (t.car ? " for the <b>" + esc(t.car) + "</b>" : "") +
       ". We will call you" + (t.phone ? " on <b>" + esc(t.phone) + "</b>" : "") + " to book a time that suits you.";
   }
 } catch (e) {}
