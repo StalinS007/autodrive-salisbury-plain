@@ -5,69 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
 <title>Find My Next Car | AutoDrive Salisbury Plain</title>
-<meta name="description" content="Our done-for-you car programme: we find, inspect, negotiate and prepare your next car. See if you qualify." />
+<meta name="description" content="Our done-for-you car programme: we find, inspect, negotiate and prepare your next car. Apply and we'll call you." />
 <link rel="icon" type="image/png" href="images/logo-autodrive.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
-  :root{ --red:#c0392b; --ink:#141414; --grey:#6b6b6b; --line:#e4e4e4; --bg:#f4f4f5; --ok:#0a7a33; }
+  /* Typeform-style funnel, ONE question per screen (owner 2026-12-28). Same feel as the ads test drive form in cars.html,
+     but its own look so the two are never confused: white, a real car photo, big rounded answers, dashes for progress.
+     The ads form is a black full-screen overlay. Photo = our own stock (images/venue), never an AI picture. */
+  :root{ --red:#C01418; --red-dk:#930E12; --ink:#0E0E0E; --g700:#3F3F46; --g500:#6B7280; --g300:#D4D4D8; --g100:#F1F1F3; }
   *{box-sizing:border-box;}
-  body{ margin:0; background:var(--bg); color:var(--ink); font-family:Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif; font-size:16px; line-height:1.5; }
-  .wrap{max-width:520px; margin:0 auto; padding:0 16px 50px;}
-  header{background:var(--ink); padding:18px 0; margin-bottom:20px;}
-  header .wrap{padding-bottom:0; display:flex; align-items:center; justify-content:space-between;}
-  header img{height:52px; display:block;}
-  .card{background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px 20px; margin-bottom:14px;}
-  h1{ font-family:Anton,Impact,sans-serif; font-weight:400; text-transform:uppercase; font-size:30px; letter-spacing:.3px; margin:0 0 8px; line-height:1.05; }
-  h1 span{color:var(--red);}
-  h2{ font-size:20px; font-weight:800; margin:0 0 4px; line-height:1.25; }
-  .sub{color:var(--grey); margin:0 0 16px;}
-  .ticks{list-style:none; padding:0; margin:0 0 6px;}
-  .ticks li{padding:7px 0 7px 30px; position:relative; border-top:1px solid var(--line);}
-  .ticks li:last-child{border-bottom:1px solid var(--line);}
-  .ticks li::before{content:"\2713"; position:absolute; left:4px; top:7px; color:var(--red); font-weight:800;}
-  .tag{display:inline-block; background:#fdecec; color:#8a1f1f; font-size:13px; font-weight:700; border-radius:999px; padding:5px 12px; margin:14px 0 0;}
-  .progress{height:6px; background:var(--line); border-radius:999px; overflow:hidden; margin:0 0 18px;}
-  .progress i{display:block; height:100%; width:0; background:var(--red); transition:width .25s ease;}
-  .step-count{font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--grey); font-weight:600; margin:0 0 6px;}
-  .opts{display:grid; gap:10px; margin-top:16px;}
-  .opt{ display:block; width:100%; text-align:left; font:inherit; font-size:16.5px; font-weight:600; color:var(--ink); background:#fff; border:2px solid #d6d6d6; border-radius:12px; padding:15px 16px; cursor:pointer; }
-  .opt:hover{border-color:var(--ink);}
-  .opt:focus-visible{outline:2px solid var(--red); outline-offset:2px;}
-  .opt.is-picked{border-color:var(--red); background:#fff6f5;}
-  label{display:block; font-weight:600; font-size:14px; margin:16px 0 6px;}
-  input[type=text], input[type=tel], input[type=email], textarea{ width:100%; font:inherit; font-size:17px; padding:14px; border:1px solid #cfcfcf; border-radius:10px; }
-  input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:var(--red);}
-  .btn{ display:flex; align-items:center; justify-content:center; gap:8px; width:100%; font:inherit; font-size:16px; font-weight:700; cursor:pointer; padding:15px; border-radius:999px; border:2px solid transparent; text-decoration:none; margin-top:16px; }
-  .btn--red{background:var(--red); color:#fff; border-color:var(--red);}
-  .btn--ghost{background:#fff; color:var(--ink); border-color:#cfcfcf;}
-  .back{background:none; border:0; font:inherit; font-size:14px; color:var(--grey); cursor:pointer; padding:10px 0 0; text-decoration:underline;}
-  .hint{font-size:13px; color:var(--grey); margin:10px 0 0;}
-  .brand{background:var(--ink); color:#fff; border-radius:14px; padding:16px; margin:16px 0 0; font-size:14px; line-height:1.4;}
-  .brand .row{display:flex; align-items:center; gap:14px; margin:0 0 12px;}
-  .brand .face{width:76px; height:76px; border-radius:50%; object-fit:cover; border:3px solid var(--red); flex:none;}
-  .brand .logo{width:140px; max-width:45%; height:auto;}
-  .brand b{display:block; font-size:15px;}
-  .brand span{display:block; color:#c9c9c9;}
-  .cal{min-width:280px; height:700px; margin:14px -8px 0; border-radius:12px; overflow:hidden; background:#fff;}
-  .hint a{color:var(--ink);}
-  .intro{color:var(--grey); font-size:15px; margin:0 0 10px;}
-  .done{background:#e9f6ee; color:var(--ok); border-radius:10px; padding:10px 12px; font-weight:700; font-size:15px; margin:0 0 14px;}
-  .done::before{content:"\2713  ";}
-  #otherWrap:not([hidden]){animation:drop .2s ease-out;}
-  @keyframes drop{from{opacity:0; transform:translateY(-6px);}to{opacity:1; transform:none;}}
-  .gift{display:flex; align-items:center; gap:14px; background:#fff6f5; border:1.5px dashed var(--red); border-radius:12px; padding:12px 14px; margin:0 0 2px; font-size:14px; line-height:1.35;}
-  .gift b{display:block; font-size:15px; color:var(--ink);}
-  .gift span{display:block; color:var(--grey);}
-  .gift .gift-tag{display:inline-block; background:var(--red); color:#fff; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; border-radius:4px; padding:2px 7px; margin:0 0 4px;}
-  .gift-cover{flex:none; width:58px; height:80px; background:#000; color:#fff; border-radius:4px; padding:7px 6px; font-family:Anton,Impact,sans-serif; text-transform:uppercase; font-size:11px; line-height:1.05; box-shadow:0 3px 8px rgba(0,0,0,.25); border-top:3px solid var(--red);}
-  .gift-cover b{display:inline; font-size:inherit; color:var(--red); font-weight:400;}
-  .err{font-size:14px; color:#8a1f1f; margin:8px 0 0;}
-  .note{border-radius:10px; padding:13px 15px; margin-top:14px; font-size:15px; background:#eef4fb; border:1px solid #d3e2f3; color:#1f3d5c;}
-  .foot{text-align:center; font-size:12.5px; color:#999; margin-top:22px;}
-  .foot a{color:var(--grey);}
+  html{-webkit-text-size-adjust:100%;}
+  body{margin:0; background:#fff; color:var(--ink); font-family:Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif; font-size:16px; line-height:1.5;}
   [hidden]{display:none !important;}
+  button{font:inherit; color:inherit;}
+  .shell{min-height:100vh; min-height:100dvh; display:flex; flex-direction:column;}
+
+  /* Photo side: a band on top on phones (tall on the first screen, thin after), the left half on computers */
+  .side{position:relative; flex:none; background:#fff;}
+  .side__top{display:flex; align-items:center; justify-content:center; padding:10px 16px;}
+  .side__top img{height:40px; width:auto; display:block;}
+  .side__pic{height:27vh; height:27dvh; max-height:260px; overflow:hidden; transition:height .45s ease;}
+  .side__pic img{width:100%; height:100%; object-fit:cover; object-position:50% 58%; display:block;}
+  .is-asking .side__pic{height:56px;}
+  .side__by{display:none;}
+
+  .main{flex:1; display:flex; flex-direction:column; min-width:0;}
+  .dash{display:flex; gap:5px; padding:14px 20px 0;}
+  .dash i{flex:1; height:5px; border-radius:99px; background:var(--g300); transition:background .3s;}
+  .dash i.is-on{background:var(--red);}
+  .stage{flex:1; display:flex;}
+  .q{width:100%; max-width:600px; margin:0 auto; padding:22px 20px 34px; animation:qIn .38s ease both;}
+  .q.is-back{animation-name:qBack;}
+  @keyframes qIn{from{opacity:0; transform:translateY(34px);}to{opacity:1; transform:none;}}
+  @keyframes qBack{from{opacity:0; transform:translateY(-34px);}to{opacity:1; transform:none;}}
+
+  h1{font-family:Anton,Impact,sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:.3px; font-size:clamp(34px,9vw,58px); line-height:1.04; margin:0 0 10px; text-wrap:balance;}
+  h1 span{color:var(--red);}
+  h2{font-size:clamp(23px,5.8vw,32px); font-weight:800; letter-spacing:-.02em; line-height:1.2; margin:0 0 8px; text-wrap:balance;}
+  .ask{font-size:18px; font-weight:700; margin:20px 0 0;}
+  .sub{color:var(--g700); font-size:16.5px; margin:0;}
+  .hint{color:var(--g500); font-size:14px; margin:14px 0 0;}
+  .tag{display:inline-block; font-weight:700; font-size:14px; color:var(--red); margin:10px 0 0;}
+
+  .opts{display:grid; gap:10px; margin-top:20px;}
+  .opt{display:flex; align-items:center; gap:14px; width:100%; min-height:62px; text-align:left; font-size:18px; font-weight:600; line-height:1.3; background:var(--g100); border:2px solid transparent; border-radius:16px; padding:12px 16px; cursor:pointer; transition:background .15s,border-color .15s;}
+  .opt kbd{flex:none; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#fff; font:inherit; font-size:14px; font-weight:700;}
+  .opt:focus-visible,.btn:focus-visible,.nav button:focus-visible,.back:focus-visible{outline:3px solid var(--ink); outline-offset:2px;}
+  .opt.is-picked{background:var(--red); color:#fff;}
+  .opt.is-picked kbd{color:var(--red);}
+  @media (hover:hover){ .opt:not(.is-picked):hover{border-color:var(--ink);} }
+
+  label{display:block; font-weight:700; font-size:14.5px; margin:14px 0 6px;}
+  input,textarea{display:block; width:100%; font:inherit; font-size:18px; color:var(--ink); background:var(--g100); border:2px solid transparent; border-radius:14px; padding:13px 15px;}
+  textarea{margin-top:18px; resize:vertical;}
+  input::placeholder{color:#75757e;}
+  input:focus,textarea:focus{outline:0; background:#fff; border-color:var(--ink);}
+  .btn{display:flex; align-items:center; justify-content:center; width:100%; font-size:18px; font-weight:700; cursor:pointer; background:var(--red); color:#fff; border:0; border-radius:16px; padding:17px 24px; margin-top:20px;}
+  .btn:hover{background:var(--red-dk);}
+  .btn:disabled{opacity:.7; cursor:default;}
+  .err{font-size:15px; font-weight:600; color:var(--red-dk); margin:12px 0 0;}
+
+  .gift{display:flex; align-items:center; gap:14px; margin:16px 0 2px; font-size:14.5px; line-height:1.35;}
+  .gift b{display:block; font-size:16px;}
+  .gift span{display:block; color:var(--g700);}
+  .gift-cover{flex:none; width:54px; height:74px; background:var(--ink); color:#fff; border-radius:4px; padding:7px 6px; font-family:Anton,Impact,sans-serif; text-transform:uppercase; font-size:10.5px; line-height:1.05; border-top:3px solid var(--red);}
+  .gift .gift-cover b{display:inline; font-size:inherit; color:#ff5a5e; font-weight:400;}
+  .done{display:flex; gap:10px; color:#0a6b2d; font-weight:700; font-size:15.5px; line-height:1.4; margin:0 0 18px;}
+  .done::before{content:"\2713";}
+
+  .next{list-style:none; counter-reset:n; margin:26px 0 0; padding:0; display:grid; gap:16px;}
+  .next li{counter-increment:n; display:grid; grid-template-columns:36px 1fr; gap:14px;}
+  .next li::before{content:counter(n); display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--ink); color:#fff; font-weight:800;}
+  .next b{display:block; font-size:17px;}
+  .next span{color:var(--g700); font-size:15.5px; line-height:1.45; display:block;}
+  .who{display:flex; align-items:center; gap:14px; margin:28px 0 0; font-size:14.5px; line-height:1.4; color:var(--g700);}
+  .who img{width:60px; height:60px; border-radius:50%; object-fit:cover; flex:none;}
+  .who b{display:block; color:var(--ink); font-size:16px;}
+
+  .foot{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; padding:0 20px calc(16px + env(safe-area-inset-bottom)); max-width:600px; width:100%; margin:0 auto;}
+  .foot p{margin:0; font-size:12.5px; line-height:1.45; color:var(--g500);}
+  .back{flex:none; background:none; border:2px solid var(--g300); border-radius:99px; font-size:14.5px; font-weight:700; padding:8px 18px; cursor:pointer;}
+  .back:hover{border-color:var(--ink);}
+
+  @media (min-width:900px){
+    .shell{flex-direction:row; height:100vh; height:100dvh;}
+    .side{width:42%; overflow:hidden;}
+    .side__top{position:absolute; z-index:1; top:0; left:0; background:#fff; padding:18px 26px; border-radius:0 0 22px 0;}
+    .side__top img{height:58px;}
+    .side__pic,.is-asking .side__pic{height:100%; max-height:none;}
+    .side__pic img{object-position:35% 50%;}
+    .side__by{display:block; position:absolute; left:0; right:0; bottom:0; margin:0; padding:80px 30px 26px; background:linear-gradient(transparent,rgba(0,0,0,.8)); color:#fff; font-size:15px;}
+    .side__by b{display:block; font-size:17px;}
+    .main{overflow-y:auto;}
+    .dash{padding:34px 48px 0; width:100%; max-width:696px; margin:0 auto;}
+    .q{margin:auto; max-width:696px; padding:30px 48px;}
+    .opt{max-width:520px;}
+    .btn{width:auto; min-width:220px; display:inline-flex;}
+    .foot{max-width:696px; padding:0 48px 26px;}
+    .foot .addr{display:none;}
+  }
+  @media (max-height:700px) and (max-width:899px){ .side__pic{height:20vh; height:20dvh;} .q{padding-top:16px;} .opts{margin-top:14px;} .opt{min-height:56px;} }
+  @media (prefers-reduced-motion:reduce){ .q{animation:none;} .side__pic{transition:none;} }
 </style>
 <!-- Google Analytics 4 (same property as the rest of the site) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5QT9NZ63W1"></script>
@@ -92,70 +132,45 @@
 </script>
 </head>
 <body>
-<header><div class="wrap"><a href="/"><img src="images/logo-dark.png" alt="AutoDrive Salisbury Plain" onerror="this.src='images/logo-autodrive.png'"></a></div></header>
-
-<div class="wrap">
-  <!-- Intro -->
-  <div class="card" id="intro">
-    <h1>Exactly the car you want, in <span>30 days or less</span></h1>
-    <p class="sub">For skilled professionals and families looking to save time and hassle.</p>
-    <span class="tag">Limited spots each month</span>
-    <h2 style="margin-top:20px">Check your eligibility: are you based in Australia?</h2>
-    <div class="opts">
-      <button class="opt" id="ausYes" type="button">Yes, I'm in Australia</button>
-      <button class="opt" id="ausNo" type="button">No</button>
+<div class="shell" id="shell">
+  <div class="side">
+    <div class="side__top"><img src="/images/logo-light-trim.png" alt="AutoDrive Salisbury Plain" width="360" height="198"></div>
+    <div class="side__pic"><img src="/images/venue/venue-01.jpg" alt="" width="607" height="1080"></div>
+    <p class="side__by"><b>AutoDrive Salisbury Plain</b>6 Lolands Rd, Salisbury Plain SA 5109<br>Licensed dealer, MVD 343921</p>
+  </div>
+  <main class="main">
+    <div class="dash" id="dash" aria-hidden="true" hidden></div>
+    <div class="stage" id="stage"></div>
+    <div class="foot">
+      <p><span class="addr">AutoDrive Salisbury Plain<br>6 Lolands Rd, Salisbury Plain SA 5109</span></p>
+      <button class="back" id="backBtn" type="button" hidden>Back</button>
     </div>
-    <p class="hint">Takes under a minute. Most answers are one tap.</p>
-  </div>
-
-  <!-- Question steps are rendered here -->
-  <div class="card" id="quiz" hidden>
-    <div class="progress"><i id="bar"></i></div>
-    <p class="step-count" id="count"></p>
-    <div id="stepBody"></div>
-    <button class="back" id="backBtn" type="button">Back</button>
-  </div>
-
-  <!-- Endings -->
-  <div class="card" id="end" hidden>
-    <div id="endBody"></div>
-  </div>
-
-  <p class="foot">AutoDrive Salisbury Plain · 6 Lolands Rd, Salisbury Plain SA 5109<br>We only use your details to contact you about the programme.</p>
+  </main>
 </div>
 
 <script>
 (function(){
   "use strict";
 
-  // === Paste Stalin's booking page link here (Calendly or Google Calendar appointment schedule). ===
-  // Calendly: answers are pre-filled into the booking (its first invitee question must be
-  // "Your application", multiple lines; see AUTODRIVE_PROJECT_CONTEXT.md 7f). Google booking page: opens as-is. Empty: qualified people
-  // get a WhatsApp button with their answers instead.
-  var BOOKING_URL = "https://calendly.com/autodrive5109/30min";
-  var WHATSAPP = "61432520230";
-  // Email alert to Stalin when someone finishes (tools/car-finder-alert.gs, Apps Script /exec URL).
-  // Empty = no email. ALERT_TOKEN must match TOKEN in the script.
+  // CALL-BASED FUNNEL (owner 2026-12-28; the Zoom call and Calendly booking are gone): they apply, Stalin rings them, and
+  // the test drive is booked on that call. The result that counts is a booked test drive.
+  // Email to Stalin: tools/car-finder-alert.gs (Apps Script /exec URL). ALERT_TOKEN must match TOKEN in the script.
   var ALERT_URL = "https://script.google.com/macros/s/AKfycbyi59OWP3JmG8kkcP8NTnY43CtMJU1BXX1RMByJ3f_vbACxki3rBnOmqRBhyBZzihjvHA/exec";
   var ALERT_TOKEN = "ad-find-2026";
+  var ELSEWHERE = "Elsewhere in Australia";
 
-  // Qualifying taps first (anyone who doesn't fit finds out before typing anything), then name + mobile + email
-  // on one screen (with the free guide), then "about you" last. "What matters most" was removed 2026-11-24 (owner):
-  // both real starters since 16 Nov left there; the car they want is now asked in the last, optional question.
+  // Qualifying taps first (anyone who doesn't fit finds out before typing anything), then name + mobile + email on one
+  // screen (with the free guide), then the car they want, last and optional.
   var STEPS = [
-    { id:"location", q:"Where in Australia?", opts:["Adelaide","Elsewhere in Australia"] },
-    { id:"budget", q:"Total budget for everything", sub:"This service starts from $10k.",
+    { id:"location", q:"Where in Australia are you?", opts:["Adelaide", ELSEWHERE] },
+    { id:"budget", q:"What's your total budget for everything?", sub:"This service starts from $10k.",
       opts:["$10k to $20k","$20k to $30k","$30k to $50k","$50k+"] },
-    { id:"funds", q:"Do you have the funds ready to buy within 30 days?", note:"Note: proof of funds may be necessary.",
+    { id:"funds", q:"Do you have the funds ready to buy within 30 days?", hint:"Proof of funds may be necessary.",
       opts:["Yes, cash/savings ready","Yes, finance approved","Not yet"], stop:{ "Not yet":"funds" } },
-    { id:"timing", q:"I'm looking to buy within the next couple of months", opts:["Yes","Not yet"], stop:{ "Not yet":"timing" } },
-    { id:"contact", q:"Good news, you look like a fit", sub:"Buying a car is hard. Too many ads. Too many checks. Too much paperwork. So we made a free guide. We'll email it to you. Then we'll get in touch to help you find a car that suits you.", type:"contact", gift:true,
-      note:"No spam. We only contact you about your car." },
-    // After the guide is "given", this screen frames finding the car as the next step. Optional (owner 2026-11-16).
-    { id:"about", done:"Done. Your free guide is on its way to your inbox.",
-      q:"Now let's find your car. What car are you after, who is it for, and what will you use it for?", type:"textarea", optional:true,
-      sub:"Optional, but it helps us pick the right cars.", button:"Find my car",
-      placeholder:"", autocomplete:"off" }
+    { id:"timing", q:"Are you looking to buy within the next couple of months?", opts:["Yes","Not yet"], stop:{ "Not yet":"timing" } },
+    { id:"contact", type:"contact", q:"Good news, you look like a fit. Who should we call?" },
+    { id:"about", type:"about", q:"What car are you after, who is it for, and what will you use it for?",
+      sub:"Optional, but it helps us pick the right cars before we call." }
   ];
 
   var ENDINGS = {
@@ -164,283 +179,184 @@
     timing:  { h:"Thanks for checking", p:"Please get in touch with us when you're ready to buy." }
   };
 
-  var answers = {};
-  var i = 0;
-  var $ = function(id){ return document.getElementById(id); };
+  var FIELDS = [
+    { k:"name", id:"nameIn", l:"Your name", t:"text", ac:"name", ph:"First and last name" },
+    { k:"mobile", id:"mobileIn", l:"Your mobile number", t:"tel", ac:"tel", ph:"04xx xxx xxx" },
+    { k:"email", id:"emailIn", l:"Your email (for the free guide)", t:"email", ac:"email", ph:"you@example.com" }
+  ];
 
-  // Lead source: the page's own UTM tags (e.g. the Instagram bio link) travel with the application.
+  var answers = {}, i = -1, busy = false, sentKey = "", ended = "", finished = false;   // i = -1 is the first screen
+  var $ = function(id){ return document.getElementById(id); };
+  var desktop = window.matchMedia("(hover:hover) and (min-width:900px)").matches;
+
+  // Lead source: the page's own UTM tags (e.g. the Instagram story link) travel with the application.
   var params = new URLSearchParams(location.search);
   var src = ["utm_source","utm_medium","utm_campaign"].map(function(k){ return params.get(k) || ""; });
-  var sourceText = src[0] ? src.filter(Boolean).join(" / ") : "direct";
+  function sourceText(){
+    if (src[0]) return src.filter(Boolean).join(" / ");
+    try { var d = window.LEADSRC && window.LEADSRC.describe && window.LEADSRC.describe(); if (d && d.last && d.last.how) return d.last.how; } catch (e) {}
+    return "direct";
+  }
 
   function track(name, p){ if (typeof gtag === "function") gtag("event", name, p || {}); }
-
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+  function first(){ return answers.name.split(" ")[0]; }
+  function local(){ return answers.location !== ELSEWHERE; }
 
-  function render(){
-    var s = STEPS[i];
-    $("bar").style.width = Math.round(i / STEPS.length * 100) + "%";
-    $("count").textContent = "Question " + (i + 1) + " of " + STEPS.length;
-    var html = (s.done ? "<p class=\"done\">" + esc(s.done) + "</p>" : "") + (s.intro ? "<p class=\"intro\">" + esc(s.intro) + "</p>" : "") + "<h2>" + esc(s.q) + "</h2>" + (s.sub ? "<p class=\"sub\">" + esc(s.sub) + "</p>" : "");
-    if (s.opts){
-      html += "<div class=\"opts\">" + s.opts.map(function(o){
-        var picked = answers[s.id] === o || (s.ask && s.ask[o] && (answers[s.id] || "").indexOf(s.ask[o].prefix + ": ") === 0);
-        return "<button type=\"button\" class=\"opt" + (picked ? " is-picked" : "") + "\" data-v=\"" + esc(o) + "\">" + esc(o) + "</button>";
-      }).join("") + "</div>";
-      if (s.note){
-        html += "<p class=\"hint\">" + esc(s.note) + "</p>";
-      }
-      if (s.ask){
-        html += "<div id=\"otherWrap\" hidden><label for=\"otherIn\" id=\"otherLabel\"></label>" +
-                "<input type=\"text\" id=\"otherIn\" maxlength=\"80\" />" +
-                "<p class=\"err\" id=\"otherErr\" hidden></p>" +
-                "<button class=\"btn btn--red\" id=\"otherNext\" type=\"button\">Next</button></div>";
-      }
-    } else if (s.type === "contact"){
-      // The lead magnet (/car-guide.pdf). Jitty texts the link once they leave their details.
-      if (s.gift) html += "<div class=\"gift\"><div class=\"gift-cover\" aria-hidden=\"true\">The smart <b>car buying</b> strategy</div>" +
-              "<div><span class=\"gift-tag\">Free PDF</span><b>The Smart Car Buying Strategy</b><span>6 simple steps to buy a good car</span></div></div>";
-      html += "<label for=\"nameIn\">Your full name</label>" +
-              "<input type=\"text\" id=\"nameIn\" placeholder=\"First and last name\" autocomplete=\"name\" value=\"" + esc(answers.name || "") + "\" />" +
-              "<label for=\"mobileIn\">Your mobile number</label>" +
-              "<input type=\"tel\" id=\"mobileIn\" inputmode=\"tel\" placeholder=\"04xx xxx xxx\" autocomplete=\"tel\" value=\"" + esc(answers.mobile || "") + "\" />" +
-              "<label for=\"emailIn\">Your email (we'll send the free guide here)</label>" +
-              "<input type=\"email\" id=\"emailIn\" inputmode=\"email\" placeholder=\"you@example.com\" autocomplete=\"email\" autocapitalize=\"off\" spellcheck=\"false\" value=\"" + esc(answers.email || "") + "\" />" +
-              "<p class=\"err\" id=\"err\" hidden></p>" +
-              "<button class=\"btn btn--red\" id=\"textNext\" type=\"button\">Next</button>" +
-              (s.note ? "<p class=\"hint\">" + esc(s.note) + "</p>" : "");
-    } else {
-      html += (s.type === "textarea"
-                ? "<textarea id=\"textIn\" rows=\"4\" maxlength=\"400\" aria-label=\"" + esc(s.q) + "\" placeholder=\"" + esc(s.placeholder) + "\">" + esc(answers[s.id] || "") + "</textarea>"
-                : "<input type=\"" + s.type + "\" id=\"textIn\" aria-label=\"" + esc(s.q) + "\" placeholder=\"" + esc(s.placeholder) + "\" autocomplete=\"" + s.autocomplete + "\"" +
-                  (s.type === "tel" ? " inputmode=\"tel\"" : "") + " value=\"" + esc(answers[s.id] || "") + "\" />") +
-              "<p class=\"err\" id=\"err\" hidden></p>" +
-              "<button class=\"btn btn--red\" id=\"textNext\" type=\"button\">" + esc(s.button || "Next") + "</button>";
-    }
-    $("stepBody").innerHTML = html;
-    $("backBtn").hidden = false;
-
-    if (s.opts){
-      Array.prototype.forEach.call(document.querySelectorAll(".opt"), function(b){
-        b.addEventListener("click", function(){
-          var v = b.getAttribute("data-v");
-          var a = s.ask && s.ask[v];
-          if (a){
-            var prev = answers[s.id] || "";
-            Array.prototype.forEach.call(document.querySelectorAll(".opt"), function(x){ x.classList.toggle("is-picked", x === b); });
-            $("otherLabel").textContent = a.label;
-            $("otherIn").placeholder = a.placeholder;
-            $("otherIn").value = prev.indexOf(a.prefix + ": ") === 0 ? prev.slice(a.prefix.length + 2) : "";
-            $("otherErr").hidden = true;
-            b.parentNode.insertBefore($("otherWrap"), b.nextSibling);
-            $("otherWrap").hidden = false; $("otherWrap").setAttribute("data-opt", v); $("otherIn").focus();
-            return;
-          }
-          pick(s, v);
-        });
-      });
-      if (s.ask){
-        var askNext = function(){
-          var opt = $("otherWrap").getAttribute("data-opt"), a = s.ask[opt], v = $("otherIn").value.trim();
-          pick(s, v ? a.prefix + ": " + v : opt, opt);
-        };
-        $("otherNext").addEventListener("click", askNext);
-        $("otherIn").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); askNext(); } });
-      }
-    } else if (s.type === "contact"){
-      var nameIn = $("nameIn"), mobileIn = $("mobileIn"), emailIn = $("emailIn");
-      nameIn.focus();
-      var send = function(){
-        var n = nameIn.value.trim(), m = mobileIn.value.trim(), em = emailIn.value.trim();
-        if (n.length < 2){ $("err").textContent = "Please enter your name."; $("err").hidden = false; nameIn.focus(); return; }
-        if (m.replace(/\D/g, "").length < 9){ $("err").textContent = "Please enter a valid mobile number."; $("err").hidden = false; mobileIn.focus(); return; }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ $("err").textContent = "Please enter a valid email address."; $("err").hidden = false; emailIn.focus(); return; }
-        answers.name = n; answers.mobile = m; answers.email = em;
-        alertStalin("contact", "left details, still finishing the form");
-        pick(s, "given");
-      };
-      $("textNext").addEventListener("click", send);
-      [nameIn, mobileIn, emailIn].forEach(function(el){
-        el.addEventListener("keydown", function(e){
-          if (e.key !== "Enter") return;
-          e.preventDefault();
-          if (el === nameIn) mobileIn.focus(); else if (el === mobileIn) emailIn.focus(); else send();
-        });
-      });
-    } else {
-      var inp = $("textIn");
-      inp.focus();
-      var go = function(){
-        var v = inp.value.trim();
-        var bad = (s.optional && !v) ? false : s.type === "tel" ? v.replace(/\D/g, "").length < 9 : v.length < (s.type === "textarea" ? 5 : 2);
-        if (bad){
-          $("err").textContent = s.type === "tel" ? "Please enter a valid mobile number." :
-            s.type === "textarea" ? "Please tell us a little about yourself and what you need the car for." : "Please enter your name.";
-          $("err").hidden = false; return;
-        }
-        pick(s, v);
-      };
-      $("textNext").addEventListener("click", go);
-      inp.addEventListener("keydown", function(e){ if (e.key === "Enter" && s.type !== "textarea"){ e.preventDefault(); go(); } });
-    }
+  function optsHTML(list, picked){
+    return "<div class=\"opts\">" + list.map(function(o, n){
+      return "<button type=\"button\" class=\"opt" + (picked === o ? " is-picked" : "") + "\" data-v=\"" + esc(o) + "\"><kbd aria-hidden=\"true\">" + "ABCDEF".charAt(n) + "</kbd><span>" + esc(o) + "</span></button>";
+    }).join("") + "</div>";
   }
 
-  // gaAnswer: the button label when v holds typed words, so free text never reaches Analytics.
-  function pick(s, v, gaAnswer){
-    if (s.type !== "contact") answers[s.id] = v;
-    // Typed screens are tracked as "done" only: names, numbers and free text never go to Analytics.
-    track("car_apply_step", s.opts ? { step: s.id, answer: gaAnswer || v } : { step: s.id });
-    if (s.stop && s.stop[v]) return stop(s.stop[v]);
-    i++;
-    if (i < STEPS.length) render(); else qualified();
-  }
-
-  function show(id){
-    $("intro").hidden = id !== "intro";
-    $("quiz").hidden = id !== "quiz";
-    $("end").hidden = id !== "end";
+  // asking = the photo shrinks to a thin band (phones); step = how many dashes are filled (-1 hides them)
+  function paint(html, o){
+    $("stage").innerHTML = "<div class=\"q" + (o.back ? " is-back" : "") + "\">" + html + "</div>";
+    $("shell").classList.toggle("is-asking", !!o.asking);
+    $("dash").hidden = o.step < 0;
+    $("dash").innerHTML = STEPS.map(function(s, n){ return "<i" + (n < o.step ? " class=\"is-on\"" : "") + "></i>"; }).join("");
+    $("backBtn").hidden = !o.canBack;
     window.scrollTo(0, 0);
+    var h = $("stage").querySelector("h1,h2");
+    if (h && !o.initial){ h.tabIndex = -1; h.style.outline = "none"; h.focus({ preventScroll: true }); }
   }
 
-  // One email per outcome, only once they've left a name and mobile: "contact" the moment they
-  // give their details (even if they never finish), "qualified" when they reach the booking step,
-  // then "booked" when they confirm a time in the embedded Calendly.
-  var alerted = {};
-  function alertStalin(outcome, reason){
-    if (!ALERT_URL || !answers.name || !answers.mobile || alerted[outcome + reason]) return;
-    alerted[outcome + reason] = true;
-    var d = { token: ALERT_TOKEN, outcome: outcome, reason: reason || "", source: sourceText };
-    ["name","mobile","email","location","about","budget","funds","timing","priority"].forEach(function(k){ if (answers[k]) d[k] = answers[k]; });
-    try {
-      fetch(ALERT_URL, { method: "POST", mode: "no-cors", keepalive: true,
-        headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) });
-    } catch (err) {}
+  function intro(back, initial){
+    i = -1; ended = "";
+    paint("<h1>Exactly the car you want, in <span>30 days or less</span></h1>" +
+      "<p class=\"sub\">For skilled professionals and families looking to save time and hassle.</p>" +
+      "<span class=\"tag\">Limited spots each month</span>" +
+      "<p class=\"ask\">Are you based in Australia?</p>" + optsHTML(["Yes, I'm in Australia","No"], "") +
+      "<p class=\"hint\">Takes under a minute. Most answers are one tap.</p>", { step:-1, back:back, initial:initial });
+  }
+
+  function show(n, back){
+    i = n; ended = "";
+    var s = STEPS[i], h = "";
+    if (s.type === "contact"){
+      h = "<h2>" + esc(s.q) + "</h2><p class=\"sub\">" + (local() ? "We'll call you to help you find a car that suits you, and book your test drive." : "We'll call you to help you find a car that suits you.") + "</p>" +
+        "<div class=\"gift\"><div class=\"gift-cover\" aria-hidden=\"true\">The smart <b>car buying</b> strategy</div>" +
+        "<div><b>Free guide, emailed to you now</b><span>The Smart Car Buying Strategy: 6 simple steps to buy a good car.</span></div></div>" +
+        FIELDS.map(function(f, n){
+          return "<label for=\"" + f.id + "\">" + f.l + "</label><input id=\"" + f.id + "\" type=\"" + f.t + "\" autocomplete=\"" + f.ac + "\" maxlength=\"100\" placeholder=\"" + f.ph + "\"" +
+            (f.t === "email" ? " autocapitalize=\"off\" spellcheck=\"false\"" : "") + " enterkeyhint=\"" + (n < 2 ? "next" : "done") + "\" value=\"" + esc(answers[f.k] || "") + "\">";
+        }).join("") +
+        "<p class=\"err\" id=\"err\" role=\"alert\" hidden></p><button class=\"btn\" id=\"go\" type=\"button\">Request my call</button>" +
+        "<p class=\"hint\">No spam. We only contact you about your car.</p>";
+    } else if (s.type === "about"){
+      h = "<p class=\"done\">Got it, " + esc(first()) + ". We'll call you, and your free guide is on its way to your inbox.</p><h2>" + esc(s.q) + "</h2><p class=\"sub\">" + esc(s.sub) + "</p>" +
+        "<textarea id=\"aboutIn\" rows=\"4\" maxlength=\"400\" aria-label=\"" + esc(s.q) + "\">" + esc(answers.about || "") + "</textarea>" +
+        "<button class=\"btn\" id=\"go\" type=\"button\">Finish</button>";
+    } else {
+      h = "<h2>" + esc(s.q) + "</h2>" + (s.sub ? "<p class=\"sub\">" + esc(s.sub) + "</p>" : "") + optsHTML(s.opts, answers[s.id]) + (s.hint ? "<p class=\"hint\">" + esc(s.hint) + "</p>" : "");
+    }
+    paint(h, { step:i + 1, back:back, asking:true, canBack:true });
+    // Computers only: on phones the keyboard would cover the screen before they have read it.
+    if (desktop && ($("nameIn") || $("aboutIn"))) ($("nameIn") || $("aboutIn")).focus({ preventScroll: true });
   }
 
   function stop(reason){
     var e = ENDINGS[reason];
+    ended = reason;
     track("car_apply_disqualified", { reason: reason });
-    alertStalin("stopped", reason);
-    $("endBody").innerHTML = "<h1>" + esc(e.h) + "</h1><p class=\"sub\">" + esc(e.p) + "</p>" +
-      (e.link ? "<a class=\"btn btn--ghost\" href=\"" + e.link.href + "\">" + esc(e.link.text) + "</a>" : "") +
-      "<button class=\"back\" type=\"button\" id=\"endBack\">Back</button>";
-    $("endBack").addEventListener("click", function(){
-      if (reason === "outside"){ show("intro"); return; }
-      show("quiz"); render();
-    });
-    show("end");
+    paint("<h1>" + esc(e.h) + "</h1><p class=\"sub\">" + esc(e.p) + "</p>", { step:-1, canBack:true });
   }
 
-  function summary(){
-    return [
-      "About: " + ((answers.about || "").replace(/\s+/g, " ") || "(left blank)"), answers.location, "Budget " + answers.budget, answers.funds,
-      "Buying in next couple of months: " + answers.timing,
-      "Source: " + sourceText
-    ].join(" | ");
+  function payload(outcome){
+    var d = { token: ALERT_TOKEN, outcome: outcome, source: sourceText(), page: location.origin + location.pathname };
+    ["name","mobile","email","location","about","budget","funds","timing"].forEach(function(k){ if (answers[k]) d[k] = answers[k]; });
+    return { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) };
+  }
+  function err(t, id){ $("err").textContent = t; $("err").hidden = false; if (id) $(id).focus(); }
+
+  // The lead is sent here, BEFORE the last question, so people who stop early still get their call. It only moves on
+  // once the script confirms it, so nobody is promised a call that Stalin never heard about.
+  function sendContact(){
+    if (busy) return;
+    var v = {};
+    FIELDS.forEach(function(f){ v[f.k] = $(f.id).value.replace(/\s+/g, " ").trim(); });
+    var digits = v.mobile.replace(/\D/g, "");
+    if (v.name.length < 2) return err("Please add your name.", "nameIn");
+    if (digits.length < 9 || digits.length > 12) return err("Please add a mobile number we can call you on.", "mobileIn");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) return err("Please add a valid email address.", "emailIn");
+    answers.name = v.name; answers.mobile = v.mobile; answers.email = v.email;
+    var key = JSON.stringify(answers, ["name","mobile","email","location","budget","funds","timing"]);
+    if (key === sentKey) return show(i + 1);   // went back and changed nothing: no second email
+    var btn = $("go"); busy = true; btn.disabled = true; btn.textContent = "Sending\u2026"; $("err").hidden = true;
+    var fail = function(why){
+      busy = false; btn.disabled = false; btn.textContent = "Request my call";
+      track("booking_send_failed", { reason: why, lead_type: "car_finder" });
+      err("That did not go through. Please try again, or call 0432 520 230.");
+    };
+    fetch(ALERT_URL, payload("contact")).then(function(r){ return r.json(); }).then(function(j){
+      if (!j || !j.ok) return fail((j && j.error) || "refused");
+      busy = false;
+      if (!sentKey) track("generate_lead", { lead_type: "car_finder", budget: answers.budget });
+      sentKey = key;
+      track("car_apply_step", { step: "contact" });   // names, numbers and typed words never go to Analytics
+      show(i + 1);
+    }, function(){ fail("network"); });
   }
 
-  function intlMobile(m){
-    var d = m.replace(/[^\d+]/g, "");
-    if (/^0\d{9}$/.test(d)) return "+61" + d.slice(1);
-    if (/^61\d{9}$/.test(d)) return "+" + d;
-    return d;
-  }
-
-  function bookingLink(){
-    if (!BOOKING_URL) return "";
-    if (BOOKING_URL.indexOf("calendly.com") < 0) return BOOKING_URL;
-    var u = new URL(BOOKING_URL);
-    u.searchParams.set("name", answers.name);
-    if (answers.email) u.searchParams.set("email", answers.email);
-    // One Calendly question ("Your application", multiple lines) carries the mobile + every answer.
-    u.searchParams.set("a1", "Mobile: " + intlMobile(answers.mobile) + "\n" + summary().split(" | ").join("\n"));
-    ["utm_source","utm_medium","utm_campaign"].forEach(function(k, n){ if (src[n]) u.searchParams.set(k, src[n]); });
-    return u.toString();
-  }
-
-  // Inline Calendly: picking a time counts as the book click, a confirmed booking as the lead.
-  var calSeen = {};
-  function loadCalendly(link){
-    // Name + answers are appended with %20 spaces: the widget re-encodes a "+" literally ("Test+Person").
-    var u = new URL(link), a1 = u.searchParams.get("a1") || "";
-    var em = u.searchParams.get("email") || "";
-    u.searchParams.delete("name"); u.searchParams.delete("a1"); u.searchParams.delete("email");
-    u.searchParams.set("hide_event_type_details", "1");
-    u.searchParams.set("hide_gdpr_banner", "1");
-    u.searchParams.set("primary_color", "c0392b");
-    var url = u.toString() + "&name=" + encodeURIComponent(answers.name) + (em ? "&email=" + encodeURIComponent(em) : "") + "&a1=" + encodeURIComponent(a1);
-    var go = function(){ window.Calendly.initInlineWidget({ url: url, parentElement: $("cal") }); };
-    if (window.Calendly) return go();
-    var sc = document.createElement("script");
-    sc.src = "https://assets.calendly.com/assets/external/widget.js";
-    sc.async = true; sc.onload = go;
-    document.head.appendChild(sc);
-    window.addEventListener("message", function(e){
-      if (e.origin !== "https://calendly.com" || !e.data || typeof e.data.event !== "string" || calSeen[e.data.event]) return;
-      if (e.data.event === "calendly.date_and_time_selected"){
-        calSeen[e.data.event] = true;
-        track("car_apply_book_click", { method: "calendly_embed" });
-      } else if (e.data.event === "calendly.event_scheduled"){
-        calSeen[e.data.event] = true;
-        track("car_apply_booked", { budget: answers.budget });
-        track("generate_lead", { lead_type: "car_finder", budget: answers.budget });
-        alertStalin("booked");
-      }
-    });
-  }
-
-  function qualified(){
-    $("bar").style.width = "100%";
+  function finish(){
+    if (finished) return;
+    finished = true;
+    answers.about = $("aboutIn").value.trim();
+    track("car_apply_step", { step: "about" });
     track("car_apply_qualified", { location: answers.location, budget: answers.budget, funds: answers.funds });
-    alertStalin("qualified");
-    var interstate = answers.location === "Elsewhere in Australia"
-      ? "<div class=\"note\">Good news, we can deliver to you anywhere in Australia. Interstate delivery comes with a few extra things to consider, and we'll go through them on your call.</div>"
-      : "";
-    var link = bookingLink();
-    var btn, embed = link && link.indexOf("calendly.com") >= 0;
-    if (embed){
-      // Calendly sits inside our page (dark AutoDrive panel above it: Jitty photo, logo, address); the plain link is the fallback.
-      btn = "<div class=\"brand\"><div class=\"row\"><img class=\"face\" src=\"images/jitty-headshot.jpg\" alt=\"Jitty, AutoDrive's licensed dealer and mechanic\">" +
-            "<img class=\"logo\" src=\"images/logo-white-trim.png\" alt=\"AutoDrive Salisbury Plain\"></div>" +
-            "<b>AutoDrive Salisbury Plain</b><span>6 Lolands Rd, Salisbury Plain SA 5109</span><span>Jitty, licensed dealer and mechanic</span></div>" +
-            "<div class=\"cal\" id=\"cal\"></div>" +
-            "<p class=\"hint\">It's a quick 15 minute Zoom call, and the link comes in your confirmation email. Calendar not showing? " +
-            "<a id=\"bookBtn\" href=\"" + esc(link) + "\" target=\"_blank\" rel=\"noopener\">Open the booking page</a></p>";
-    } else if (link){
-      btn = "<a class=\"btn btn--red\" id=\"bookBtn\" href=\"" + esc(link) + "\" target=\"_blank\" rel=\"noopener\">Book my eligibility call</a>" +
-            "<p class=\"hint\">Pick a time that suits you. It's a quick 15 minute Zoom call, and the link comes in your confirmation email.</p>";
-    } else {
-      var msg = "Hi AutoDrive, I've applied for the car programme. Please book my eligibility call.\n" +
-                "Name: " + answers.name + "\nMobile: " + answers.mobile + "\nEmail: " + answers.email + "\n" + summary().split(" | ").join("\n");
-      btn = "<a class=\"btn btn--red\" id=\"bookBtn\" href=\"https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg) + "\" target=\"_blank\" rel=\"noopener\">Book my call on WhatsApp</a>" +
-            "<p class=\"hint\">Your answers are already in the message. Just press send and we'll lock in a time.</p>";
-    }
-    $("endBody").innerHTML = "<h1>You may <span>qualify</span></h1>" +
-      "<p class=\"sub\">Thanks " + esc(answers.name.split(" ")[0]) + ". " +
-      (embed ? "Pick a time below for a quick eligibility call to talk through the car you want." : "The next step is a quick eligibility call to talk through the car you want.") + "</p>" +
-      interstate + btn;
-    $("bookBtn").addEventListener("click", function(){
-      track("car_apply_book_click", { method: link ? "booking_page" : "whatsapp" });
-      track("generate_lead", { lead_type: "car_finder", budget: answers.budget });
-    });
-    show("end");
-    if (embed) loadCalendly(link);
+    if (answers.about) try { fetch(ALERT_URL, payload("qualified")).catch(function(){}); } catch (e) {}   // second email only if they told us about the car
+    paint("<h1>Thanks " + esc(first()) + ", <span>we'll call you soon</span></h1><p class=\"sub\">Keep your phone handy. We'll ring you on <b>" + esc(answers.mobile) + "</b>.</p>" +
+      "<ol class=\"next\"><li><div><b>We call you</b><span>A quick chat about the car you want and your budget.</span></div></li>" +
+      "<li><div><b>We find the right car</b><span>Picked and checked by a licensed dealer and mechanic.</span></div></li>" +
+      (local() ? "<li><div><b>You come for a test drive</b><span>We'll book your time on the call. 6 Lolands Rd, Salisbury Plain.</span></div></li>"
+               : "<li><div><b>We get it to you</b><span>We can deliver in Australia (excluding Tasmania). We'll go through it on the call.</span></div></li>") + "</ol>" +
+      "<div class=\"who\"><img src=\"/images/jitty-headshot.jpg\" alt=\"\" width=\"60\" height=\"60\"><div><b>Jitty, AutoDrive Salisbury Plain</b>Licensed dealer and mechanic, 14+ years</div></div>",
+      { step:STEPS.length, asking:true });
   }
 
-  $("ausYes").addEventListener("click", function(){
-    answers.australia = "Yes";
-    track("car_apply_start", { lead_source: sourceText });
-    i = 0; show("quiz"); render();
+  function pick(b){
+    if (busy) return;
+    var v = b.getAttribute("data-v");
+    [].forEach.call(b.parentNode.children, function(x){ x.classList.toggle("is-picked", x === b); });
+    busy = true;
+    setTimeout(function(){
+      busy = false;
+      if (i < 0){
+        track("car_apply_start", { lead_source: sourceText() });
+        if (v === "No") stop("outside"); else show(0);
+        return;
+      }
+      var s = STEPS[i];
+      answers[s.id] = v;
+      track("car_apply_step", { step: s.id, answer: v });
+      if (s.stop && s.stop[v]) stop(s.stop[v]); else show(i + 1);
+    }, 300);
+  }
+
+  $("stage").addEventListener("click", function(e){
+    var b = e.target.closest("[data-v]");
+    if (b) return pick(b);
+    if (e.target.closest("#go")){ if (STEPS[i].type === "contact") sendContact(); else finish(); }
   });
-  $("ausNo").addEventListener("click", function(){
-    answers.australia = "No";
-    track("car_apply_start", { lead_source: sourceText });
-    stop("outside");
+  document.addEventListener("keydown", function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var id = e.target.id;
+    if (e.key === "Enter" && /^(name|mobile|email)In$/.test(id)){
+      e.preventDefault();
+      if (id === "nameIn") $("mobileIn").focus(); else if (id === "mobileIn") $("emailIn").focus(); else sendContact();
+    } else if (!/^(INPUT|TEXTAREA)$/.test(e.target.tagName) && /^[a-f]$/i.test(e.key)){
+      var b = $("stage").querySelectorAll("[data-v]")["abcdef".indexOf(e.key.toLowerCase())];
+      if (b) pick(b);
+    }
   });
   $("backBtn").addEventListener("click", function(){
-    if (i === 0){ show("intro"); return; }
-    i--; render();
+    if (busy) return;
+    if (ended === "outside") intro(true);
+    else if (ended) show(i, true);
+    else if (i === 0) intro(true);
+    else show(i - 1, true);
   });
+  intro(false, true);
 }());
 </script>
 <script src="/assets/js/leadsrc.js?v=105"></script>  <!-- lead source capture only (owner 14 Dec 2026) -->

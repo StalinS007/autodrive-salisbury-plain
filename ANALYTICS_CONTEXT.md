@@ -153,6 +153,8 @@ channel gets its own clean row in Traffic acquisition:
   (reason), car_apply_qualified, car_apply_book_click, generate_lead (lead_type=car_finder).
   From the embedded Calendly (live 2026-11-03): car_apply_book_click method=calendly_embed fires when a
   time is picked; car_apply_booked + generate_lead fire only on a CONFIRMED booking (before: generate_lead fired on the button tap).
+  Call-based page (built 2026-12-29, date it goes live is in AUTODRIVE_PROJECT_CONTEXT.md 7f): no Calendly, so car_apply_book_click and
+  car_apply_booked stop; generate_lead (car_finder) fires when name + mobile + email are sent. Do not compare its count with the Calendly period.
 - `/cars` stock page (Marketplace-style grid, added 2026-11-02), the PRIMARY offer:
   Facebook Page bio/link: `https://autodrivesalisburyplain.com.au/cars?utm_source=facebook&utm_medium=social&utm_campaign=cars`
   Instagram: `https://autodrivesalisburyplain.com.au/cars?utm_source=instagram&utm_medium=bio&utm_campaign=cars`

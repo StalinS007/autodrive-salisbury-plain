@@ -2,7 +2,7 @@
 
 **This is the one file to read first.** It replaces the older handoff notes and is kept
 current. Any Claude Code session (on Mac, phone, or the web app) should start here before
-touching the site. Last verified against the live code: **2026-12-27**.
+touching the site. Last verified against the live code: **2026-12-29**.
 
 > The other markdown files in this repo are historical and superseded:
 > - `Summary Website.md` — **OUTDATED**, describes an old black/industrial design that no
@@ -629,6 +629,21 @@ bump and no booking-modal interception). Unlisted (not in nav or sitemap) and `n
 the programme is tested. Reached from the **first Instagram bio link** ("Find my next car"):
 `https://autodrivesalisburyplain.com.au/find-my-car?utm_source=instagram&utm_medium=bio&utm_campaign=car-finder`.
 Offer details and decisions live in `STRATEGY_CONTEXT.md` (strategy branch).
+- **CALL-BASED SINCE 2026-12-29 (owner; ON THE PREVIEW, NOT LIVE YET):** the Zoom call and the Calendly booking are scrapped. Same
+  idea as the Meta ads: they apply, **Stalin rings them, and books the test drive on that call**. What counts is booked test
+  drives. The page was rebuilt as a full Typeform-style funnel that looks different from the ads form on purpose (ads = black
+  full-screen overlay; this = white, a real stock photo `images/venue/venue-01.jpg` as a band on phones / the left half on
+  computers, big rounded grey answers that turn red, six dashes for progress, `images/logo-light-trim.png`). Tap or press A to D.
+  Questions, order, budgets, stops and the free guide are unchanged. The details screen is "Good news, you look like a fit. Who
+  should we call?" with the button **"Request my call"**; it only moves on when the alert script confirms the lead (otherwise
+  "That did not go through. Please try again, or call 0432 520 230."). Going back without changes sends no second email. Then the
+  optional car question ("Finish"), then "Thanks <name>, we'll call you soon" with three steps (we call, we find the car, you come
+  for a test drive). "Elsewhere in Australia" people see delivery instead: "We can deliver in Australia (excluding Tasmania)".
+  GA: `generate_lead` (lead_type car_finder) now fires when the details are sent; `car_apply_qualified` = finished everything;
+  `car_apply_book_click` and `car_apply_booked` no longer fire; new `booking_send_failed` (lead_type car_finder).
+  **Alert script v16 (written and mock-tested, NOT DEPLOYED; live is v14, v15 was never deployed and is dropped):** subject "[FIND MY CAR
+  PAGE] NEW LEAD, CALL THEM: ...", number at the top, a WhatsApp "we just tried to call you" link; a second email "SAME LEAD, MORE
+  DETAILS" only when they add the car they want; `[PREVIEW TEST]` on preview sends. No new Google permission. Deploy it when the page goes live.
 - **Intro (owner 2026-11-03):** H1 "Exactly the car you want, in 30 days or less", sub "For skilled
   professionals and families looking to save time and hassle." The feature tick list was removed (owner: sell the outcome, not
   features). "30 days or less" is the owner's own promise; Jitty must be able to keep it.
@@ -666,7 +681,7 @@ Offer details and decisions live in `STRATEGY_CONTEXT.md` (strategy branch).
   alert script: subject "Your free car buying guide", from name "AutoDrive Salisbury Plain" but sent via
   **stalinsajie@gmail.com**'s MailApp (owner may move it to autodrive5109@gmail.com later: needs the script set up in
   that Google account), reply-to autodrive5109@gmail.com, PDF as a link. The NEW LEAD email says it was sent and has a
-  one-tap WhatsApp link with the message + PDF link prefilled. Email is prefilled into Calendly too; it never goes to GA.
+  one-tap WhatsApp link with the message + PDF link prefilled. The email never goes to GA.
 - Budget options (minimum $10k since 2026-11-16, was $12k from 2026-11-03): $10k to $20k / $20k to $30k / $30k to $50k / $50k+ (no "Under" option since 2026-11-03; the
   question sub says "This service starts from $10k."). The funds question
   carries a small grey note "Note: proof of funds may be necessary." (owner 2026-11-03; replaced the big red
@@ -675,22 +690,6 @@ Offer details and decisions live in `STRATEGY_CONTEXT.md` (strategy branch).
   "Not yet" ("Please get in touch with us when you do have the funds and are ready for a
   purchase."); timing "Not yet". "Elsewhere in Australia" qualifies with an interstate
   delivery note.
-- Qualified ending books the eligibility call into **Stalin's** availability via `BOOKING_URL`
-  at the top of the script. **Set 2026-10-16 to `https://calendly.com/autodrive5109/30min`**
-  (15 min Zoom; slug still the default "30min"; if renamed, update `BOOKING_URL`). If emptied,
-  qualified people get a WhatsApp button (520 230) with all answers prefilled. The link prefills:
-  `name` plus `a1` = mobile (+61 format) and every answer incl. lead source, one per line.
-  Calendly setup: ONE invitee question after Name/Email, "Your application" (multiple lines),
-  in first position. Calendly account: login autodrive5109@gmail.com, profile "AutoDrive
-  Salisbury Plain", Stalin's calendar connected, Zoom location (notetaker off), Zoom display
-  name "AutoDrive Salisbury Plain". A Google Calendar booking page link also works but opens
-  without the answers.
-- **Calendly embedded (LIVE 2026-11-03, owner wanted AutoDrive branding):** when `BOOKING_URL` is Calendly, the
-  qualified screen shows a dark panel: round Jitty headshot (`images/jitty-headshot.jpg`, 320px face close-up of `Uncle .jpeg`, owner-picked 2026-11-03)
-  + white logo (`images/logo-white-trim.png`, trimmed `logo-transparent.png`), then "AutoDrive Salisbury Plain /
-  6 Lolands Rd... / Jitty, licensed dealer and mechanic" (owner rejected the `workshop-hoist.jpg` photo here) and the Calendly calendar inline (`widget.js`, `hide_event_type_details`,
-  `hide_gdpr_banner`, `primary_color=c0392b`). Name + answers are appended to the embed URL with %20 encoding (a "+"
-  gets re-encoded by the widget). Fallback link "Open the booking page" under it.
 - GA4 events: `car_apply_start` (lead_source; was `source` until 2026-11-03), `car_apply_step` (step, answer for one-tap
   answers; since the 2026-11-07 reorder the typed screens fire it too as `{step:"contact"}` / `{step:"about"}` with NO
   answer, so names, numbers and free text never reach GA), `car_apply_disqualified` (reason), `car_apply_qualified`
@@ -707,14 +706,7 @@ Offer details and decisions live in `STRATEGY_CONTEXT.md` (strategy branch).
   Apps Script, Execute as Me / Anyone; deployed + tested 2026-11-03, URL set in `ALERT_URL`). It emails stalinsajie@gmail.com: subject
   "Find My Car: <name> | QUALIFIED/not qualified | <budget> | <location>", body with all answers + a wa.me
   link. `ALERT_TOKEN` must match `TOKEN` in the script; cap 30/day. Empty `ALERT_URL` = no email.
-  **Script v15 (written 2026-12-24, NOT DEPLOYED YET; live is v14):** the BOOKED email carries the call day, time (Adelaide) and
-  Zoom link, looked up in Google Calendar (Calendly tells the site only "booked"). Before deploying: (1) Stalin signs in to
-  Calendly and connects his Google calendar, (2) paste v15, run `checkCallLookup`, Stalin clicks Allow, (3) then New version.
-  **Known issue (seen 2026-12-24):** Calendly has NO calendar connected (so it offers times while Stalin is rostered on, even
-  Christmas Day), its account time zone is US Eastern (its emails show Eastern times: add 15.5 h for Adelaide in summer),
-  and its Notetaker is on again.
-  Calendly's own host notifications still go to autodrive5109@gmail.com (not Stalin). Calendly trial ended
-  2026-11-03 → free plan; the booking page and prefilled notes question still work (checked signed out).
+  The old Calendly page (calendly.com/autodrive5109/30min) is no longer linked from the site.
 - Still open: Jitty's 3 answers (on board 30 to 60 days; Australia-wide delivery or Adelaide
   only; "keys in 60 days" promise). The interstate delivery note assumes Australia-wide.
 
