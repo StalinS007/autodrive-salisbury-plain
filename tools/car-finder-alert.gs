@@ -12,11 +12,12 @@
  * lines (d.ad: "Ad ref", "Ad clicked", "Google click ID" from the ads landing page's click capture) and the
  * page address. Owner: "All this tracking information should be only sent to my email."
  *
- * Version 17 (2026-12-29, owner: "everyone who comes through there will go into a bit of a CRM as well"): every Find My Car
- * applicant is also a row in the "Car finder" tab of the SAME lead sheet as the Meta ads (LEADS_SHEET_ID), kept apart from
- * "Leads" so the Meta ad counts stay right. The car they want is added to the same row, not a new one; the same number again
- * within a day updates its row. Preview tests go to "Car finder tests". Typed text can never run as a sheet formula. After
- * pasting: run setupLeadSheet once (it makes the tab), then deploy a new version. Needs no new Google permission.
+ * Version 17 (2026-12-29, owner: "everyone who comes through there will go into a bit of a CRM as well", "make sure the CRM for
+ * this is separate to the other CRM for meta ads"): every Find My Car applicant is also a row in its OWN Google Sheet,
+ * "AutoDrive Car finder leads (CRM)" (FINDER_SHEET_ID, tab Leads). Nothing from the car finder goes in the Meta ads sheet. The car
+ * they want is added to the same row, not a new one; the same number again within a day updates its row. Preview tests go to its
+ * Tests tab. Typed text can never run as a sheet formula. After pasting: run setupFinderSheet once (tabs + auto-stamp), then
+ * deploy a new version. Needs no new Google permission.
  * Version 16 (2026-12-29, owner): Find My Car is CALL-BASED, same as the Meta ads: they apply, Stalin rings them and books the
  * test drive on that call. No Zoom, no Calendly. Emails say CALL THEM with the number first, and a second email only comes
  * when they add what car they want. Preview site tests are marked. Needs no new Google permission. (v15, the Google Calendar
@@ -76,6 +77,7 @@ var OWNER_TO    = "stalinsajie@gmail.com";     // Stalin: the same booking + ad 
 var MAX_PER_DAY = 30;
 var GUIDE_URL   = "https://autodrivesalisburyplain.com.au/car-guide.pdf";
 var LEADS_SHEET_ID = "1iI_4vLtKIFaGQCjZwIhoq4mPjITcHdUy7PqNE3iK5To";   // v11: Stalin's Meta ad lead sheet (his Drive > AutoDrive)
+var FINDER_SHEET_ID = "1ITU-Lv_3OA53amdfgSzUNO8kyh4SNc3pdIssnbDkyhY";  // v17: the Find My Car lead sheet, its own file (same folder)
 
 
 var LABELS = {
@@ -152,7 +154,7 @@ function doPost(e) {
     // v17: into the lead sheet too. A sheet problem never stops the email.
     var logged = false;
     try { logged = logFinderLead(d, preview, isNew, more); } catch (sErr) { logged = false; }
-    lines.push("", logged ? "Lead sheet (Car finder tab): https://docs.google.com/spreadsheets/d/" + LEADS_SHEET_ID + "/edit"
+    lines.push("", logged ? "Car finder lead sheet: https://docs.google.com/spreadsheets/d/" + FINDER_SHEET_ID + "/edit"
                           : "Lead sheet: COULD NOT LOG THIS ONE, add it by hand");
 
     MailApp.sendEmail({
@@ -329,7 +331,7 @@ function logMetaLead(d, preview) {
   } finally { lock.releaseLock(); }
 }
 
-// ---------- v17: Find My Car applicants, "Car finder" tab of the same sheet ----------
+// ---------- v17: Find My Car applicants, their own sheet (FINDER_SHEET_ID) ----------
 var FINDER_COLS = ["Received", "Name", "Phone", "Status", "Location", "Budget", "Funds", "Car they want", "First call",
   "Mins to call", "Test drive (day, time)", "Reminded", "Next step", "Sale date", "Notes", "Email", "Came from"];
 var FC = {}; FINDER_COLS.forEach(function (h, i) { FC[h] = i + 1; });
@@ -341,7 +343,7 @@ function logFinderLead(d, preview, isNew, more) {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) return false;
   try {
-    var sh = finderTab(SpreadsheetApp.openById(LEADS_SHEET_ID), preview ? "Car finder tests" : "Car finder");
+    var sh = finderTab(SpreadsheetApp.openById(FINDER_SHEET_ID), preview ? "Tests" : "Leads");
     var clip = function (v, n) { return cellText(String(v == null ? "" : v).replace(/[\r\n]+/g, " ").trim().slice(0, n || 200)); };
     var key = function (v) { return String(v).replace(/\D/g, "").replace(/^(61|0)+/, ""); };
     var about = /^\(left blank\)$/i.test(String(d.about || "").trim()) ? "" : clip(d.about, 400);
@@ -395,8 +397,17 @@ function finderTab(ss, name) {
 function setupLeadSheet() {
   var ss = SpreadsheetApp.openById(LEADS_SHEET_ID);
   ensureLeadSheet(ss);
-  finderTab(ss, "Car finder");   // v17
-  var has = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === "onLeadEdit"; });
+  var has = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === "onLeadEdit" && t.getTriggerSourceId() === LEADS_SHEET_ID; });
+  if (!has) ScriptApp.newTrigger("onLeadEdit").forSpreadsheet(ss).onEdit().create();
+}
+
+// Run ONCE from the editor after pasting v17. Safe to run again.
+function setupFinderSheet() {
+  var ss = SpreadsheetApp.openById(FINDER_SHEET_ID);
+  ss.setSpreadsheetLocale("en_AU"); ss.setSpreadsheetTimeZone("Australia/Adelaide");
+  finderTab(ss, "Leads"); finderTab(ss, "Tests");
+  ss.getSheets().forEach(function (sh) { if (/^Sheet ?1$/.test(sh.getName()) && sh.getLastRow() === 0) ss.deleteSheet(sh); });   // the empty default tab
+  var has = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === "onLeadEdit" && t.getTriggerSourceId() === FINDER_SHEET_ID; });
   if (!has) ScriptApp.newTrigger("onLeadEdit").forSpreadsheet(ss).onEdit().create();
 }
 
@@ -467,7 +478,7 @@ function ensureLeadSheet(ss) {
   // Remove the empty placeholder tab made on 20 Dec (headings in row 12, no leads under them).
   ss.getSheets().forEach(function (sh) {
     var n = sh.getName();
-    if (n === "Leads" || n === "Summary" || n === "Tests" || n === "Not ready" || /^Car finder/.test(n)) return;
+    if (n === "Leads" || n === "Summary" || n === "Tests" || n === "Not ready") return;
     if (sh.getLastRow() <= 12 && String(sh.getRange("A12").getValue()) === "Date applied") ss.deleteSheet(sh);
   });
 }
@@ -476,8 +487,8 @@ function ensureLeadSheet(ss) {
 // setting "Sold" fills Sale date (today) and A$500 = Owed if they are empty.
 function onLeadEdit(e) {
   if (!e || !e.range) return;
-  var sh = e.range.getSheet(), name = sh.getName(), finder = /^Car finder/.test(name);   // v17
-  if (name !== "Leads" && name !== "Tests" && !finder) return;
+  var sh = e.range.getSheet(), name = sh.getName(), finder = sh.getParent().getId() === FINDER_SHEET_ID;   // v17: both sheets share this
+  if (name !== "Leads" && name !== "Tests") return;
   var C = finder ? FC : LC;
   var r0 = e.range.getRow(), c0 = e.range.getColumn(), rows = e.range.getNumRows(), cols = e.range.getNumColumns();
   if (C["Status"] < c0 || C["Status"] > c0 + cols - 1) return;

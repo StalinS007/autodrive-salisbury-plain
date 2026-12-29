@@ -629,7 +629,7 @@ bump and no booking-modal interception). Unlisted (not in nav or sitemap) and `n
 the programme is tested. Reached from the **first Instagram bio link** ("Find my next car"):
 `https://autodrivesalisburyplain.com.au/find-my-car?utm_source=instagram&utm_medium=bio&utm_campaign=car-finder`.
 Offer details and decisions live in `STRATEGY_CONTEXT.md` (strategy branch).
-- **CALL-BASED SINCE 2026-12-29 (owner; ON THE PREVIEW, NOT LIVE YET):** the Zoom call and the Calendly booking are scrapped. Same
+- **CALL-BASED SINCE 2026-12-29 (owner; LIVE 2026-12-29, owner approved):** the Zoom call and the Calendly booking are scrapped. Same
   idea as the Meta ads: they apply, **Stalin rings them, and books the test drive on that call**. What counts is booked test
   drives. The page is a Typeform-style funnel (one question per screen) in the page's ORIGINAL look (owner 2026-12-29: "I like
   the previous layout in terms of the theme"; the first call-based draft with the cropped Venue photo was rejected): black bar with the
@@ -645,17 +645,16 @@ Offer details and decisions live in `STRATEGY_CONTEXT.md` (strategy branch).
   for a test drive). "Elsewhere in Australia" people see delivery instead: "We can deliver in Australia (excluding Tasmania)".
   GA: `generate_lead` (lead_type car_finder) now fires when the details are sent; `car_apply_qualified` = finished everything;
   `car_apply_book_click` and `car_apply_booked` no longer fire; new `booking_send_failed` (lead_type car_finder).
-  **Alert script v16 (written and mock-tested, NOT DEPLOYED; live is v14, v15 was never deployed and is dropped):** subject "[FIND MY CAR
+  **Alert script v17 (DEPLOYED 2026-12-29 as part of the go-live; v15 and v16 were never deployed on their own):** subject "[FIND MY CAR
   PAGE] NEW LEAD, CALL THEM: ...", number at the top, a WhatsApp "we just tried to call you" link; a second email "SAME LEAD, MORE
-  DETAILS" only when they add the car they want; `[PREVIEW TEST]` on preview sends. No new Google permission. Deploy it when the page goes live.
-  **Alert script v17 (2026-12-29, owner: "everyone who comes through there will go into a bit of a CRM as well"; on top of v16, mock-tested,
-  NOT DEPLOYED):** every applicant is also a row in a **"Car finder" tab of the same Google Sheet as the Meta ad leads** (`LEADS_SHEET_ID`),
-  apart from "Leads" so the Meta ad counts are not mixed. Columns: received, name, phone, status (New > No answer / Follow up / Booked / ...),
-  location, budget, funds, car they want, first call (auto-stamped when Status changes), mins to call, test drive, reminded, next step, sale
-  date, notes, email, came from. The car they want goes into the same row; the same number within a day updates its row. Preview tests go to
-  "Car finder tests". Website text cannot run as a sheet formula (Meta tab too). Go-live: paste v17, Save, run `setupLeadSheet` once, deploy a
-  New version (no new Google permission).
-- **Intro (owner 2026-11-03; headline changed by the owner 2026-12-29, on the preview):** H1 "Find the car you want in 30 days or less" (was "Exactly the car you want, in 30 days or less"; the PDF guide still has the old line), sub "For skilled
+  DETAILS" only when they add the car they want; `[PREVIEW TEST]` on preview sends.
+  **Car finder CRM (owner 2026-12-29: "make sure the CRM for this is separate to the other CRM for meta ads"):** its OWN Google Sheet
+  "AutoDrive Car finder leads (CRM)" (`FINDER_SHEET_ID` in the script, Stalin's Drive > AutoDrive), never the Meta ads one. Tab Leads:
+  received, name, phone, status (New > No answer / Follow up / Booked / ...), location, budget, funds, car they want, first call
+  (auto-stamped when Status changes), mins to call, test drive, reminded, next step, sale date, notes, email, came from. The car they
+  want goes into the same row; the same number within a day updates its row. Preview tests go to its Tests tab. Website text cannot run
+  as a sheet formula (Meta sheet too). `setupFinderSheet` (run once) makes the tabs and the auto-stamp.
+- **Intro (owner 2026-11-03; headline changed by the owner, LIVE 2026-12-29):** H1 "Find the car you want in 30 days or less" (was "Exactly the car you want, in 30 days or less"; the PDF guide still has the old line), sub "For skilled
   professionals and families looking to save time and hassle." The feature tick list was removed (owner: sell the outcome, not
   features). "30 days or less" is the owner's own promise; Jitty must be able to keep it.
 - **Audience (ICP, owner 2026-11-03):** skilled migrants (incl. arriving from overseas, e.g. UAE), settled migrant
