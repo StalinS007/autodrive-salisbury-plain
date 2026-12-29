@@ -642,7 +642,7 @@ Offer details and decisions live in `STRATEGY_CONTEXT.md` (strategy branch).
   weeks to a month?" (was "within the next couple of months"). "Not yet" no longer stops them: they leave their details too. Yes =
   Priority High, email "NEW LEAD, CALL FIRST"; Not yet = Priority Later, "NEW LEAD, BUYING LATER" (new Priority column in the car finder
   sheet, which v18 adds to the existing tabs by itself). Only "not in Australia" and no funds still stop the form.
-  **Last question (owner 2026-12-29: "too many questions"; ON THE PREVIEW, not live yet):** "Any additional information before you make
+  **Last question (owner 2026-12-29: "too many questions"; LIVE same day, owner approved):** "Any additional information before you make
   the purchase?" (optional; was "What car are you after, who is it for, and what will you use it for?"). Shown as "Extra information" in
   the email and the CRM.
   The other questions, order, budgets and the free guide are unchanged. The details screen is "Good news, you look like a fit. Who
