@@ -15,6 +15,7 @@
  * Version 18 (2026-12-29, owner: "next few weeks to a month ... we'll prioritise the people that say yes to that. We'll still talk to the
  * other ones"): the timing question no longer stops anyone. Yes = Priority High, subject "NEW LEAD, CALL FIRST"; Not yet = Priority
  * Later, subject "NEW LEAD, BUYING LATER". The car finder sheet gets a Priority column (added to the existing tabs by itself).
+ * The last question is now "Any additional information before you make the purchase?", so "Car they want" became "Extra information".
  * Version 17 (2026-12-29, owner: "everyone who comes through there will go into a bit of a CRM as well", "make sure the CRM for
  * this is separate to the other CRM for meta ads"): every Find My Car applicant is also a row in its OWN Google Sheet,
  * "AutoDrive Car finder leads (CRM)" (FINDER_SHEET_ID, tab Leads). Nothing from the car finder goes in the Meta ads sheet. The car
@@ -84,7 +85,7 @@ var FINDER_SHEET_ID = "1ITU-Lv_3OA53amdfgSzUNO8kyh4SNc3pdIssnbDkyhY";  // v17: t
 
 
 var LABELS = {
-  name: "Name", mobile: "Mobile", email: "Email", location: "Location", about: "Car they want", budget: "Budget",
+  name: "Name", mobile: "Mobile", email: "Email", location: "Location", about: "Extra information", budget: "Budget",
   funds: "Funds", timing: "Buying in the next few weeks to a month", priority: "Matters most", source: "Lead source"
 };
 
@@ -142,7 +143,7 @@ function doPost(e) {
     lines.push("");
     if (isNew) lines.push(later ? "PRIORITY: LATER (not buying in the next few weeks to a month). Still call them, after the High ones." : "PRIORITY: HIGH (wants to buy in the next few weeks to a month).",
       "CALL THEM: " + mobile, "They were told we'll call soon. Goal of the call: " + (/^Elsewhere/.test(String(d.location || "")) ? "agree on the car and talk through delivery (they are not in Adelaide)." : "book a test drive."), "");
-    else if (more) lines.push("You already have this person's NEW LEAD email. This one adds the car they want.", "Call them: " + mobile, "");
+    else if (more) lines.push("You already have this person's NEW LEAD email. This one adds the extra information they typed.", "Call them: " + mobile, "");
     else lines.push("They were stopped by the form, but left their details.", "");
     Object.keys(LABELS).forEach(function (k) { if (d[k]) lines.push(LABELS[k] + ": " + clip(d[k])); });
     lines.push("", "WhatsApp them: " + wa);
@@ -337,7 +338,7 @@ function logMetaLead(d, preview) {
 }
 
 // ---------- v17: Find My Car applicants, their own sheet (FINDER_SHEET_ID) ----------
-var FINDER_COLS = ["Received", "Name", "Phone", "Status", "Priority", "Location", "Budget", "Funds", "Car they want", "First call",
+var FINDER_COLS = ["Received", "Name", "Phone", "Status", "Priority", "Location", "Budget", "Funds", "Extra information", "First call",
   "Mins to call", "Test drive (day, time)", "Reminded", "Next step", "Sale date", "Notes", "Email", "Came from"];
 var FC = {}; FINDER_COLS.forEach(function (h, i) { FC[h] = i + 1; });
 
@@ -354,7 +355,7 @@ function logFinderLead(d, preview, isNew, more) {
     var about = /^\(left blank\)$/i.test(String(d.about || "").trim()) ? "" : clip(d.about, 400);
     var facts = { "Name": clip(d.name, 80), "Phone": clip(String(d.mobile).replace(/[^\d+ ]/g, ""), 30), "Location": clip(d.location, 60),
       "Priority": /^Not yet/i.test(String(d.timing || "")) ? "Later" : "High",   // v18
-      "Budget": clip(d.budget, 60), "Funds": clip(d.funds, 60), "Car they want": about, "Email": clip(d.email, 120), "Came from": clip(d.source, 120) };
+      "Budget": clip(d.budget, 60), "Funds": clip(d.funds, 60), "Extra information": about, "Email": clip(d.email, 120), "Came from": clip(d.source, 120) };
     // Same number within the last day = the same application: fill in its row, keep Status, calls and notes as they are.
     var last = sh.getLastRow(), mine = key(d.mobile);
     if (last > 1 && mine) {
@@ -378,6 +379,8 @@ function logFinderLead(d, preview, isNew, more) {
 function finderTab(ss, name) {
   var sh = ss.getSheetByName(name);
   if (sh) {   // v18: a tab made by v17 gets the Priority column, rows keep their place
+    var cars = sh.getRange(1, FC["Extra information"] - (String(sh.getRange(1, FC["Priority"]).getValue()) === "Priority" ? 0 : 1));
+    if (String(cars.getValue()) === "Car they want") cars.setValue("Extra information");   // the last question changed on 29 Dec 2026
     if (String(sh.getRange(1, FC["Priority"]).getValue()) === "Priority") return sh;
     if (String(sh.getRange(1, FC["Status"]).getValue()) !== "Status") return sh;
     sh.insertColumnAfter(FC["Status"]);
@@ -397,7 +400,7 @@ function finderTab(ss, name) {
   sh.setConditionalFormatRules([["New", "#FFF3C4"], ["Booked", "#DCEBFF"], ["Test drive done", "#DCEBFF"], ["Sold", "#D6F2DC"]].map(function (c) {
     return SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(c[0]).setBackground(c[1]).setRanges([col("Status")]).build();
   }).concat(SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo("High").setBackground("#F8D7D8").setRanges([col("Priority")]).build()));
-  [["Received", 140], ["Name", 130], ["Phone", 110], ["Status", 120], ["Priority", 75], ["Location", 150], ["Funds", 160], ["Car they want", 260],
+  [["Received", 140], ["Name", 130], ["Phone", 110], ["Status", 120], ["Priority", 75], ["Location", 150], ["Funds", 160], ["Extra information", 260],
    ["Next step", 200], ["Notes", 240], ["Email", 190], ["Came from", 170]].forEach(function (w) { sh.setColumnWidth(FC[w[0]], w[1]); });
   return sh;
 }
