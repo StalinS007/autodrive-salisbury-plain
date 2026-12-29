@@ -644,6 +644,13 @@ Offer details and decisions live in `STRATEGY_CONTEXT.md` (strategy branch).
   **Alert script v16 (written and mock-tested, NOT DEPLOYED; live is v14, v15 was never deployed and is dropped):** subject "[FIND MY CAR
   PAGE] NEW LEAD, CALL THEM: ...", number at the top, a WhatsApp "we just tried to call you" link; a second email "SAME LEAD, MORE
   DETAILS" only when they add the car they want; `[PREVIEW TEST]` on preview sends. No new Google permission. Deploy it when the page goes live.
+  **Alert script v17 (2026-12-29, owner: "everyone who comes through there will go into a bit of a CRM as well"; on top of v16, mock-tested,
+  NOT DEPLOYED):** every applicant is also a row in a **"Car finder" tab of the same Google Sheet as the Meta ad leads** (`LEADS_SHEET_ID`),
+  apart from "Leads" so the Meta ad counts are not mixed. Columns: received, name, phone, status (New > No answer / Follow up / Booked / ...),
+  location, budget, funds, car they want, first call (auto-stamped when Status changes), mins to call, test drive, reminded, next step, sale
+  date, notes, email, came from. The car they want goes into the same row; the same number within a day updates its row. Preview tests go to
+  "Car finder tests". Website text cannot run as a sheet formula (Meta tab too). Go-live: paste v17, Save, run `setupLeadSheet` once, deploy a
+  New version (no new Google permission).
 - **Intro (owner 2026-11-03):** H1 "Exactly the car you want, in 30 days or less", sub "For skilled
   professionals and families looking to save time and hassle." The feature tick list was removed (owner: sell the outcome, not
   features). "30 days or less" is the owner's own promise; Jitty must be able to keep it.

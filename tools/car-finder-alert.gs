@@ -12,6 +12,11 @@
  * lines (d.ad: "Ad ref", "Ad clicked", "Google click ID" from the ads landing page's click capture) and the
  * page address. Owner: "All this tracking information should be only sent to my email."
  *
+ * Version 17 (2026-12-29, owner: "everyone who comes through there will go into a bit of a CRM as well"): every Find My Car
+ * applicant is also a row in the "Car finder" tab of the SAME lead sheet as the Meta ads (LEADS_SHEET_ID), kept apart from
+ * "Leads" so the Meta ad counts stay right. The car they want is added to the same row, not a new one; the same number again
+ * within a day updates its row. Preview tests go to "Car finder tests". Typed text can never run as a sheet formula. After
+ * pasting: run setupLeadSheet once (it makes the tab), then deploy a new version. Needs no new Google permission.
  * Version 16 (2026-12-29, owner): Find My Car is CALL-BASED, same as the Meta ads: they apply, Stalin rings them and books the
  * test drive on that call. No Zoom, no Calendly. Emails say CALL THEM with the number first, and a second email only comes
  * when they add what car they want. Preview site tests are marked. Needs no new Google permission. (v15, the Google Calendar
@@ -143,6 +148,12 @@ function doPost(e) {
       try { sendGuide(email, clip(d.name).split(" ")[0]); lines.push("", "Free strategy PDF emailed to " + email + "."); }
       catch (gErr) { lines.push("", "Could NOT email them the strategy PDF (" + gErr + "). Send them this link: " + GUIDE_URL); }
     }
+
+    // v17: into the lead sheet too. A sheet problem never stops the email.
+    var logged = false;
+    try { logged = logFinderLead(d, preview, isNew, more); } catch (sErr) { logged = false; }
+    lines.push("", logged ? "Lead sheet (Car finder tab): https://docs.google.com/spreadsheets/d/" + LEADS_SHEET_ID + "/edit"
+                          : "Lead sheet: COULD NOT LOG THIS ONE, add it by hand");
 
     MailApp.sendEmail({
       to: ALERT_TO,
@@ -290,7 +301,7 @@ function logMetaLead(d, preview) {
     var buy = String(d.buy == null ? "" : d.buy).replace(/[\r\n]+/g, " ").slice(0, 40), look = /^Just looking/i.test(buy);   // v13
     var later = d.future === true || look || /^No cash or finance/i.test(String(d.when || ""));   // v12
     var sh = leadTab(ss, preview ? "Tests" : later ? "Not ready" : "Leads");
-    var clip = function (v, n) { return String(v == null ? "" : v).replace(/[\r\n]+/g, " ").slice(0, n || 200); };
+    var clip = function (v, n) { return cellText(String(v == null ? "" : v).replace(/[\r\n]+/g, " ").slice(0, n || 200)); };   // v17: cellText
     var ad = Array.isArray(d.ad) ? d.ad : [], find = function (k) {
       for (var i = 0; i < ad.length; i++) if (ad[i] && ad[i][0] === k) return String(ad[i][1] || "");
       return "";
@@ -318,11 +329,73 @@ function logMetaLead(d, preview) {
   } finally { lock.releaseLock(); }
 }
 
+// ---------- v17: Find My Car applicants, "Car finder" tab of the same sheet ----------
+var FINDER_COLS = ["Received", "Name", "Phone", "Status", "Location", "Budget", "Funds", "Car they want", "First call",
+  "Mins to call", "Test drive (day, time)", "Reminded", "Next step", "Sale date", "Notes", "Email", "Came from"];
+var FC = {}; FINDER_COLS.forEach(function (h, i) { FC[h] = i + 1; });
+
+// Text typed on the website must stay text: a leading = + - or @ would otherwise run as a formula in the sheet.
+function cellText(v) { return /^\s*[=+\-@]/.test(v) ? "'" + v : v; }
+
+function logFinderLead(d, preview, isNew, more) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return false;
+  try {
+    var sh = finderTab(SpreadsheetApp.openById(LEADS_SHEET_ID), preview ? "Car finder tests" : "Car finder");
+    var clip = function (v, n) { return cellText(String(v == null ? "" : v).replace(/[\r\n]+/g, " ").trim().slice(0, n || 200)); };
+    var key = function (v) { return String(v).replace(/\D/g, "").replace(/^(61|0)+/, ""); };
+    var about = /^\(left blank\)$/i.test(String(d.about || "").trim()) ? "" : clip(d.about, 400);
+    var facts = { "Name": clip(d.name, 80), "Phone": clip(String(d.mobile).replace(/[^\d+ ]/g, ""), 30), "Location": clip(d.location, 60),
+      "Budget": clip(d.budget, 60), "Funds": clip(d.funds, 60), "Car they want": about, "Email": clip(d.email, 120), "Came from": clip(d.source, 120) };
+    // Same number within the last day = the same application: fill in its row, keep Status, calls and notes as they are.
+    var last = sh.getLastRow(), mine = key(d.mobile);
+    if (last > 1 && mine) {
+      var old = sh.getRange(2, 1, last - 1, FC["Phone"]).getValues();
+      for (var i = old.length - 1; i >= 0; i--) {
+        if (key(old[i][FC["Phone"] - 1]) !== mine || !(Date.now() - new Date(old[i][0]).getTime() < 864e5)) continue;
+        Object.keys(facts).forEach(function (h) { if (facts[h]) sh.getRange(i + 2, FC[h]).setValue(facts[h]); });
+        return true;
+      }
+    }
+    var r = last + 1, call = String.fromCharCode(64 + FC["First call"]) + r;
+    facts["Received"] = new Date();
+    facts["Status"] = isNew || more ? "New" : "Future contact";
+    facts["Mins to call"] = "=IF(" + call + '="","",ROUND((' + call + "-A" + r + ")*1440))";
+    if (!isNew && !more) facts["Notes"] = clip("Stopped by the form: " + (d.reason || ""), 200);
+    sh.getRange(r, 1, 1, FINDER_COLS.length).setValues([FINDER_COLS.map(function (h) { return facts[h] === undefined ? "" : facts[h]; })]);
+    return true;
+  } finally { lock.releaseLock(); }
+}
+
+function finderTab(ss, name) {
+  var sh = ss.getSheetByName(name);
+  if (sh) return sh;
+  sh = ss.insertSheet(name, ss.getNumSheets());
+  sh.getRange(1, 1, 1, FINDER_COLS.length).setValues([FINDER_COLS]).setFontWeight("bold").setBackground("#0E0E0E").setFontColor("#FFFFFF");
+  sh.setFrozenRows(1);
+  var col = function (h) { return sh.getRange(2, FC[h], 999, 1); };
+  col("Received").setNumberFormat("ddd d mmm, h:mm am/pm");
+  col("First call").setNumberFormat("ddd d mmm, h:mm am/pm");
+  col("Sale date").setNumberFormat("d mmm yyyy");
+  col("Phone").setNumberFormat("@");
+  var list = function (vals) { return SpreadsheetApp.newDataValidation().requireValueInList(vals, true).setAllowInvalid(true).build(); };
+  col("Status").setDataValidation(list(LEAD_STATUS.concat("Future contact")));
+  col("Reminded").setDataValidation(list(["Y", "N"]));
+  col("Sale date").setDataValidation(SpreadsheetApp.newDataValidation().requireDate().setAllowInvalid(true).build());
+  sh.setConditionalFormatRules([["New", "#FFF3C4"], ["Booked", "#DCEBFF"], ["Test drive done", "#DCEBFF"], ["Sold", "#D6F2DC"]].map(function (c) {
+    return SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(c[0]).setBackground(c[1]).setRanges([col("Status")]).build();
+  }));
+  [["Received", 140], ["Name", 130], ["Phone", 110], ["Status", 120], ["Location", 150], ["Funds", 160], ["Car they want", 260],
+   ["Next step", 200], ["Notes", 240], ["Email", 190], ["Came from", 170]].forEach(function (w) { sh.setColumnWidth(FC[w[0]], w[1]); });
+  return sh;
+}
+
 // Run ONCE from the editor after pasting v11 (function menu -> setupLeadSheet -> Run -> Allow).
 // Builds the tabs and installs the auto-stamp. Safe to run again.
 function setupLeadSheet() {
   var ss = SpreadsheetApp.openById(LEADS_SHEET_ID);
   ensureLeadSheet(ss);
+  finderTab(ss, "Car finder");   // v17
   var has = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === "onLeadEdit"; });
   if (!has) ScriptApp.newTrigger("onLeadEdit").forSpreadsheet(ss).onEdit().create();
 }
@@ -394,7 +467,7 @@ function ensureLeadSheet(ss) {
   // Remove the empty placeholder tab made on 20 Dec (headings in row 12, no leads under them).
   ss.getSheets().forEach(function (sh) {
     var n = sh.getName();
-    if (n === "Leads" || n === "Summary" || n === "Tests" || n === "Not ready") return;
+    if (n === "Leads" || n === "Summary" || n === "Tests" || n === "Not ready" || /^Car finder/.test(n)) return;
     if (sh.getLastRow() <= 12 && String(sh.getRange("A12").getValue()) === "Date applied") ss.deleteSheet(sh);
   });
 }
@@ -403,18 +476,21 @@ function ensureLeadSheet(ss) {
 // setting "Sold" fills Sale date (today) and A$500 = Owed if they are empty.
 function onLeadEdit(e) {
   if (!e || !e.range) return;
-  var sh = e.range.getSheet(), name = sh.getName();
-  if (name !== "Leads" && name !== "Tests") return;
+  var sh = e.range.getSheet(), name = sh.getName(), finder = /^Car finder/.test(name);   // v17
+  if (name !== "Leads" && name !== "Tests" && !finder) return;
+  var C = finder ? FC : LC;
   var r0 = e.range.getRow(), c0 = e.range.getColumn(), rows = e.range.getNumRows(), cols = e.range.getNumColumns();
-  if (LC["Status"] < c0 || LC["Status"] > c0 + cols - 1) return;
+  if (C["Status"] < c0 || C["Status"] > c0 + cols - 1) return;
   for (var r = Math.max(2, r0); r < r0 + rows; r++) {
-    var status = String(sh.getRange(r, LC["Status"]).getValue());
+    var status = String(sh.getRange(r, C["Status"]).getValue());
     if (!status) continue;
-    var first = sh.getRange(r, LC["First call"]);
-    if (status !== "New" && !first.getValue()) first.setValue(new Date());
+    var first = sh.getRange(r, C["First call"]);
+    if (status !== "New" && status !== "Future contact" && !first.getValue()) first.setValue(new Date());
     if (status === "Sold") {
-      var sd = sh.getRange(r, LC["Sale date"]), fee = sh.getRange(r, LC["A$500"]);
+      var sd = sh.getRange(r, C["Sale date"]);
       if (!sd.getValue()) sd.setValue(new Date());
+      if (finder) continue;   // the A$500 per car is only for the Meta ads
+      var fee = sh.getRange(r, C["A$500"]);
       if (!fee.getValue()) fee.setValue("Owed");
     }
   }
