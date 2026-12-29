@@ -638,7 +638,11 @@ Offer details and decisions live in `STRATEGY_CONTEXT.md` (strategy branch).
   motion); it shrinks while they answer and hides while they type. Red progress bar on every screen, first one included, that fills
   quicker at the start (`FILL`: 18, 42, 60, 73, 83, 90, 96, 100%). The "Takes under a minute" line is removed (owner). The ads form
   is a black full-screen overlay, so the two still look different.
-  Questions, order, budgets, stops and the free guide are unchanged. The details screen is "Good news, you look like a fit. Who
+  **Timing question (owner 2026-12-29; LIVE same day with alert script v18, owner approved):** "Are you looking to buy in the next few
+  weeks to a month?" (was "within the next couple of months"). "Not yet" no longer stops them: they leave their details too. Yes =
+  Priority High, email "NEW LEAD, CALL FIRST"; Not yet = Priority Later, "NEW LEAD, BUYING LATER" (new Priority column in the car finder
+  sheet, which v18 adds to the existing tabs by itself). Only "not in Australia" and no funds still stop the form.
+  The other questions, order, budgets and the free guide are unchanged. The details screen is "Good news, you look like a fit. Who
   should we call?" with the button **"Apply"**; it only moves on when the alert script confirms the lead (otherwise
   "That did not go through. Please try again, or call 0432 520 230."). Going back without changes sends no second email. Then the
   optional car question ("Finish"), then "Thanks <name>, we'll call you soon" with three steps (we call, we find the car, you come
@@ -664,7 +668,7 @@ Offer details and decisions live in `STRATEGY_CONTEXT.md` (strategy branch).
 - First page (the intro card itself) asks "Are you based in Australia?" Yes / No; No ends it. A "Moving to Australia
   soon" path was built and pulled on 2026-11-03 (owner: not yet; no "we can start before you land" wording either).
   Then one question per screen (6 questions, LIVE 2026-11-24): Adelaide or elsewhere in Australia; total budget; funds
-  ready within 30 days (was 2 weeks until 2026-11-03); buying in next couple of months; then **"Good news, you look like a fit" with name + mobile + email
+  ready within 30 days (was 2 weeks until 2026-11-03); buying in the next few weeks to a month (does not stop anyone since 2026-12-29); then **"Good news, you look like a fit" with name + mobile + email
   (all REQUIRED) on ONE screen** (step id `contact`; sub "Buying a car is hard. Too many ads. Too many checks. Too much
   paperwork. So we made a free guide. We'll email it to you. Then we'll get in touch to help you find a car that suits
   you." + a "FREE PDF / The Smart Car Buying Strategy" card + grey "No spam. We only contact you about your car." under
@@ -698,7 +702,7 @@ Offer details and decisions live in `STRATEGY_CONTEXT.md` (strategy branch).
   "Important" disclaimer that sat on the budget question).
 - Stops (own message, no booking): Not in Australia; funds
   "Not yet" ("Please get in touch with us when you do have the funds and are ready for a
-  purchase."); timing "Not yet". "Elsewhere in Australia" qualifies with an interstate
+  purchase."); timing "Not yet" (stopped them until 2026-12-29, not any more). "Elsewhere in Australia" qualifies with an interstate
   delivery note.
 - GA4 events: `car_apply_start` (lead_source; was `source` until 2026-11-03), `car_apply_step` (step, answer for one-tap
   answers; since the 2026-11-07 reorder the typed screens fire it too as `{step:"contact"}` / `{step:"about"}` with NO

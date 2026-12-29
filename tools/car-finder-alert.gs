@@ -12,6 +12,9 @@
  * lines (d.ad: "Ad ref", "Ad clicked", "Google click ID" from the ads landing page's click capture) and the
  * page address. Owner: "All this tracking information should be only sent to my email."
  *
+ * Version 18 (2026-12-29, owner: "next few weeks to a month ... we'll prioritise the people that say yes to that. We'll still talk to the
+ * other ones"): the timing question no longer stops anyone. Yes = Priority High, subject "NEW LEAD, CALL FIRST"; Not yet = Priority
+ * Later, subject "NEW LEAD, BUYING LATER". The car finder sheet gets a Priority column (added to the existing tabs by itself).
  * Version 17 (2026-12-29, owner: "everyone who comes through there will go into a bit of a CRM as well", "make sure the CRM for
  * this is separate to the other CRM for meta ads"): every Find My Car applicant is also a row in its OWN Google Sheet,
  * "AutoDrive Car finder leads (CRM)" (FINDER_SHEET_ID, tab Leads). Nothing from the car finder goes in the Meta ads sheet. The car
@@ -82,7 +85,7 @@ var FINDER_SHEET_ID = "1ITU-Lv_3OA53amdfgSzUNO8kyh4SNc3pdIssnbDkyhY";  // v17: t
 
 var LABELS = {
   name: "Name", mobile: "Mobile", email: "Email", location: "Location", about: "Car they want", budget: "Budget",
-  funds: "Funds", timing: "Buying in next couple of months", priority: "Matters most", source: "Lead source"
+  funds: "Funds", timing: "Buying in the next few weeks to a month", priority: "Matters most", source: "Lead source"
 };
 
 // v14: one source for every email, decided from the page and the tracking the site sent.
@@ -129,14 +132,16 @@ function doPost(e) {
     // v16: "contact" = new lead, ring them. "qualified" = the same person added what car they want.
     // "booked" only comes from an old copy of the page still open in someone's browser.
     var isNew = d.outcome === "contact", more = d.outcome === "qualified" || d.outcome === "booked";
-    var tag = isNew ? "NEW LEAD, CALL THEM" : more ? "SAME LEAD, MORE DETAILS" : "not qualified (" + clip(d.reason) + ")";
+    var later = /^Not yet/i.test(String(d.timing || ""));   // v18: not buying within a month
+    var tag = isNew ? (later ? "NEW LEAD, BUYING LATER" : "NEW LEAD, CALL FIRST") : more ? "SAME LEAD, MORE DETAILS" : "not qualified (" + clip(d.reason) + ")";
     var preview = /pages\.dev|localhost/.test(String(d.page || ""));
     var mobile = clip(d.mobile).replace(/[^\d+]/g, "");
     var wa = "https://wa.me/" + mobile.replace(/^\+/, "").replace(/^0/, "61");
     var lines = ["SOURCE: FIND MY CAR PAGE (the done-for-you car finder form)"];
     if (preview) lines.push("PREVIEW TEST: sent from the preview site, not a real customer.");
     lines.push("");
-    if (isNew) lines.push("CALL THEM: " + mobile, "They were told we'll call soon. Goal of the call: " + (/^Elsewhere/.test(String(d.location || "")) ? "agree on the car and talk through delivery (they are not in Adelaide)." : "book a test drive."), "");
+    if (isNew) lines.push(later ? "PRIORITY: LATER (not buying in the next few weeks to a month). Still call them, after the High ones." : "PRIORITY: HIGH (wants to buy in the next few weeks to a month).",
+      "CALL THEM: " + mobile, "They were told we'll call soon. Goal of the call: " + (/^Elsewhere/.test(String(d.location || "")) ? "agree on the car and talk through delivery (they are not in Adelaide)." : "book a test drive."), "");
     else if (more) lines.push("You already have this person's NEW LEAD email. This one adds the car they want.", "Call them: " + mobile, "");
     else lines.push("They were stopped by the form, but left their details.", "");
     Object.keys(LABELS).forEach(function (k) { if (d[k]) lines.push(LABELS[k] + ": " + clip(d[k])); });
@@ -332,7 +337,7 @@ function logMetaLead(d, preview) {
 }
 
 // ---------- v17: Find My Car applicants, their own sheet (FINDER_SHEET_ID) ----------
-var FINDER_COLS = ["Received", "Name", "Phone", "Status", "Location", "Budget", "Funds", "Car they want", "First call",
+var FINDER_COLS = ["Received", "Name", "Phone", "Status", "Priority", "Location", "Budget", "Funds", "Car they want", "First call",
   "Mins to call", "Test drive (day, time)", "Reminded", "Next step", "Sale date", "Notes", "Email", "Came from"];
 var FC = {}; FINDER_COLS.forEach(function (h, i) { FC[h] = i + 1; });
 
@@ -348,6 +353,7 @@ function logFinderLead(d, preview, isNew, more) {
     var key = function (v) { return String(v).replace(/\D/g, "").replace(/^(61|0)+/, ""); };
     var about = /^\(left blank\)$/i.test(String(d.about || "").trim()) ? "" : clip(d.about, 400);
     var facts = { "Name": clip(d.name, 80), "Phone": clip(String(d.mobile).replace(/[^\d+ ]/g, ""), 30), "Location": clip(d.location, 60),
+      "Priority": /^Not yet/i.test(String(d.timing || "")) ? "Later" : "High",   // v18
       "Budget": clip(d.budget, 60), "Funds": clip(d.funds, 60), "Car they want": about, "Email": clip(d.email, 120), "Came from": clip(d.source, 120) };
     // Same number within the last day = the same application: fill in its row, keep Status, calls and notes as they are.
     var last = sh.getLastRow(), mine = key(d.mobile);
@@ -371,8 +377,11 @@ function logFinderLead(d, preview, isNew, more) {
 
 function finderTab(ss, name) {
   var sh = ss.getSheetByName(name);
-  if (sh) return sh;
-  sh = ss.insertSheet(name, ss.getNumSheets());
+  if (sh) {   // v18: a tab made by v17 gets the Priority column, rows keep their place
+    if (String(sh.getRange(1, FC["Priority"]).getValue()) === "Priority") return sh;
+    if (String(sh.getRange(1, FC["Status"]).getValue()) !== "Status") return sh;
+    sh.insertColumnAfter(FC["Status"]);
+  } else sh = ss.insertSheet(name, ss.getNumSheets());
   sh.getRange(1, 1, 1, FINDER_COLS.length).setValues([FINDER_COLS]).setFontWeight("bold").setBackground("#0E0E0E").setFontColor("#FFFFFF");
   sh.setFrozenRows(1);
   var col = function (h) { return sh.getRange(2, FC[h], 999, 1); };
@@ -382,12 +391,13 @@ function finderTab(ss, name) {
   col("Phone").setNumberFormat("@");
   var list = function (vals) { return SpreadsheetApp.newDataValidation().requireValueInList(vals, true).setAllowInvalid(true).build(); };
   col("Status").setDataValidation(list(LEAD_STATUS.concat("Future contact")));
+  col("Priority").setDataValidation(list(["High", "Later"]));
   col("Reminded").setDataValidation(list(["Y", "N"]));
   col("Sale date").setDataValidation(SpreadsheetApp.newDataValidation().requireDate().setAllowInvalid(true).build());
   sh.setConditionalFormatRules([["New", "#FFF3C4"], ["Booked", "#DCEBFF"], ["Test drive done", "#DCEBFF"], ["Sold", "#D6F2DC"]].map(function (c) {
     return SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(c[0]).setBackground(c[1]).setRanges([col("Status")]).build();
-  }));
-  [["Received", 140], ["Name", 130], ["Phone", 110], ["Status", 120], ["Location", 150], ["Funds", 160], ["Car they want", 260],
+  }).concat(SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo("High").setBackground("#F8D7D8").setRanges([col("Priority")]).build()));
+  [["Received", 140], ["Name", 130], ["Phone", 110], ["Status", 120], ["Priority", 75], ["Location", 150], ["Funds", 160], ["Car they want", 260],
    ["Next step", 200], ["Notes", 240], ["Email", 190], ["Came from", 170]].forEach(function (w) { sh.setColumnWidth(FC[w[0]], w[1]); });
   return sh;
 }

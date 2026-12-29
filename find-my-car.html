@@ -150,7 +150,7 @@
       opts:["$10k to $20k","$20k to $30k","$30k to $50k","$50k+"] },
     { id:"funds", q:"Do you have the funds ready to buy within 30 days?", hint:"Proof of funds may be necessary.",
       opts:["Yes, cash/savings ready","Yes, finance approved","Not yet"], stop:{ "Not yet":"funds" } },
-    { id:"timing", q:"Are you looking to buy within the next couple of months?", opts:["Yes","Not yet"], stop:{ "Not yet":"timing" } },
+    { id:"timing", q:"Are you looking to buy in the next few weeks to a month?", opts:["Yes","Not yet"] },   // "Not yet" carries on too, marked lower priority in the email and the CRM (owner 2026-12-29)
     { id:"contact", type:"contact", q:"Good news, you look like a fit. Who should we call?" },
     { id:"about", type:"about", q:"What car are you after, who is it for, and what will you use it for?",
       sub:"Optional, but it helps us pick the right cars before we call." }
@@ -161,8 +161,7 @@
 
   var ENDINGS = {
     outside: { h:"Sorry, we can't help this time", p:"We can only help buyers who are based in Australia." },
-    funds:   { h:"Thanks for checking", p:"Please get in touch with us when you do have the funds and are ready for a purchase." },
-    timing:  { h:"Thanks for checking", p:"Please get in touch with us when you're ready to buy." }
+    funds:   { h:"Thanks for checking", p:"Please get in touch with us when you do have the funds and are ready for a purchase." }
   };
 
   var FIELDS = [
