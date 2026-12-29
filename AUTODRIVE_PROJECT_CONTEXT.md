@@ -635,7 +635,7 @@ Offer details and decisions live in `STRATEGY_CONTEXT.md` (strategy branch).
   full-screen overlay; this = white, a real stock photo `images/venue/venue-01.jpg` as a band on phones / the left half on
   computers, big rounded grey answers that turn red, six dashes for progress, `images/logo-light-trim.png`). Tap or press A to D.
   Questions, order, budgets, stops and the free guide are unchanged. The details screen is "Good news, you look like a fit. Who
-  should we call?" with the button **"Request my call"**; it only moves on when the alert script confirms the lead (otherwise
+  should we call?" with the button **"Apply"**; it only moves on when the alert script confirms the lead (otherwise
   "That did not go through. Please try again, or call 0432 520 230."). Going back without changes sends no second email. Then the
   optional car question ("Finish"), then "Thanks <name>, we'll call you soon" with three steps (we call, we find the car, you come
   for a test drive). "Elsewhere in Australia" people see delivery instead: "We can deliver in Australia (excluding Tasmania)".

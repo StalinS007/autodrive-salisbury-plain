@@ -241,7 +241,7 @@
           return "<label for=\"" + f.id + "\">" + f.l + "</label><input id=\"" + f.id + "\" type=\"" + f.t + "\" autocomplete=\"" + f.ac + "\" maxlength=\"100\" placeholder=\"" + f.ph + "\"" +
             (f.t === "email" ? " autocapitalize=\"off\" spellcheck=\"false\"" : "") + " enterkeyhint=\"" + (n < 2 ? "next" : "done") + "\" value=\"" + esc(answers[f.k] || "") + "\">";
         }).join("") +
-        "<p class=\"err\" id=\"err\" role=\"alert\" hidden></p><button class=\"btn\" id=\"go\" type=\"button\">Request my call</button>" +
+        "<p class=\"err\" id=\"err\" role=\"alert\" hidden></p><button class=\"btn\" id=\"go\" type=\"button\">Apply</button>" +
         "<p class=\"hint\">No spam. We only contact you about your car.</p>";
     } else if (s.type === "about"){
       h = "<p class=\"done\">Got it, " + esc(first()) + ". We'll call you, and your free guide is on its way to your inbox.</p><h2>" + esc(s.q) + "</h2><p class=\"sub\">" + esc(s.sub) + "</p>" +
@@ -284,7 +284,7 @@
     if (key === sentKey) return show(i + 1);   // went back and changed nothing: no second email
     var btn = $("go"); busy = true; btn.disabled = true; btn.textContent = "Sending\u2026"; $("err").hidden = true;
     var fail = function(why){
-      busy = false; btn.disabled = false; btn.textContent = "Request my call";
+      busy = false; btn.disabled = false; btn.textContent = "Apply";
       track("booking_send_failed", { reason: why, lead_type: "car_finder" });
       err("That did not go through. Please try again, or call 0432 520 230.");
     };
