@@ -631,9 +631,13 @@ the programme is tested. Reached from the **first Instagram bio link** ("Find my
 Offer details and decisions live in `STRATEGY_CONTEXT.md` (strategy branch).
 - **CALL-BASED SINCE 2026-12-29 (owner; ON THE PREVIEW, NOT LIVE YET):** the Zoom call and the Calendly booking are scrapped. Same
   idea as the Meta ads: they apply, **Stalin rings them, and books the test drive on that call**. What counts is booked test
-  drives. The page was rebuilt as a full Typeform-style funnel that looks different from the ads form on purpose (ads = black
-  full-screen overlay; this = white, a real stock photo `images/venue/venue-01.jpg` as a band on phones / the left half on
-  computers, big rounded grey answers that turn red, six dashes for progress, `images/logo-light-trim.png`). Tap or press A to D.
+  drives. The page is a Typeform-style funnel (one question per screen) in the page's ORIGINAL look (owner 2026-12-29: "I like
+  the previous layout in terms of the theme"; the first call-based draft with the cropped Venue photo was rejected): black bar with the
+  white logo, grey page, white card, outlined answers. On top a row of WHOLE cars from our own stock (`images/car-strip/`, 8 cars cut
+  5:4, decorative, no links) drifts by itself and can be swiped or dragged (vanilla JS at the end of the page; no drift with reduced
+  motion); it shrinks while they answer and hides while they type. Red progress bar on every screen, first one included, that fills
+  quicker at the start (`FILL`: 18, 42, 60, 73, 83, 90, 96, 100%). The "Takes under a minute" line is removed (owner). The ads form
+  is a black full-screen overlay, so the two still look different.
   Questions, order, budgets, stops and the free guide are unchanged. The details screen is "Good news, you look like a fit. Who
   should we call?" with the button **"Apply"**; it only moves on when the alert script confirms the lead (otherwise
   "That did not go through. Please try again, or call 0432 520 230."). Going back without changes sends no second email. Then the
@@ -651,7 +655,7 @@ Offer details and decisions live in `STRATEGY_CONTEXT.md` (strategy branch).
   date, notes, email, came from. The car they want goes into the same row; the same number within a day updates its row. Preview tests go to
   "Car finder tests". Website text cannot run as a sheet formula (Meta tab too). Go-live: paste v17, Save, run `setupLeadSheet` once, deploy a
   New version (no new Google permission).
-- **Intro (owner 2026-11-03):** H1 "Exactly the car you want, in 30 days or less", sub "For skilled
+- **Intro (owner 2026-11-03; headline changed by the owner 2026-12-29, on the preview):** H1 "Find the car you want in 30 days or less" (was "Exactly the car you want, in 30 days or less"; the PDF guide still has the old line), sub "For skilled
   professionals and families looking to save time and hassle." The feature tick list was removed (owner: sell the outcome, not
   features). "30 days or less" is the owner's own promise; Jitty must be able to keep it.
 - **Audience (ICP, owner 2026-11-03):** skilled migrants (incl. arriving from overseas, e.g. UAE), settled migrant
