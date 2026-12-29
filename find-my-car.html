@@ -290,7 +290,7 @@
     track("car_apply_step", { step: "about" });
     track("car_apply_qualified", { location: answers.location, budget: answers.budget, funds: answers.funds });
     if (answers.about) try { fetch(ALERT_URL, payload("qualified")).catch(function(){}); } catch (e) {}   // second email only if they told us about the car
-    paint("<h1>Thanks " + esc(first()) + ", <span>we'll call you soon</span></h1><p class=\"sub\">Keep your phone handy. We'll ring you on <b>" + esc(answers.mobile) + "</b>.</p>" +
+    paint("<h1>Thanks " + esc(first()) + ", <span>we'll call you soon</span></h1>" +
       "<ol class=\"next\"><li><div><b>We call you</b><span>A quick chat about the car you want and your budget.</span></div></li>" +
       "<li><div><b>We find the right car</b><span>Picked and checked by a licensed dealer and mechanic.</span></div></li>" +
       (local() ? "<li><div><b>You come for a test drive</b><span>We'll book your time on the call. 6 Lolands Rd, Salisbury Plain.</span></div></li>"
