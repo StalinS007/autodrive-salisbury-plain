@@ -645,7 +645,7 @@ Offer details and decisions live in `STRATEGY_CONTEXT.md` (strategy branch).
   for a test drive). "Elsewhere in Australia" people see delivery instead: "We can deliver in Australia (excluding Tasmania)".
   GA: `generate_lead` (lead_type car_finder) now fires when the details are sent; `car_apply_qualified` = finished everything;
   `car_apply_book_click` and `car_apply_booked` no longer fire; new `booking_send_failed` (lead_type car_finder).
-  **Alert script v17 (DEPLOYED 2026-12-29 as part of the go-live; v15 and v16 were never deployed on their own):** subject "[FIND MY CAR
+  **Alert script v17 (DEPLOYED 2026-12-29, Google lists it as "Version 15", same /exec URL; v15 and v16 were never deployed on their own):** subject "[FIND MY CAR
   PAGE] NEW LEAD, CALL THEM: ...", number at the top, a WhatsApp "we just tried to call you" link; a second email "SAME LEAD, MORE
   DETAILS" only when they add the car they want; `[PREVIEW TEST]` on preview sends.
   **Car finder CRM (owner 2026-12-29: "make sure the CRM for this is separate to the other CRM for meta ads"):** its OWN Google Sheet
